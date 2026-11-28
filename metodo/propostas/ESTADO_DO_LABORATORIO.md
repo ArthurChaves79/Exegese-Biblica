@@ -148,3 +148,6 @@ UCM-FRA-002: 896deee150b6b94d4c1c901d9c8060a31f451c3d. Consulta efetiva ST cap.3
 
 ## Ciclo 047 — 28/11/2026
 UCM-FRA-003: 16cfff45cd7dec3dea1d45c66514ec9b7d6c3b20. NC II pp.3–5, Primer original e revisado 2008, Frame crítica cosmonômica 1972 diretamente consultados; modalidade não perspectiva, reciprocidade sem simetria normativa, FRA-P03 candidata. Método main reaberto, forte sobreposição documental. Próximo FRA-004 epistemologia e hermenêutica. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 048 — 28/11/2026
+UCM-FRA-004: 12fe9861a82a39ec56456d7d91bbd58652ab5253. Fontes Frame diretamente verificadas: ST cap1, Van Til: The Theologian pp25–27, Studying Theology, Rationality and Scripture; Vanhoozer apenas relato Logos. FRA-P04 distingue aplicação ampla, sentido comunicativo e inferência contemporânea. Método main reaberto. Próximo FRA-005 consolidação; APC pendente. Sem A/B, norma, merge ou auditoria independente.
