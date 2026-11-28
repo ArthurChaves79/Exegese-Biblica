@@ -142,3 +142,6 @@ UCM-VTI-008: 529748c3afd75ce1fb1f3ea200aad6d66b6f0b23. Reabertas sete UCM VTI e 
 
 ## Ciclo 045 — 28/11/2026
 UCM-FRA-001: 8b42af51deb1efe843e9ad2fc105eb94afb404c3. Consulta direta localizada a Primer, Introduction to Reformed Faith, Systematic Theology cap.29 pp.699–702 (capa PDF conferida) e John Frame on the Trinity (2016). Senhorio indiviso, gênese histórica das tríades e cautela sobre atribuições trinitárias. PE01–04 e H01–05 preservados. Próximo FRA-002 perspectivas normativa/situacional/existencial. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 046 — 28/11/2026
+UCM-FRA-002: 896deee150b6b94d4c1c901d9c8060a31f451c3d. Consulta efetiva ST cap.30 pp.723–724, imagem p.724 conferida, Primer e roteiro DKG for Apologetics; amostra editorial DKG índice. Distinguir objetos e perspectivas, reciprocidade sem equiparação normativa, convergência ideal não garantia de certeza. FRA-P02 candidata. Próximo FRA-003. Sem A/B, norma, merge ou auditoria independente.
