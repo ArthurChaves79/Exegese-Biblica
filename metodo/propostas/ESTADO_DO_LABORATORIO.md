@@ -151,3 +151,6 @@ UCM-FRA-003: 16cfff45cd7dec3dea1d45c66514ec9b7d6c3b20. NC II pp.3–5, Primer or
 
 ## Ciclo 048 — 28/11/2026
 UCM-FRA-004: 12fe9861a82a39ec56456d7d91bbd58652ab5253. Fontes Frame diretamente verificadas: ST cap1, Van Til: The Theologian pp25–27, Studying Theology, Rationality and Scripture; Vanhoozer apenas relato Logos. FRA-P04 distingue aplicação ampla, sentido comunicativo e inferência contemporânea. Método main reaberto. Próximo FRA-005 consolidação; APC pendente. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 049 — 28/11/2026
+UCM-FRA-005: efca36d58095a7b4a13735d64b12b6f160343f83. Síntese documental FRA001–004 e método main reabertos; aplicação ampla/delimitada, ordem de descoberta/justificação, P01–04 preservados. Forte sobreposição com EXE14 e demais controles; nenhum ganho demonstrado. Levantamento inicial Frame encerrado. Próxima prioridade MORI-EXP-001 APC Lc18.9–14 conforme protocolo original. Sem nova consulta externa, A/B, norma, merge ou auditoria independente.
