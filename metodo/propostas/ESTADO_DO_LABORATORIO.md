@@ -121,3 +121,6 @@ UCM-VTI-001: 8c6264ca9dd17a680421b28236e87a1e45e9348e. Texto extraído A Christi
 
 ## Ciclo 038 — 28/11/2026
 UCM-VTI-002: 43ca401564322d47886055c323fb73833a72d924. Complaint e Answer diretamente consultados (imagem PDF índice 16 conferida), Frame pp.21–23 e história OPC. Atas 1946 apenas indexadas, PDF excede limite. Distinguir verdade, significado, implicações, modo, extensão e autoridade; H01 refinamento candidato. Sem alteração normativa, A/B, merge ou auditoria independente. Próximo VTI-003 antítese e efeitos noéticos.
+
+## Ciclo 039 — 28/11/2026
+UCM-VTI-003: 2be24e682828a6929c9bc402f0d4288f6869e59f. Carta Van Til/Schaeffer (OPC) e Frame, Van Til on Antithesis (WTJ 1995), diretamente abertas; Rm1.18–25 SBLGNT indexado. Antítese de princípio não implica falsidade universal de proposições; crítica de Frame a formulações extremas, distinção estrutura/direção/conteúdo/resposta. H05 refinamento candidato. Próximo VTI-004 graça comum. Sem exegese integral, A/B, norma, merge ou auditoria independente.
