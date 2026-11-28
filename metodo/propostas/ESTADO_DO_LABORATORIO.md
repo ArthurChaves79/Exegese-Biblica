@@ -157,3 +157,6 @@ UCM-FRA-005: efca36d58095a7b4a13735d64b12b6f160343f83. Síntese documental FRA00
 
 ## Ciclo 050 — 28/11/2026
 UCM-VAN-001: 6d1dbcc5c3ffd7c062eb646342b6a99afd66aa71. Decisão do diretor: Vanhoozer antes da APC. Ensaio From Speech Acts to Scripture Acts prévia pp.1–7, nota12, e capítulo inicial Is There a Meaning in This Text? diretamente consultados; determinação do ato inteiro, não proposição única. Parte II ainda indisponível integralmente. Próximo VAN002 agência e intenção. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 051 — 28/11/2026
+UCM-VAN-002: d3ab22ca472cb958b94d8fef0c2e5e40b113542e. Ensaio Vanhoozer nota12 e prévia cap2 diretamente reabertos; parte II via fontes mediadas (Logos e artigo 2022), não E1. Intenção realizada distinta de plano, motivo, efeito; VAN-P02 candidata. Método main reaberto, forte sobreposição. Próximo VAN003 texto/gênero/convenções. Sem A/B, norma, merge ou auditoria independente.
