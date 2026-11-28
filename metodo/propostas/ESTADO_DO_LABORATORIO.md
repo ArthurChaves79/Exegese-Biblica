@@ -130,3 +130,6 @@ UCM-VTI-004: d4f3411285dfdffa45d18d08c35afc2cd648bbc3. Consulta direta localizad
 
 ## Ciclo 041 — 28/11/2026
 UCM-VTI-005: 318e3b5ef1226bb48566deb635b7d4edeb4e692c. Consulta direta localizada a Defense of the Faith (prévia Perlego), My Credo (WTS), Reformed Doctrine of Scripture (Monergism), localizadores registrados. Distinguir fato desconhecido, contingente e bruto, conhecimento/decreto divino, sentido ontológico e significado comunicativo. H04/H05, sem nova norma, A/B, merge ou auditoria independente. Próximo VTI-006 argumentação transcendental.
+
+## Ciclo 042 — 28/11/2026
+UCM-VTI-006: b0e3d7f71f79284940d56199d9e0298a49f46dfd. My Credo C.1–7, NC I pp.56–59, Frame Transcendental Arguments, Reply to Don Collett e Antithesis efetivamente reabertos; distinguir necessidade ontológica, suficiência demonstrativa e pressuposição/implicação. Sem consulta direta Collett, sem A/B, norma, merge ou auditoria independente. Próximo VTI-007 comparação Van Til/Dooyeweerd.
