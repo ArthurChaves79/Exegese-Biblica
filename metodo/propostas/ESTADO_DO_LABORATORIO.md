@@ -139,3 +139,6 @@ UCM-VTI-007: 9673ae11fe176acf5bd8482554f4bf201bc326e3. Ensaio Dooyeweerd e Respo
 
 ## Ciclo 044 — 28/11/2026
 UCM-VTI-008: 529748c3afd75ce1fb1f3ea200aad6d66b6f0b23. Reabertas sete UCM VTI e método main; síntese documental sem nova consulta bibliográfica externa. PE01–04 agrupam V01–12, forte sobreposição com controles existentes; controle de transferência de autoridade candidato, sem novo módulo. Levantamento inicial Van Til encerrado, pendências bibliográficas e experimentais preservadas. Próximo FRA-001 senhorio divino, controle/autoridade/presença. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 045 — 28/11/2026
+UCM-FRA-001: 8b42af51deb1efe843e9ad2fc105eb94afb404c3. Consulta direta localizada a Primer, Introduction to Reformed Faith, Systematic Theology cap.29 pp.699–702 (capa PDF conferida) e John Frame on the Trinity (2016). Senhorio indiviso, gênese histórica das tríades e cautela sobre atribuições trinitárias. PE01–04 e H01–05 preservados. Próximo FRA-002 perspectivas normativa/situacional/existencial. Sem A/B, norma, merge ou auditoria independente.
