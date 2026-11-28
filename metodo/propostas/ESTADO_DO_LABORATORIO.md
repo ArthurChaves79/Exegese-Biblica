@@ -178,3 +178,6 @@ UCM-VAN-007: 43730ed24c031aad671d5b0b1688cbbb6be6c358. Reprodução portuguesa V
 
 ## Ciclo 057 — 28/11/2026
 UCM-VAN-008: 9d166a76cc25a3e09339974168e4c66cdf745495. Reprodução portuguesa Vida 2005 confirmada pela ficha OCR; virtudes e conclusão, descrição densa e literal revalidados seletivamente. Entrevista indexada, abertura 403. Sete UCM e método reabertos. VAN-P08 e síntese não normativa; levantamento inicial Vanhoozer encerrado, pendências preservadas. Próximo MORI-EXP-001 APC conforme protocolo original. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 058 — 28/11/2026
+MORI-EXP-001-A: 48249902fc90d0ae26558fc0446dcee9d80b764f, congelado antes de B. Resultados: 360f7f56082e426ba4c0969a99371fa656f02aac. SBLGNT Lc18.1–17 consultado efetivamente; mesmo corpus em A/B/C. A parcial (não execução integral do método), comparação exploratória não cega. APC explicita agradecimento do fariseu já observado em A, sem alteração central; escore 2, equivalência delimitada. Contraprovas distinguem moralismo e concisão legítima. Custo qualitativo não cronometrado. Sem norma, merge ou auditoria independente. Replicação integral ou protocolo separado Mc8 pendentes.
