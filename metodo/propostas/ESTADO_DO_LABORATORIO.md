@@ -136,3 +136,6 @@ UCM-VTI-006: b0e3d7f71f79284940d56199d9e0298a49f46dfd. My Credo C.1–7, NC I pp
 
 ## Ciclo 043 — 28/11/2026
 UCM-VTI-007: 9673ae11fe176acf5bd8482554f4bf201bc326e3. Ensaio Dooyeweerd e Response Van Til em Jerusalem and Athens diretamente consultados na reprodução Neo-Calvinist Sources, imagem índice 0 conferida; Choi §§162–168 consultado. Distinguir direção, derivação, objetividade, conteúdo e dynamis; acusações recíprocas não demonstradas como consequências necessárias. H01–05 preservadas. Próximo VTI-008 síntese hermenêutica e confronto com método. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 044 — 28/11/2026
+UCM-VTI-008: 529748c3afd75ce1fb1f3ea200aad6d66b6f0b23. Reabertas sete UCM VTI e método main; síntese documental sem nova consulta bibliográfica externa. PE01–04 agrupam V01–12, forte sobreposição com controles existentes; controle de transferência de autoridade candidato, sem novo módulo. Levantamento inicial Van Til encerrado, pendências bibliográficas e experimentais preservadas. Próximo FRA-001 senhorio divino, controle/autoridade/presença. Sem A/B, norma, merge ou auditoria independente.
