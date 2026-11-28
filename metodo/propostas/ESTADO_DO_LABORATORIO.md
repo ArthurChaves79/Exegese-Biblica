@@ -163,3 +163,6 @@ UCM-VAN-002: d3ab22ca472cb958b94d8fef0c2e5e40b113542e. Ensaio Vanhoozer nota12 e
 
 ## Ciclo 052 — 28/11/2026
 UCM-VAN-003: 6ba330d41437fed4130509eb515115778ca5f23d. Consulta efetiva From Canon to Concept (1994) pp96,110–116, PDF textual e reprodução alternativa; screenshot falhou HTTP402. Cap6 Is There a Meaning apenas índice e citação mediada. VAN-P03 candidata: gênero, força, preservação comunicativa e mimesis conceitual. MORI-REV-002 e método reabertos. APC preservada. Próximo VAN004 atos de fala. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 053 — 28/11/2026
+UCM-VAN-004: 1ded49a85f34b482a5870a1db4704b4c33e295e2. From Speech Acts pp5–7 reaberto; Austin IX resumo editorial e excertos indexados, crítica RTS e resenha mediada. Distinguir locução, ilocução, reconhecimento, efeito pretendido/efetivo; eficácia salvífica e geral reservadas VAN007. VAN-P04 candidata. Próximo VAN005. Sem A/B, norma, merge ou auditoria independente.
