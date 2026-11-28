@@ -160,3 +160,6 @@ UCM-VAN-001: 6d1dbcc5c3ffd7c062eb646342b6a99afd66aa71. Decisão do diretor: Vanh
 
 ## Ciclo 051 — 28/11/2026
 UCM-VAN-002: d3ab22ca472cb958b94d8fef0c2e5e40b113542e. Ensaio Vanhoozer nota12 e prévia cap2 diretamente reabertos; parte II via fontes mediadas (Logos e artigo 2022), não E1. Intenção realizada distinta de plano, motivo, efeito; VAN-P02 candidata. Método main reaberto, forte sobreposição. Próximo VAN003 texto/gênero/convenções. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 052 — 28/11/2026
+UCM-VAN-003: 6ba330d41437fed4130509eb515115778ca5f23d. Consulta efetiva From Canon to Concept (1994) pp96,110–116, PDF textual e reprodução alternativa; screenshot falhou HTTP402. Cap6 Is There a Meaning apenas índice e citação mediada. VAN-P03 candidata: gênero, força, preservação comunicativa e mimesis conceitual. MORI-REV-002 e método reabertos. APC preservada. Próximo VAN004 atos de fala. Sem A/B, norma, merge ou auditoria independente.
