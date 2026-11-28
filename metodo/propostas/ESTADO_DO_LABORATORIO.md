@@ -112,3 +112,6 @@ MORI-REV-002: cf72e10d1e93d8f163851abdd5afd534a3c2574d. Dez UCM Lewis reabertas 
 
 ## Ciclo 035 — 28/11/2026
 UCM-DOO-006: cf04d739c66d3d10d9cc822320f113e049e0a7fd. Consulta web efetiva NC II cap.III §§7–8, pp.302–307,310–312,320–323 seletivas e índice DBNL. Distinguir modalidade, raiz religiosa, conteúdo, direção, fé salvífica e certeza; refinamento da formulação do diretor (sustentação ontológica vs orientação existencial). H05 candidata. Levantamento prioritário pístico consolidado, não leitura integral da teoria. Próximo: cotejo delimitado NC I/CFW e interlocução Van Til/Frame; APC preservada. Sem nova exegese, A/B, norma, merge ou auditoria independente.
+
+## Ciclo 036 — 28/11/2026
+UCM-DOO-007: 7822db6ac4d3a07530f58946781bc471001bf6bc. NC I cap.I §§3–6 diretamente consultados na DBNL; distinção explícita pp.56–57 entre alcance negativo da crítica e localização religiosa do ponto de partida; motivos-base, ideia-base tríplice, H05. Método main reaberto. Levantamento inicial DOO-001–007 encerrado, não validação integral. Próxima frente Van Til; APC e cotejos bíblico-confessionais pendentes. Sem norma, merge, A/B ou auditoria independente.
