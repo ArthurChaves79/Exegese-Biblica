@@ -175,3 +175,6 @@ UCM-VAN-006: f8029fdb3b28ae7d0a01400b4ef2afe8e8da1d24. Reprodução portuguesa d
 
 ## Ciclo 056 — 28/11/2026
 UCM-VAN-007: 43730ed24c031aad671d5b0b1688cbbb6be6c358. Reprodução portuguesa Vanhoozer linhas1954–1994,3144–3161, CFW I.2,4–10 X.1–3 XIV.1–3 XIX.6–7 e Baugus diretamente consultados. Distinção unidade canônica emergente vs origem inspirada, eficácia geral/salvífica, VAN-P07 candidata. First Theology apenas mediada, não atribuir negação de inspiração individual. Próximo VAN008 ética e consolidação com revalidação seletiva. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 057 — 28/11/2026
+UCM-VAN-008: 9d166a76cc25a3e09339974168e4c66cdf745495. Reprodução portuguesa Vida 2005 confirmada pela ficha OCR; virtudes e conclusão, descrição densa e literal revalidados seletivamente. Entrevista indexada, abertura 403. Sete UCM e método reabertos. VAN-P08 e síntese não normativa; levantamento inicial Vanhoozer encerrado, pendências preservadas. Próximo MORI-EXP-001 APC conforme protocolo original. Sem A/B, norma, merge ou auditoria independente.
