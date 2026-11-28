@@ -124,3 +124,6 @@ UCM-VTI-002: 43ca401564322d47886055c323fb73833a72d924. Complaint e Answer direta
 
 ## Ciclo 039 — 28/11/2026
 UCM-VTI-003: 2be24e682828a6929c9bc402f0d4288f6869e59f. Carta Van Til/Schaeffer (OPC) e Frame, Van Til on Antithesis (WTJ 1995), diretamente abertas; Rm1.18–25 SBLGNT indexado. Antítese de princípio não implica falsidade universal de proposições; crítica de Frame a formulações extremas, distinção estrutura/direção/conteúdo/resposta. H05 refinamento candidato. Próximo VTI-004 graça comum. Sem exegese integral, A/B, norma, merge ou auditoria independente.
+
+## Ciclo 040 — 28/11/2026
+UCM-VTI-004: d4f3411285dfdffa45d18d08c35afc2cd648bbc3. Consulta direta localizada ao prefácio/nota de Common Grace and the Gospel (1977) e WTJ 8/1 (1945) pp.39–40; cap.VI e verbete de 1960 apenas excertos mediados por Kellemen; terreno comum sem neutralidade. Controle candidato de apropriação crítica, H05; não certifica resultados empíricos. Próximo VTI-005 autonomia epistemológica. Sem A/B, norma, merge ou auditoria independente.
