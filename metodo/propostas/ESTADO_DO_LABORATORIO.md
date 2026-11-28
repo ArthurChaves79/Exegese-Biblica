@@ -127,3 +127,6 @@ UCM-VTI-003: 2be24e682828a6929c9bc402f0d4288f6869e59f. Carta Van Til/Schaeffer (
 
 ## Ciclo 040 — 28/11/2026
 UCM-VTI-004: d4f3411285dfdffa45d18d08c35afc2cd648bbc3. Consulta direta localizada ao prefácio/nota de Common Grace and the Gospel (1977) e WTJ 8/1 (1945) pp.39–40; cap.VI e verbete de 1960 apenas excertos mediados por Kellemen; terreno comum sem neutralidade. Controle candidato de apropriação crítica, H05; não certifica resultados empíricos. Próximo VTI-005 autonomia epistemológica. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 041 — 28/11/2026
+UCM-VTI-005: 318e3b5ef1226bb48566deb635b7d4edeb4e692c. Consulta direta localizada a Defense of the Faith (prévia Perlego), My Credo (WTS), Reformed Doctrine of Scripture (Monergism), localizadores registrados. Distinguir fato desconhecido, contingente e bruto, conhecimento/decreto divino, sentido ontológico e significado comunicativo. H04/H05, sem nova norma, A/B, merge ou auditoria independente. Próximo VTI-006 argumentação transcendental.
