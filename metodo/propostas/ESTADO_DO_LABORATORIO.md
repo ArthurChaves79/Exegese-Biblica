@@ -133,3 +133,6 @@ UCM-VTI-005: 318e3b5ef1226bb48566deb635b7d4edeb4e692c. Consulta direta localizad
 
 ## Ciclo 042 — 28/11/2026
 UCM-VTI-006: b0e3d7f71f79284940d56199d9e0298a49f46dfd. My Credo C.1–7, NC I pp.56–59, Frame Transcendental Arguments, Reply to Don Collett e Antithesis efetivamente reabertos; distinguir necessidade ontológica, suficiência demonstrativa e pressuposição/implicação. Sem consulta direta Collett, sem A/B, norma, merge ou auditoria independente. Próximo VTI-007 comparação Van Til/Dooyeweerd.
+
+## Ciclo 043 — 28/11/2026
+UCM-VTI-007: 9673ae11fe176acf5bd8482554f4bf201bc326e3. Ensaio Dooyeweerd e Response Van Til em Jerusalem and Athens diretamente consultados na reprodução Neo-Calvinist Sources, imagem índice 0 conferida; Choi §§162–168 consultado. Distinguir direção, derivação, objetividade, conteúdo e dynamis; acusações recíprocas não demonstradas como consequências necessárias. H01–05 preservadas. Próximo VTI-008 síntese hermenêutica e confronto com método. Sem A/B, norma, merge ou auditoria independente.
