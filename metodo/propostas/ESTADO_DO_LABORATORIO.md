@@ -106,3 +106,6 @@ UCM-LEW-009: f654c2860663e635a5f2cd301db8640912cb505d. Consulta direta verificá
 
 ## Ciclo 033 — 28/11/2026
 UCM-LEW-010: 699e9e93b91fd469c610da2c26e6fa91dcac2189. Consulta direta verificável nesta sessão a Reflections on the Psalms, Faded Page 20150358, caps. I, III, IX, X–XII, localizadores por linhas registrados. Poesia, imprecação, louvor, sentidos posteriores; divergência explícita de Lewis sobre inspiração, controle H01–03 e CFW. Sl110/Hb7 e Sl68/Ef4 candidatos, sem nova exegese. Dez unidades Lewis registradas, não equivalentes a validação bibliográfica integral. Próximo: síntese crítica e auditoria de proveniência, consolidação H04a–h, depois DOO-006. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 034 — 28/11/2026
+MORI-REV-002: cf72e10d1e93d8f163851abdd5afd534a3c2574d. Dez UCM Lewis reabertas e método main confrontado. Nove fontes reabertas quanto a identidade/acesso, três verificações substantivas localizadas (LEW-001,006,010); LEW-009 UECF inacessível nesta tentativa. Sem certificação retroativa. PL01–04 agrupam H04a–h; APC candidata com protocolo prospectivo Lc18.9–14, Mc8 preservado EXP-002. Forte sobreposição com método. Próximo DOO-006 pístico, APC em fila experimental. Sem A/B, nova exegese, alteração normativa, merge ou auditoria independente.
