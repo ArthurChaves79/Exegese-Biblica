@@ -154,3 +154,6 @@ UCM-FRA-004: 12fe9861a82a39ec56456d7d91bbd58652ab5253. Fontes Frame diretamente 
 
 ## Ciclo 049 — 28/11/2026
 UCM-FRA-005: efca36d58095a7b4a13735d64b12b6f160343f83. Síntese documental FRA001–004 e método main reabertos; aplicação ampla/delimitada, ordem de descoberta/justificação, P01–04 preservados. Forte sobreposição com EXE14 e demais controles; nenhum ganho demonstrado. Levantamento inicial Frame encerrado. Próxima prioridade MORI-EXP-001 APC Lc18.9–14 conforme protocolo original. Sem nova consulta externa, A/B, norma, merge ou auditoria independente.
+
+## Ciclo 050 — 28/11/2026
+UCM-VAN-001: 6d1dbcc5c3ffd7c062eb646342b6a99afd66aa71. Decisão do diretor: Vanhoozer antes da APC. Ensaio From Speech Acts to Scripture Acts prévia pp.1–7, nota12, e capítulo inicial Is There a Meaning in This Text? diretamente consultados; determinação do ato inteiro, não proposição única. Parte II ainda indisponível integralmente. Próximo VAN002 agência e intenção. Sem A/B, norma, merge ou auditoria independente.
