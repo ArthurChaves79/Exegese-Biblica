@@ -109,3 +109,6 @@ UCM-LEW-010: 699e9e93b91fd469c610da2c26e6fa91dcac2189. Consulta direta verificá
 
 ## Ciclo 034 — 28/11/2026
 MORI-REV-002: cf72e10d1e93d8f163851abdd5afd534a3c2574d. Dez UCM Lewis reabertas e método main confrontado. Nove fontes reabertas quanto a identidade/acesso, três verificações substantivas localizadas (LEW-001,006,010); LEW-009 UECF inacessível nesta tentativa. Sem certificação retroativa. PL01–04 agrupam H04a–h; APC candidata com protocolo prospectivo Lc18.9–14, Mc8 preservado EXP-002. Forte sobreposição com método. Próximo DOO-006 pístico, APC em fila experimental. Sem A/B, nova exegese, alteração normativa, merge ou auditoria independente.
+
+## Ciclo 035 — 28/11/2026
+UCM-DOO-006: cf04d739c66d3d10d9cc822320f113e049e0a7fd. Consulta web efetiva NC II cap.III §§7–8, pp.302–307,310–312,320–323 seletivas e índice DBNL. Distinguir modalidade, raiz religiosa, conteúdo, direção, fé salvífica e certeza; refinamento da formulação do diretor (sustentação ontológica vs orientação existencial). H05 candidata. Levantamento prioritário pístico consolidado, não leitura integral da teoria. Próximo: cotejo delimitado NC I/CFW e interlocução Van Til/Frame; APC preservada. Sem nova exegese, A/B, norma, merge ou auditoria independente.
