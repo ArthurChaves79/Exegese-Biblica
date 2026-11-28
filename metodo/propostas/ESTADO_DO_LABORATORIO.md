@@ -181,3 +181,6 @@ UCM-VAN-008: 9d166a76cc25a3e09339974168e4c66cdf745495. Reprodução portuguesa V
 
 ## Ciclo 058 — 28/11/2026
 MORI-EXP-001-A: 48249902fc90d0ae26558fc0446dcee9d80b764f, congelado antes de B. Resultados: 360f7f56082e426ba4c0969a99371fa656f02aac. SBLGNT Lc18.1–17 consultado efetivamente; mesmo corpus em A/B/C. A parcial (não execução integral do método), comparação exploratória não cega. APC explicita agradecimento do fariseu já observado em A, sem alteração central; escore 2, equivalência delimitada. Contraprovas distinguem moralismo e concisão legítima. Custo qualitativo não cronometrado. Sem norma, merge ou auditoria independente. Replicação integral ou protocolo separado Mc8 pendentes.
+
+## Ciclo 059 — 28/11/2026
+MORI-EXP-002-A: b05c9c6247ba18feb362bf695023499d7504e5e6. Resultados: 6724d2c93cbdc0d358a4a0b20236f0a05e613fd7. SBLGNT Mc8.27–9.1, contexto 8.14–26 e 9.2–10 efetivamente abertos; A parcial, mesmo modelo não cego. APC explicita relação opiso mou 8.33–34 já identificada em A; ganho editorial 3, inovação metodológica 2. Custo não medido; sem norma, merge ou auditoria independente. Próximo EXP003 protocolo separado ponte realidade/significância.
