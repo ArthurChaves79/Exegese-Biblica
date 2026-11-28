@@ -118,3 +118,6 @@ UCM-DOO-007: 7822db6ac4d3a07530f58946781bc471001bf6bc. NC I cap.I §§3–6 dire
 
 ## Ciclo 037 — 28/11/2026
 UCM-VTI-001: 8c6264ca9dd17a680421b28236e87a1e45e9348e. Texto extraído A Christian Theory of Knowledge, Log College Press, pp.4–6,22–23,25–26; tentativa de imagem PDF falhou, edição não certificada. Distinção Criador/criatura, verdade divina, revelação acomodada e sistematização humana; crítica à dedução unilateral. Próximo VTI-002 conhecimento analógico e controvérsia Clark/Van Til. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 038 — 28/11/2026
+UCM-VTI-002: 43ca401564322d47886055c323fb73833a72d924. Complaint e Answer diretamente consultados (imagem PDF índice 16 conferida), Frame pp.21–23 e história OPC. Atas 1946 apenas indexadas, PDF excede limite. Distinguir verdade, significado, implicações, modo, extensão e autoridade; H01 refinamento candidato. Sem alteração normativa, A/B, merge ou auditoria independente. Próximo VTI-003 antítese e efeitos noéticos.
