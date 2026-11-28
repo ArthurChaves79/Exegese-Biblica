@@ -145,3 +145,6 @@ UCM-FRA-001: 8b42af51deb1efe843e9ad2fc105eb94afb404c3. Consulta direta localizad
 
 ## Ciclo 046 — 28/11/2026
 UCM-FRA-002: 896deee150b6b94d4c1c901d9c8060a31f451c3d. Consulta efetiva ST cap.30 pp.723–724, imagem p.724 conferida, Primer e roteiro DKG for Apologetics; amostra editorial DKG índice. Distinguir objetos e perspectivas, reciprocidade sem equiparação normativa, convergência ideal não garantia de certeza. FRA-P02 candidata. Próximo FRA-003. Sem A/B, norma, merge ou auditoria independente.
+
+## Ciclo 047 — 28/11/2026
+UCM-FRA-003: 16cfff45cd7dec3dea1d45c66514ec9b7d6c3b20. NC II pp.3–5, Primer original e revisado 2008, Frame crítica cosmonômica 1972 diretamente consultados; modalidade não perspectiva, reciprocidade sem simetria normativa, FRA-P03 candidata. Método main reaberto, forte sobreposição documental. Próximo FRA-004 epistemologia e hermenêutica. Sem A/B, norma, merge ou auditoria independente.
