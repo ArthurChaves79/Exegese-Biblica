@@ -115,3 +115,6 @@ UCM-DOO-006: cf04d739c66d3d10d9cc822320f113e049e0a7fd. Consulta web efetiva NC I
 
 ## Ciclo 036 — 28/11/2026
 UCM-DOO-007: 7822db6ac4d3a07530f58946781bc471001bf6bc. NC I cap.I §§3–6 diretamente consultados na DBNL; distinção explícita pp.56–57 entre alcance negativo da crítica e localização religiosa do ponto de partida; motivos-base, ideia-base tríplice, H05. Método main reaberto. Levantamento inicial DOO-001–007 encerrado, não validação integral. Próxima frente Van Til; APC e cotejos bíblico-confessionais pendentes. Sem norma, merge, A/B ou auditoria independente.
+
+## Ciclo 037 — 28/11/2026
+UCM-VTI-001: 8c6264ca9dd17a680421b28236e87a1e45e9348e. Texto extraído A Christian Theory of Knowledge, Log College Press, pp.4–6,22–23,25–26; tentativa de imagem PDF falhou, edição não certificada. Distinção Criador/criatura, verdade divina, revelação acomodada e sistematização humana; crítica à dedução unilateral. Próximo VTI-002 conhecimento analógico e controvérsia Clark/Van Til. Sem A/B, norma, merge ou auditoria independente.
