@@ -49,3 +49,6 @@ UCM-SEM-002 1b216a0f569d166bc2b9cb1dc5cb04f47e0519db: Mendes amostra oficial, vo
 
 ## Ciclo 077 — semântica de Osborne
 UCM-HERM-OSB-002 841a14a70c2b42a1776ddf58ba2913cf1ca122e8: leitura OCR seletiva cap3 §§5–10/conclusão pp80–92. EXE03/04/05/06/07/11/11B/12B e VAL01/02/05: estrutura profunda subordinada à forma, amplitude/campo, semotaxis, sinonímia/hiponímia/oposição, análise componencial e ambiguidade; léxico interpretativo, não fato bruto. OEAR não ontologia; menor alteração contextual heurística, não neutralização de tensão. Exemplos autorais não revalidados. Próximo guia linguístico integrado inicial; aprofundamento técnico continua.
+
+## Ciclo 078 — guia linguístico integrado inicial
+LAB-GUIA-EXE02-03-04-06.md a7d8c2804e15daae0d03aa74ccebde6a2e1aa338: OSB001–002, GRK001, SEM001–002; constituição textual, tradução, morfossintaxe, amplitude/campo, relações e ambiguidade, interfaces EXE05/07/11/12B e VAL01–03/05. Mt17 §§2.4.4–2.4.5.1 confrontados, forte cobertura existente; nenhum resultado novo. Quinto agrupamento inicial concluído, crítica textual e teorias verbais ainda demandam especialização. Sem norma.
