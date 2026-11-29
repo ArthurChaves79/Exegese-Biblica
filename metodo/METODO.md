@@ -60,6 +60,8 @@ Para conexões amplas, registrar os elos e seus graus. Quando uma conclusão dep
 
 Exame documental,revisão interpretativa interna,auditoria independente e fechamento editorial são resultados diferentes. Declarar somente o que foi efetivamente feito. Documento ausente não prova inexistência histórica,mas impede atribuir-lhe conteúdo ou certificar sua execução.
 
+Ao avaliar objeções, distinguir contestação de uma proposição e contestação de sua sustentação; localizar o dado, premissa ou inferência atingida e revisar apenas as conclusões dependentes. O silêncio de uma fonte tem força negativa proporcional à expectativa fundamentada de menção, ao gênero e à cobertura disponível; não equivale automaticamente a negação.
+
 ## 4. Fontes e citação — regra principal comum
 
 Preservar texto recebido,referência,edição/localizador,cobertura,procedência e limitações. Não corrigir silenciosamente aparato,OCR,grego ou sobrescritos;registrar correção justificada em análise separada. Hash verifica integridade de arquivo,não autenticidade de edição ou fidelidade à mensagem original.
@@ -134,6 +136,8 @@ Situar o estágio redentivo;avaliar citações,referências explícitas,alusões
 
 ### EXE-09B — Análise cosmovisional,quando pertinente
 
+Distinguir abstração disciplinar legítima de redução ontológica. Não identificar aspecto modal, disciplina, tema textual e entidade concreta. A análise cosmovisional esclarece pressupostos, estrutura criacional e direção religiosa conforme evidência; não substitui a demonstração linguística ou histórica nem impõe inventário modal.
+
 Examinar realidades criacionais identificáveis,sua estrutura e direção e as relações com queda,redenção e consumação,somente quando os dados sustentarem a investigação. Diferenciar o que a passagem afirma do que a articulação teológica infere. Correspondências declaradas,estruturais e temáticas exigem avaliação própria;uma tabela simétrica não fornece confiança por si. Distinguir realidade penúltima e consumação sem impor trajetória universal a toda passagem. Remeter evidência à seção3 e evitar repetição com13B.
 
 ### EXE-10 — História da interpretação
@@ -173,6 +177,8 @@ Aprofundar os temas efetivamente sustentados:raízes significativas,textos-chave
 Selecionar loci pertinentes,diferenciando afirmação local,pressuposto,inferência forte/possível e especulação. Explicar confirmação,nuance e limite diante do ensino global. Comparar credos,confissões e formulações históricas somente quando consultados e pertinentes,sem torná-los prova da leitura local. Avaliar controvérsias com evidência e hierarquia clara;evitar um tratado obrigatório de todos os loci.
 
 ### EXE-13B — Antropologia,ética e sabedoria
+
+Quando pertinente, investigar elementos písticos (convicções e compromissos que orientam a existência e expressam sua direção religiosa), distinguindo-os da sustentação ontológica da criatura por Deus, da modalidade pística e da fé salvífica. Não reduzir agência a crença consciente nem deduzir condição espiritual ou motivação secreta de ação isolada.
 
 Distinguir estrutura criacional e direção religiosa, crenças articuladas, confiança, disposição e resposta; não identificar automaticamente coração bíblico, modalidade pística, raiz religiosa e fé salvífica. Examinar a integralidade da pessoa sem reduzir motivos a uma dimensão nem presumir diagnóstico secreto. Perspectivas normativa, situacional e existencial podem esclarecer a mesma realidade sem constituir módulos adicionais.
 
