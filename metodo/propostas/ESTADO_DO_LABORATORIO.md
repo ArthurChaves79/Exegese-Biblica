@@ -235,3 +235,6 @@ EXP004 A2 6fe05bc53a3a6b6f3c3bf776e923ca42e860a069, B 7ed94e4f8e9cd9ca2b3f5d4101
 
 ## Ciclo 075 — 29/11/2026
 LAB-GUIA-EXE10B-VAL 1fd8e962a19ff42216afa7584b166bb269cffbfb: síntese documental MORI-BASE, PLA001, VTI008, FRA005, VAN008 e EXP004; confronto direto seção3/EXE10B/VAL do método main dd63947d9aafd9d9c04e801f78dfd832572c3211. Distinções epistemológicas e objeções, aplicação autocritica ao experimento; forte sobreposição normativa. Quatro de cinco grupos de guias produzidos; sem nova leitura primária ou auditoria independente. Próximo P03 Kelley/Mendes, depois P01 Osborne §§5–10/conclusão; guia linguístico após aprofundamento. Sem norma/merge.
+
+## Ciclo 076 — 29/11/2026
+UCM-SEM-002 1b216a0f569d166bc2b9cb1dc5cb04f47e0519db: Kelley e Mendes OneDrive com extração insuficiente/vazia; recuperação alternativa Mendes amostra oficial (p13 cotejo visual), Kelley descrição e resenha secundária. Pesquisa direta Joosten 2020, particípio verbal, referência temporal e sistema TAM; divergência Cook não adjudicada. Matriz vinculada. Próximo P01 Osborne §§5–10/conclusão; posteriormente P03 Cook/Joosten e alternativa de acesso às gramáticas; guia linguístico após aprofundamento. Sem norma/merge, nova exegese ou auditoria independente.
