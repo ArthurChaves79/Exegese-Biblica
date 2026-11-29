@@ -17,6 +17,10 @@ O controle registra trabalho do Laboratório e da produção exegética conforme
 
 Os perfis são funções de atribuição manual. No Laboratório, HERM-01–07 e as frentes LAB continuam sendo papéis e estruturas científicas. Por exemplo, uma missão HERM-01/P01 pode caber a CODEX-BIB, HERM-05/P05 a CODEX-VAL e P07 a CODEX-AUD. HERM-02/07 podem envolver MET e BIB, HERM-03/06 MET e EXE, e HERM-04 VAL e AUD. A correspondência depende da entrega. Os IDs HERM, LAB, UCM, MORI, EXP e MIN permanecem nas referências dos registros de origem. A fila e a evidência científica continuam no plano mestre e nos ciclos da [branch de pesquisa](https://github.com/ArthurChaves79/Exegese-Biblica/tree/f27f8943abc3a5211eb6d9a1e6efc0b8c89d3edd/metodo/propostas).
 
+## Preparação de estudos exegéticos
+
+Para trabalho associado a uma perícope, use a [preparação interativa e autorização](PREPARACAO-EXEGETICA.md). O planejamento administrativo abaixo usa um exemplo bibliográfico do Laboratório. Missões substantivas de análise devem ter estudo, perguntas e aprovação prévia do pesquisador.
+
 ## Operação
 
 Use um clone Git com Python 3 e um banco de trabalho fora do repositório. Mantenha um banco mestre por equipe, administrado pelo pesquisador ou por operador designado. O exemplo usa uma missão fictícia e pressupõe um relatório já escrito em `../relatorio.md`. Para trabalho real, confira o método publicado na main e informe o commit correspondente. O programa verifica que o arquivo do método existe nesse commit no clone. A confirmação da publicação e vigência é responsabilidade da coordenação.

@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 import re
 import sqlite3
-import subprocess
 from uuid import uuid4
 
 from exegese import ROOT, catalog, digest
+import preparacao as prep
+from preparacao import COMMIT, IDENTIFICADOR, SHA256, exigir
 
 PERFIS = {
     'CODEX-MET': 'Coerência com o método vigente e impacto de propostas',
@@ -20,21 +21,87 @@ PERFIS = {
     'CODEX-RAG': 'Recuperação documental com proveniência e estatuto',
     'CODEX-ED': 'Preparação editorial e conferência dos produtos',
 }
-IDENTIFICADOR = re.compile(r'[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+')
-COMMIT = re.compile(r'[0-9a-f]{40}')
-SHA256 = re.compile(r'[0-9a-f]{64}')
+CAMPOS_MISSAO = {
+    'criar': 'escopo referencia metodo dependencias documentos sucede categoria estudo perguntas',
+    'atribuir': 'perfil responsavel',
+    'iniciar': '',
+    'entregar': 'resumo evidencia limites sha256',
+    'revisar': 'entrega parecer',
+    'devolver': 'entrega parecer',
+    'aprovar': 'entrega decisao',
+}
+PERFIS_ANALISE = {'CODEX-EXE', 'CODEX-LING'}
+MARCADOR_ANALISE = re.compile(r'(?<![A-Z0-9])(?:EXE|VAL)[- ]?\d', re.I)
 
 
-def exigir(condicao, mensagem):
-    if not condicao:
-        raise ValueError(mensagem)
+def dependencias_aprovadas(missoes, missao):
+    pendencias = [dep for dep in missao['dependencias'] if missoes[dep]['estado'] != 'aprovada']
+    exigir(not pendencias, 'Dependências sem aprovação: ' + ', '.join(pendencias))
 
 
-def aplicar(missoes, evento):
-    acao, codigo, ator, dados = (evento[chave] for chave in
-                                ('acao', 'missao', 'ator', 'dados'))
+def conferir_vinculo(dados, estudos, codigo):
+    categoria = dados['categoria']
+    exigir(categoria in ('administrativa', 'exploratoria', 'analise'), 'Categoria inválida.')
+    id_estudo = dados['estudo']
+    perguntas = dados['perguntas']
+    prep.lista(perguntas, prep.texto, 'perguntas da missão')
+    exigir(len(perguntas) == len(set(perguntas)), 'IDs de pergunta devem ser distintos.')
+    if categoria == 'analise':
+        exigir(perguntas, 'Uma análise deve indicar as perguntas associadas ao escopo.')
+    else:
+        exigir(not perguntas, 'Vínculo a perguntas reservado a missões de análise.')
+    if categoria != 'administrativa':
+        exigir(id_estudo in estudos, 'Vínculo obrigatório com um estudo preparado.')
+        exigir(dados['metodo'] == estudos[id_estudo]['metodo'],
+               'O método da missão deve coincidir com o método fixado no estudo.')
+        conferir_perguntas(dados, estudos[id_estudo])
+        return
+    exigir(id_estudo is None, 'Missão vinculada deve ser exploratória ou de análise.')
+    referencias = (codigo, dados['referencia'], dados['escopo'], *dados['documentos'])
+    referencias_estudo = {*estudos, *(e['pacote']['pericope'] for e in estudos.values())}
+    exigir(not any(ref in referencias_estudo or MARCADOR_ANALISE.search(ref)
+                   for ref in referencias),
+           'Vínculo obrigatório. Classifique o trabalho associado ao estudo.')
+
+
+def conferir_perguntas(missao, estudo):
+    ativas = {p['id'] for p in estudo['pacote']['perguntas'] if p['status'] != 'desativada'}
+    exigir(set(missao['perguntas']) <= ativas, 'A missão deve se vincular a perguntas ativas.')
+
+
+def conferir_perfil(missao, perfil):
+    exigir(perfil not in PERFIS_ANALISE or missao.get('categoria') in ('analise', 'exploratoria'),
+           'Perfil exegético exige categoria vinculada a um estudo.')
+
+
+def conferir_metodo(estudo, evento):
+    # A referência verificada na gravação permite reexecutar o histórico sem rede.
+    blob = evento.get('blob_main')
+    exigir(isinstance(blob, str) and COMMIT.fullmatch(blob), 'Verificação do método ausente.')
+    exigir(estudo['modalidade'] == 'experimental' or blob == estudo['blob'],
+           'Método oficial deixou de coincidir com a main verificada.')
+
+
+def liberar_analise(missoes, estudo, missao, evento):
+    exigir(estudo['autorizacao'], 'Análise bloqueada. Falta autorização expressa vigente.')
+    conferir_metodo(estudo, evento)
+    dependencias_aprovadas(missoes, missao)
+    conferir_perguntas(missao, estudo)
+    return estudo['autorizacao']['sha256']
+
+
+def aplicar(missoes, estudos, evento, legado=False):
+    acao, ator, dados = (evento[chave] for chave in ('acao', 'ator', 'dados'))
+    exigir(ator == prep.identidade(ator), 'Identidade inválida.')
+    if acao in prep.ACOES:
+        if acao == 'estudo-decidir' and dados['decisao'] == 'autorizar':
+            estudo = estudos.get(evento['estudo'])
+            exigir(estudo, 'Estudo desconhecido.')
+            conferir_metodo(estudo, evento)
+        prep.aplicar_estudo(estudos, evento)
+        return
+    codigo = evento['missao']
     exigir(bool(IDENTIFICADOR.fullmatch(codigo)), 'ID de missão inválido.')
-    exigir(bool(ator) and ator == ator.strip().casefold(), 'Identidade inválida.')
     for valor in dados.values():
         if isinstance(valor, str):
             exigir(bool(valor.strip()), 'Campos textuais precisam de conteúdo.')
@@ -48,30 +115,62 @@ def aplicar(missoes, evento):
         exigir(anterior is None or anterior in missoes, 'Missão anterior desconhecida.')
         exigir(len(dados['documentos']) == len(set(dados['documentos'])),
                'IDs documentais devem ser distintos.')
+        if not legado:
+            prep.esquema(dados, CAMPOS_MISSAO[acao])
+            conferir_vinculo(dados, estudos, codigo)
         missoes[codigo] = {**dados, 'estado': 'planejada'}
         return
 
     exigir(codigo in missoes, 'Missão desconhecida.')
+    if not legado:
+        exigir(acao in CAMPOS_MISSAO, 'Ação de missão desconhecida.')
+        prep.esquema(dados, CAMPOS_MISSAO[acao])
     missao = missoes[codigo]
+    analise = missao.get('categoria') == 'analise'
     origem = {
-        'atribuir': 'planejada', 'entregar': 'atribuida', 'revisar': 'entregue',
+        'atribuir': 'planejada', 'entregar': 'iniciada' if analise else 'atribuida',
+        'iniciar': 'atribuida', 'revisar': 'entregue',
         'aprovar': 'revisada', 'devolver': 'entregue',
     }
     origem_valida = missao['estado'] == origem.get(acao)
+    if acao == 'iniciar' and analise:
+        origem_valida = missao['estado'] in ('atribuida', 'iniciada')
     if acao == 'devolver':
         origem_valida = missao['estado'] in ('entregue', 'revisada')
-    exigir(origem_valida,
-           'Transição incompatível com o estado da missão.')
+    if acao == 'entregar' and analise:
+        estudo = estudos[missao['estudo']]
+        aprovado = liberar_analise(missoes, estudo, missao, evento)
+        exigir(missao.get('autorizacao_inicio') == aprovado,
+               'Registre o início ou a retomada com a autorização vigente antes da entrega.')
+    exigir(origem_valida, 'Transição incompatível com o estado da missão.')
     if acao == 'atribuir':
         exigir(dados['perfil'] in PERFIS, 'Perfil desconhecido.')
+        if not legado:
+            conferir_perfil(missao, dados['perfil'])
         responsavel = dados['responsavel']
         exigir(responsavel == responsavel.strip().casefold(), 'Responsável inválido.')
-        missao.update(dados, estado='atribuida')
+        missao.update(perfil=dados['perfil'], responsavel=responsavel, estado='atribuida')
+        return
+    if acao == 'iniciar':
+        exigir(analise and not legado, 'Início reservado a missões de análise vinculadas.')
+        exigir(ator == missao['responsavel'], 'Início reservado ao responsável atribuído.')
+        estudo = estudos[missao['estudo']]
+        aprovado = liberar_analise(missoes, estudo, missao, evento)
+        exigir(missao.get('autorizacao_inicio') != aprovado, 'A missão já iniciou nesta autorização.')
+        missao.update(estado='iniciada', autorizacao_inicio=aprovado)
+        estudo['estado'] = 'execucao-iniciada'
         return
     if acao == 'entregar':
         exigir(ator == missao['responsavel'], 'Entrega reservada ao responsável atribuído.')
-        pendencias = [dep for dep in missao['dependencias'] if missoes[dep]['estado'] != 'aprovada']
-        exigir(not pendencias, 'Dependências sem aprovação: ' + ', '.join(pendencias))
+        if not legado:
+            exigir(missao.get('categoria') != 'exploratoria',
+                   'Registre leitura exploratória no pacote de preparação do estudo.')
+            conferir_perfil(missao, missao['perfil'])
+            if not analise:
+                conferir_vinculo({**missao, 'categoria': 'administrativa',
+                                   'estudo': None, 'perguntas': []},
+                                  estudos, codigo)
+        dependencias_aprovadas(missoes, missao)
         exigir(bool(SHA256.fullmatch(dados['sha256'])), 'Hash da evidência inválido.')
         missao.update(resultado=dados, entrega=evento['id'], estado='entregue')
         return
@@ -85,45 +184,81 @@ def aplicar(missoes, evento):
             missao.pop('entrega')
             missao.pop('revisor', None)
             missao.pop('parecer', None)
-            missao.update(estado='atribuida')
+            missao.update(estado='iniciada' if analise else 'atribuida')
     elif acao == 'aprovar':
         exigir(ator != missao['responsavel'], 'O responsável pela entrega não pode aprová-la.')
         missao.update(aprovador=ator, decisao=dados['decisao'], estado='aprovada')
 
 
 def carregar(conexao):
-    missoes = {}
+    missoes, estudos = {}, {}
     eventos = []
     ids = set()
+    houve_migracao = False
     for (registro,) in conexao.execute('SELECT registro FROM eventos ORDER BY sequencia'):
         evento = json.loads(registro)
         exigir(evento['id'] not in ids, 'ID de evento duplicado.')
         data = datetime.fromisoformat(evento['data'])
         exigir(data.utcoffset() == timezone.utc.utcoffset(data), 'Data do evento deve estar em UTC.')
-        aplicar(missoes, evento)
+        versao = evento.get('schema', 1)
+        exigir(type(versao) is int and versao in (1, 2), 'Schema de evento inválido.')
+        if versao == 1:
+            exigir(not houve_migracao
+                   and evento['acao'] not in (*prep.ACOES, 'iniciar')
+                   and not {'categoria', 'estudo', 'perguntas'} & evento['dados'].keys(),
+                   'Evento legado fora da sequência de migração.')
+        houve_migracao = houve_migracao or versao == 2
+        aplicar(missoes, estudos, evento, legado=versao == 1)
         ids.add(evento['id'])
         eventos.append(evento)
-    return missoes, eventos
+    return missoes, estudos, eventos
 
 
-def operar(banco, acao, evento=None):
-    """Serializa gravações e confere o histórico pelo replay das transições."""
+def operar(banco, acao, evento=None, estudo=None, formato='markdown'):
+    """Grava missões e estudos na mesma transação, com validação pelo replay."""
     conexao = sqlite3.connect(banco, isolation_level=None)
     try:
         conexao.execute(
             'CREATE TABLE IF NOT EXISTS eventos (sequencia INTEGER PRIMARY KEY, registro TEXT NOT NULL)'
         )
         conexao.execute('BEGIN IMMEDIATE' if evento else 'BEGIN')
-        missoes, eventos = carregar(conexao)
+        missoes, estudos, eventos = carregar(conexao)
         if evento:
-            aplicar(missoes, evento)
+            exigir(evento['acao'] == acao, 'A ação deve coincidir com o evento.')
+            exigir(evento['schema'] == 2, 'Novas operações exigem o schema de eventos atual.')
+            exigir(not any(e['id'] == evento['id'] for e in eventos), 'ID de evento duplicado.')
+            missao = missoes.get(evento.get('missao'), {})
+            if acao == 'iniciar' or (acao == 'entregar' and missao.get('categoria') == 'analise') or (
+                    acao == 'estudo-decidir' and evento['dados']['decisao'] == 'autorizar'):
+                evento['blob_main'] = prep.blob_metodo(prep.main_verificada())
+            if acao in ('criar', 'entregar'):
+                dados = evento['dados'] if acao == 'criar' else missao
+                if dados.get('categoria', 'administrativa') == 'administrativa':
+                    protegidos = {d['id'] for d in catalog(ROOT) if d['path'].startswith('estudos/')}
+                    exigir(not protegidos.intersection([dados.get('referencia'),
+                                                      *dados.get('documentos', [])]),
+                           'Documento de estudo exige vínculo explícito e categoria de trabalho.')
+            aplicar(missoes, estudos, evento)
             conexao.execute('INSERT INTO eventos (registro) VALUES (?)',
                             (json.dumps(evento, ensure_ascii=False),))
         conexao.commit()
         if acao == 'historico':
             return eventos
+        if acao == 'estudos':
+            return {id_: {'estado': r['estado'], 'pericope': r['pacote']['pericope']}
+                    for id_, r in sorted(estudos.items())}
         if acao == 'verificar':
             return {'missoes': len(missoes), 'eventos': len(eventos)}
+        if acao.startswith('estudo-'):
+            exigir(estudo in estudos, 'Estudo desconhecido.')
+            registro = estudos[estudo]
+            if acao == 'estudo-exportar':
+                if formato == 'json':
+                    return prep.pacote_exportavel(estudo, registro)
+                return prep.relatorio(estudo, registro, missoes)
+            return {'estudo': estudo, 'estado': registro['estado'],
+                    'revisao': registro['revisao'],
+                    'sha256': prep.pacote_exportavel(estudo, registro)['sha256']}
         return missoes
     finally:
         conexao.close()
@@ -133,7 +268,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--banco', type=Path, help='Banco SQLite de trabalho, fora do acervo')
     sub = parser.add_subparsers(dest='acao', required=True)
-    for nome in ('perfis', 'listar', 'historico', 'verificar'):
+    for nome in ('perfis', 'listar', 'historico', 'verificar', 'estudos'):
         sub.add_parser(nome)
     conferir = sub.add_parser('conferir')
     conferir.add_argument('missao')
@@ -141,6 +276,7 @@ def main():
     campos = {
         'criar': ('escopo', 'referencia', 'metodo'),
         'atribuir': ('perfil', 'responsavel'),
+        'iniciar': (),
         'entregar': ('resumo', 'evidencia', 'arquivo', 'limites'),
         'revisar': ('entrega', 'parecer'),
         'devolver': ('entrega', 'parecer'),
@@ -152,7 +288,11 @@ def main():
         comando.add_argument('--ator', required=True)
         for campo in argumentos:
             comando.add_argument('--' + campo, required=True)
+    prep.registrar_comandos(sub)
     criar = sub.choices['criar']
+    criar.add_argument('--categoria', choices=('administrativa', 'exploratoria', 'analise'))
+    criar.add_argument('--estudo', help='ID do estudo preparado')
+    criar.add_argument('--pergunta', action='append', default=[], dest='perguntas')
     criar.add_argument('--dependencia', action='append', default=[], dest='dependencias')
     criar.add_argument('--sucede', help='ID da missão anterior, preservada no histórico')
     criar.add_argument('--documento', action='append', default=[], dest='documentos')
@@ -170,35 +310,41 @@ def main():
         if args.acao in campos:
             dados = {campo: getattr(args, campo) for campo in campos[args.acao]}
             if args.acao == 'criar':
-                exigir(bool(COMMIT.fullmatch(args.metodo)), 'Informe o commit completo do método.')
-                consulta = subprocess.run(
-                    ['git', 'cat-file', '-t', args.metodo + ':metodo/METODO.md'],
-                    cwd=ROOT, capture_output=True, text=True, check=False,
-                )
-                exigir(consulta.stdout.strip() == 'blob', 'Método ausente no commit Git local.')
+                prep.blob_metodo(args.metodo)
                 ids = {doc['id'] for doc in catalog(ROOT)}
                 exigir(set(args.documentos) <= ids, 'ID documental ausente de documentos.json.')
                 dados.update(documentos=args.documentos, dependencias=args.dependencias,
-                             sucede=args.sucede)
+                             sucede=args.sucede, categoria=args.categoria or 'administrativa',
+                             estudo=args.estudo, perguntas=args.perguntas)
             elif args.acao == 'atribuir':
                 dados['responsavel'] = dados['responsavel'].strip().casefold()
             elif args.acao == 'entregar':
                 dados['sha256'] = digest(Path(dados.pop('arquivo')))
             evento = {
-                'acao': args.acao, 'missao': args.missao, 'ator': args.ator.strip().casefold(),
+                'acao': args.acao, 'missao': args.missao, 'ator': prep.identidade(args.ator),
+                'schema': 2,
                 'id': uuid4().hex, 'data': datetime.now(timezone.utc).isoformat(), 'dados': dados,
             }
+        elif args.acao in prep.ACOES:
+            evento = {'acao': args.acao, 'estudo': args.estudo, 'ator': prep.identidade(args.ator),
+                      'schema': 2, 'id': uuid4().hex, 'data': datetime.now(timezone.utc).isoformat(),
+                      'dados': prep.dados_cli(args)}
         else:
             exigir(banco.is_file(), 'Banco de missões ainda inexistente.')
-        resultado = operar(banco, args.acao, evento)
+        resultado = operar(banco, args.acao, evento, estudo=getattr(args, 'estudo', None),
+                           formato=getattr(args, 'formato', 'markdown'))
         if args.acao == 'conferir':
             entrega = resultado.get(args.missao, {}).get('resultado')
             exigir(entrega and digest(args.arquivo) == entrega['sha256'],
                    'Entrega ausente ou arquivo divergente.')
             resultado = entrega
-        elif evento:
+        elif evento and args.acao in campos:
             resultado = resultado[args.missao]
-        print(json.dumps(resultado, ensure_ascii=False, indent=2))
+        if isinstance(resultado, str):
+            print(resultado, end='')
+        else:
+            print(json.dumps(resultado, ensure_ascii=False, indent=2,
+                             sort_keys=args.acao == 'estudo-exportar'))
         return 0
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
         print('ERRO: ' + str(exc))
