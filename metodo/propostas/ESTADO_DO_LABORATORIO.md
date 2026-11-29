@@ -261,3 +261,6 @@ UCM-GRK-004 67d5b4364611f0cb359aa1e556c180a304f27d8e: Pennington 2009 introduç�
 
 ## Ciclo 084 — 29/11/2026
 UCM-GRK-005 e2a23c48b6aedc31a8beb7a343e5dd71ccaf6cd1: excertos primários Levinsohn (ordem, BART, foco), sumário e resumo bibliográfico; não leitura integral nem cotejo bíblico novo. Matriz vinculada. Próximo Runge, voz média/aspecto ainda pendentes, P01 crítica textual e índice guias. Sem norma/merge/auditoria.
+
+## Ciclo 085 — 29/11/2026
+UCM-GRK-006 d3b915ce174951241ac72b7db973fb52f9080c13: Runge amostra §§1.1–1.2, 2.3–2.5 seletivos; Mt17.13 exemplo autoral, sem cotejo independente. Próximo teste Mt17.10–20, P01 crítica textual, índice guias; aspecto/voz pendentes. Sem norma/merge/auditoria.
