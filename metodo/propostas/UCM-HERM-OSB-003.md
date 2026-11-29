@@ -1,0 +1,3 @@
+# UCM-HERM-OSB-003
+
+Ciclo 087. Osborne The Hermeneutical Spiral IVP1991, OneDrive !1771, extração offsets279500–294500 pp93–98 seletivas. Cap4 Syntax, não crítica textual (corrige planejamento). Retórica, gramática e semântica interdependentes; análise e recomposição de proposições, Nida/Taber e Beekman/Callow mediados. Ef2.8–9 decomposição não adjudica touto; Fm4–7 e Fp2.6 paráfrases interpretativas não dados independentes. Relações cronologia, simultaneidade, contraste, razão/resultado, meio/fim, condição/consequência, concessão, fundamento/conclusão. Preservar forma, força, relações e particularidade, não substituir texto por kernels. EXE04/05/06/07/11 VAL04/05. Sem cotejo visual, norma ou leitura integral.
