@@ -164,3 +164,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## EXE-08C — RC1
 - Conferência interna dos nove versículos em EXE-08C-conferencia-RC1.md; enriquecimentos integrados ao manuscrito. Tradução mantida provisoriamente. Próximo EXE-09; EXE-08 histórico-cultural não certificado, aparato e léxicos pendentes.
+
+## EXE-09 — primeira rodada RC1
+- Antecedentes patriarcais e êxodo registrados em EXE-09-antecedentes-patriarcais-exodo-RC1.md; VAL06 localizado, sem auditoria independente. Próximo Dt 10.16/30.1–10, profetas e Rm 11.8. Sem novo cotejo crítico.
