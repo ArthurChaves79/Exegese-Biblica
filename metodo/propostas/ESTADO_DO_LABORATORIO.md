@@ -208,3 +208,6 @@ Plano mestre e400c0dc1a51cfc2847475ac5f6fa5376f1dd29e criado; carteira P01–P08
 
 ## Ciclo 066 — 29/11/2026
 Diretriz de aproveitamento integral incorporada ao plano mestre (51ebb8809b43f4962fc2ec84943408ac86a29aac). UCM-GRK-001 846c90cd5e9f1caf5374838138783422af8b3703: Rega/Bergmann 2004, leitura OCR seletiva de ficha/prefácio/sumário, §§4.2–4.6,5.1 e lição36; modo/força/verdade, voz/agência, pronome/ênfase; limites didáticos e aspecto pendente. Matriz EXE 15ca4cb7d996bc77bf911905635bd771bd5dad2a registra destinos candidatos, incluindo OSB001 e fila das 49 UCM históricas. Próximo P03 hebraico (Gusso/Kelley/Mendes conforme acesso). Sem mudança normativa, merge ou auditoria independente.
+
+## Ciclo 067 — 29/11/2026
+Integração retrospectiva das sete séries UCM e interlocutores Kaiser/Hirsch/Austin/Wolterstorff em LAB-MATRIZ-EXE.md; método main reaberto (blob retornado dd63947d9aafd9d9c04e801f78dfd832572c3211). Onze agrupamentos de contribuição com destinos, limites e decisões candidatas. Revisão seletiva de consolidações, não auditoria independente ou releitura integral. Proposta de três níveis (norma, fundamentação auxiliar, patrimônio). Próxima ação: guia científico auxiliar integrado EXE05/07/11, confronto ilustrativo Mt17, depois P03 hebraico. EXP004 preservado; sem alteração normativa ou merge.
