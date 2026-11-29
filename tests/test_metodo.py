@@ -43,6 +43,24 @@ class MetodoTest(unittest.TestCase):
         (d/'notas-logos.json').write_text(json.dumps({'notes':[dict(id='N001',master=dict(path='a.md',anchor='perdida'),sources=[])]}))
         self.assertTrue(any('Âncora de nota ausente' in e for e in app.audit(self.root)))
 
+    def test_fontes_de_notas_url_ancora_e_arquivo(self):
+        (self.root/'a.md').write_text('<a id="n001"></a>\n### 4.2 A censura à geração — 17.17\n', encoding='utf-8')
+        self.cadastro([self.doc('A','a.md')])
+        d=self.root/'estudos/teste';d.mkdir(parents=True)
+        note=dict(id='N001',master=dict(path='a.md',anchor='n001'),
+                  sources=['https://example.org/texto#v17','a.md',
+                           'a.md#42-a-censura-à-geração--1717','a.md#n001'])
+        file=d/'notas-logos.json'
+        file.write_text(json.dumps({'notes':[note]}), encoding='utf-8')
+        self.assertEqual(app.audit(self.root),[])
+        note['sources']=['a.md#ausente','nada.md#n001','https:///sem-host','../fora.md']
+        file.write_text(json.dumps({'notes':[note]}), encoding='utf-8')
+        errors=app.audit(self.root)
+        self.assertEqual(len(errors),4)
+        self.assertTrue(any('Âncora de fonte ausente' in e for e in errors))
+        self.assertTrue(any('Fonte de nota ausente' in e for e in errors))
+        self.assertTrue(any('URL de fonte inválida' in e for e in errors))
+
     def test_acervo_parcial_recuperavel_com_aviso_e_revisao(self):
         (self.root/'relatorio.md').write_text('Emanuel')
         (self.root/'revisao.md').write_text('Eco deliberado não demonstrado')
