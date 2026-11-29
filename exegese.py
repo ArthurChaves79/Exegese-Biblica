@@ -167,7 +167,16 @@ def audit(root):
                     content = target.read_text(encoding='utf-8')
                     anchors = set(re.findall(r'\bid=["\']([^"\']+)["\']', content))
                     used = set()
-                    for heading in re.findall(r'^#{1,6}\s+(.+?)\s*#*\s*
+                    for heading in re.findall(r'^#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$', content, re.M):
+                        slug = re.sub(r'[^\w\- ]', '', heading.lower()).replace(' ', '-')
+                        candidate = slug
+                        count = 1
+                        while candidate in used:
+                            candidate = f'{slug}-{count}'
+                            count += 1
+                        used.add(candidate)
+                    if unquote(fragment) not in anchors | used:
+                        errors.append('Âncora de fonte ausente: ' + source)
     return errors
 
 def index(root):
