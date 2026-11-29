@@ -173,3 +173,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## EXE-09 — terceira rodada RC1
 - Criado EXE-09-desenvolvimento-profetico-RC1.md e integrado ao manuscrito: Is 6.9–10; Jr 5.20–25; 31.31–34; Ez 36.22–28. VAL06 localizado. Próximo Rm 11.7–10 e Is 29.10, contexto Rm 9–11; depois síntese EXE09.
+
+## Método homologado e Rm 11.8
+- Main verificada em 3fdab269bd7b409e2daae8a4d2ad8c2e31fda47e; vínculo atualizado sem reinício. Relatório EXE-09-Rm11-8-metodo-homologado.md. Próximo checkpoint EXE09 e EXE09B pertinente. Limpeza editorial integral e cadastro documental pendentes.
