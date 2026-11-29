@@ -1,5 +1,7 @@
 # Continuidade operacional
 
+**Nesta branch: RC1 não homologada.** Para uso voluntário da candidata, fixar o commit e ler `metodo/METODO.md` e as seções pertinentes de `metodo/fundamentacao/GUIA-CIENTIFICO.md`. A main continua vigente; não declarar adoção oficial nem sincronização automática. Para migração, seguir `metodo/fundamentacao/MIGRACAO-RC1.md`.
+
 1. O corpo normativo principal é [metodo/METODO.md](metodo/METODO.md). Ler suas regras comuns e análises pertinentes. Originais, backups e propostas são fontes históricas, não orientações vigentes concorrentes.
 2. **Vinculação obrigatória de novos estudos:** todo estudo novo ou retomado deve adotar a versão vigente de `metodo/METODO.md` no ramo principal, inclusive a regra transversal de orientação comunicativa, os checkpoints de retorno à perícope e o controle de deriva. Antes de criar o estudo, registrar pergunta inicial do pesquisador, hipótese comunicativa provisória, progressão textual e lacunas; não declarar EXE-11 concluído. Se o estudo ocorrer em branch antiga, verificar diferenças do método e integrar a norma atual sem sobrescrever o trabalho. Não começar nova perícope sob versão obsoleta do método.
 3. Antes de continuar um estudo, ler README, CONTINUIDADE.md, estado.json, perguntas.md e decisoes.md; consultar documentos.json e o manuscrito acadêmico identificado. Para Mateus, começar por estudos/mateus/17-14-20/manuscrito-academico.md e pela revisão de adequação. documento-mestre.md conserva o dossiê e suas âncoras.
