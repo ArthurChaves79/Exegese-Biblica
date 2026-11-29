@@ -229,3 +229,6 @@ MORI-EXP-004-corpus dab9982dd5389926086435e166833fb74aab3599: base fixa confirma
 
 ## Ciclo 073 — 29/11/2026
 MORI-EXP-004-A 6b4000a2299b17cfc7c23597ba1f12470eb4e743: corpus complementado e A parcial congelado, Tg2.1–13, análise, tradução própria, síntese e aplicação; notas SBLGNT 11 e Meyer, resumos lexicais, Lv19 NET/NIV; aparato moderno, léxico especializado e história/recepção integral ausentes. Sem revisão A2/B. Próximo executar A2 e B a partir do mesmo A e corpus, orçamento igual, declarar contaminação e limites, controles C. Sem norma ou merge.
+
+## Ciclo 074 — 29/11/2026
+EXP004 A2 6fe05bc53a3a6b6f3c3bf776e923ca42e860a069, B 7ed94e4f8e9cd9ca2b3f5d41017fd6c6a5b2d7b0, resultado 91a03115bf2f467dfc18e55347449901f022069a: três refinamentos comuns (vv5–7,10–11,12–13), controles C e avaliação interna; nenhum ganho específico B demonstrado; rastreabilidade possível. A parcial, revisão dos registros, mesmo modelo/sessão, B conhece A2, sem cegamento, tempo não medido. Próximo guia EXE10B/VAL, depois P03 e P01; sem norma/merge.
