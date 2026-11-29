@@ -244,3 +244,6 @@ UCM-HERM-OSB-002 841a14a70c2b42a1776ddf58ba2913cf1ca122e8: Osborne 1991 exemplar
 
 ## Ciclo 078 — 29/11/2026
 LAB-GUIA-EXE02-03-04-06 a7d8c2804e15daae0d03aa74ccebde6a2e1aa338: síntese OSB001–002, GRK001, SEM001–002; método main dd63947d9aafd9d9c04e801f78dfd832572c3211 e Mt17 §§2.4.4–2.4.5.1 72b1603b7af76c274a308c2f2e0d6a88ea8cf315 reabertos. Cinco de cinco agrupamentos iniciais produzidos, não conclusão do programa. Sem nova leitura primária, exegese ou auditoria independente. Próximo P03 Cook/Joosten conforme acesso, depois P02 grego e P01 crítica textual/Osborne cap4; índice de guias para transferência futura, sem intervir na revisão paralela. Sem norma/merge.
+
+## Ciclo 079 — 29/11/2026
+UCM-SEM-003 00478d8916185b1ec68498c383a7cb6f941b10c6: Cook The Biblical Hebrew Verbal System in Action pp1–11 seletivo, p4/11 cotejo visual; Finite Verbal Forms excerto p23, screenshot falhou; Joosten 2020 reaberto. Comparação qatal/yiqtol/weqatal/particípio, perfectivo/perfeito e significado composicional; monografias não lidas, divergência não adjudicada. Matriz vinculada. Próximo P03 cotejo textual 1Sm1 e exemplos Joosten, depois P02 grego e P01 crítica textual. Índice dos guias pendente. Sem norma, merge ou auditoria independente.
