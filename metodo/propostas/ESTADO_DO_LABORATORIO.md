@@ -226,3 +226,6 @@ LAB-GUIA-EXE13B-14 1245cbd6eb2d2130cf22b19ad819657487e6ddee: integração docume
 
 ## Ciclo 072 — 29/11/2026
 MORI-EXP-004-corpus dab9982dd5389926086435e166833fb74aab3599: base fixa confirmada c9a37961b448e051aea912bab4dc40a131790d6a no commit 970da43; main por nome retornou blob distinto. SBLGNT, Meyer aparato histórico, Doriani e IVP consultados seletivamente; NET 403 (excertos indexados), Smyth excerto, léxico especializado e cotejo canônico pendentes. Corpus inicial registrado antes de A; preparação parcial, não braço executado/congelado. Próximo conferir notas cap2, contexto e fontes canônicas/léxico, fechar corpus e executar A conforme protocolo, depois A2/B separados. Sem norma, merge ou auditoria independente.
+
+## Ciclo 073 — 29/11/2026
+MORI-EXP-004-A 6b4000a2299b17cfc7c23597ba1f12470eb4e743: corpus complementado e A parcial congelado, Tg2.1–13, análise, tradução própria, síntese e aplicação; notas SBLGNT 11 e Meyer, resumos lexicais, Lv19 NET/NIV; aparato moderno, léxico especializado e história/recepção integral ausentes. Sem revisão A2/B. Próximo executar A2 e B a partir do mesmo A e corpus, orçamento igual, declarar contaminação e limites, controles C. Sem norma ou merge.
