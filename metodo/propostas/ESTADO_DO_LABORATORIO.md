@@ -196,3 +196,6 @@ MORI-EXP-004 protocolo: 1b16db6893d270a51c227d71c889a1ee2a8205cb. Caso candidato
 
 ## Adendo ao ciclo 062 — diretriz do pesquisador
 LAB-DIRETRIZ-ACERVO-001: 8c2ba13d54bc03a0cc661ebef88951e45e155a9a. Motivação original: explorar conhecimento do patrimônio bibliográfico OneDrive para aprimorar método; problemas identificados são apenas uma frente. Manter exploração bibliográfica e validação em paralelo. EXP004 preservado. Sem alteração normativa.
+
+## Ciclo 063 — 29/11/2026
+MORI-REV-004: 465aecd1eda34e36705d05292bf06efd2f8324a7. Primeira reavaliação intelectual das sete séries UCM segundo diretriz do acervo; 49 arquivos identificados, consulta seletiva de registros e sínteses, não releitura integral individual nem nova consulta primária. Seis eixos candidatos; valor intelectual distinto de inovação normativa. Próximo aprofundar por série e manter EXP004 pendente de fixação de fontes. Sem norma, merge ou auditoria independente.
