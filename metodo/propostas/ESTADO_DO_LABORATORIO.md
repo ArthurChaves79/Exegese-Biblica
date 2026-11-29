@@ -250,3 +250,6 @@ UCM-SEM-003 00478d8916185b1ec68498c383a7cb6f941b10c6: Cook The Biblical Hebrew V
 
 ## Ciclo 080 — 29/11/2026
 UCM-SEM-004 cfc0ed041350424096993a616bb7309d1521e1e7: cotejo localizado Gn37.15–16, Ex13.15, Dt8.5 e 1Sm1.7 em texto eletrônico; Cook pp13–16, transição habitual/particular, Joosten 1997 mediado. Sem discriminação global das teorias, exegese integral ou aparato BHS/BHQ. Matriz vinculada. Próximo P02 grego especializado, P01 crítica textual, índice guias pendente. Sem norma/merge/auditoria independente.
+
+## Ciclo 081 — 29/11/2026
+UCM-GRK-002 b65cfc0a12d9e260f30f7c4cefca1ae41bcee9b1: mapa inicial aspecto grego, perfeito Porter/Fanning/Campbell, excertos e sumário Perfect Storm; Fanning/Campbell mediados, acervo grego ainda não reaberto. Próximo recuperação acervo e confronto primário/textual 1Co15, Jo19, 1Jo3. Sem norma/merge/auditoria.
