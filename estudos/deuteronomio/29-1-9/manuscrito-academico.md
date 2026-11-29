@@ -92,6 +92,10 @@ A revisão tradutória propõe preservar a recorrência de ידע em 29.4 e 29.6
 
 A coordenação de וּשְׁמַרְתֶּם e וַעֲשִׂיתֶם, formas weqatal com força diretiva contextual, exige guardar e praticar as mesmas palavras da aliança. Não constitui predição de obediência efetiva. A recorrência de עשה entre a atuação do SENHOR em 29.2 e a prática exigida em 29.9 qualifica a progressão, sem demonstrar inclusão formal. A realidade pactual expressa em 29.6 não é constituída pelo reconhecimento de Israel: é o conteúdo que o povo é chamado a conhecer. A exortação final exige resposta à atuação divina recordada, sem explicar causalmente a relação entre não concessão e responsabilidade.
 
+## Antecedentes histórico-pactuais da retrospectiva
+
+Gn 17.7–8 associa promessa de terra e relação pactual; Dt 29.13 vincula explicitamente a assembleia ao juramento patriarcal. Êx 6.6–8 anuncia libertação, constituição do povo, conhecimento do SENHOR e terra, acontecimentos retomados retrospectivamente em Dt 29.2–9, com posse ainda parcial. A correspondência formular entre Êx 6.7 e Dt 29.6 sustenta continuidade temática e histórica, sem exigir citação direta. A promessa de conhecimento não implica receptividade universal individual: Êx 14.31 registra fé coletiva em situação específica, enquanto Dt 29.4 declara não concessão de coração, olhos e ouvidos. Não apagar nenhuma afirmação nem identificar automaticamente seus referentes e funções. Êx 16.12 reforça a conexão entre provisão e reconhecimento. Ver `EXE-09-antecedentes-patriarcais-exodo-RC1.md`.
+
 ## Síntese provisória
 
 A convocação de Israel articula memória histórica e exigência pactual. O povo é chamado a considerar os atos do SENHOR no Egito, no deserto e nas conquistas, enquanto o discurso reconhece que a experiência dos acontecimentos não se identifica automaticamente com o conhecimento para o qual o coração, os olhos e os ouvidos são mencionados. A exortação final exige fidelidade à aliança, mas a natureza do conhecimento e sua relação com a ação divina permanecem questões abertas. A passagem deve ser compreendida no movimento do discurso inteiro, não reduzida a uma proposição isolada sobre o coração.
