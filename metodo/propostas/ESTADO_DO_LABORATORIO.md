@@ -247,3 +247,6 @@ LAB-GUIA-EXE02-03-04-06 a7d8c2804e15daae0d03aa74ccebde6a2e1aa338: síntese OSB00
 
 ## Ciclo 079 — 29/11/2026
 UCM-SEM-003 00478d8916185b1ec68498c383a7cb6f941b10c6: Cook The Biblical Hebrew Verbal System in Action pp1–11 seletivo, p4/11 cotejo visual; Finite Verbal Forms excerto p23, screenshot falhou; Joosten 2020 reaberto. Comparação qatal/yiqtol/weqatal/particípio, perfectivo/perfeito e significado composicional; monografias não lidas, divergência não adjudicada. Matriz vinculada. Próximo P03 cotejo textual 1Sm1 e exemplos Joosten, depois P02 grego e P01 crítica textual. Índice dos guias pendente. Sem norma, merge ou auditoria independente.
+
+## Ciclo 080 — 29/11/2026
+UCM-SEM-004 cfc0ed041350424096993a616bb7309d1521e1e7: cotejo localizado Gn37.15–16, Ex13.15, Dt8.5 e 1Sm1.7 em texto eletrônico; Cook pp13–16, transição habitual/particular, Joosten 1997 mediado. Sem discriminação global das teorias, exegese integral ou aparato BHS/BHQ. Matriz vinculada. Próximo P02 grego especializado, P01 crítica textual, índice guias pendente. Sem norma/merge/auditoria independente.
