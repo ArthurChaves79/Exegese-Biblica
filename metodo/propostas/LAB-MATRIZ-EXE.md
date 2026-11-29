@@ -43,3 +43,6 @@ LAB-GUIA-EXE13B-14.md 1245cbd6eb2d2130cf22b19ad819657487e6ddee: EXE09B/13B/14 e 
 
 ## Ciclo 075 — epistemologia e validação
 LAB-GUIA-EXE10B-VAL.md 1fd8e962a19ff42216afa7584b166bb269cffbfb: seção3, EXE10B e VAL01–06; verdade/justificação/convicção/alcance, objeção à proposição vs sustentação, evidência discriminante, dependência, virtudes e limites. EXP004 utilizado como autocontrole epistemológico; nenhuma inovação obrigatória demonstrada. Guia auxiliar, sem norma.
+
+## Ciclo 076 — sistema verbal hebraico
+UCM-SEM-002 1b216a0f569d166bc2b9cb1dc5cb04f47e0519db: Mendes amostra oficial, vocalização/consoantes EXE02/03/VAL03; Joosten 2020, particípio predicativo, contemporaneidade relativa, TAM e função EXE03/04/05/07/11/VAL01. Kelley/Mendes OneDrive sem extração substantiva, Kelley resenha secundária, teoria Cook não consultada diretamente. Enriquecimento candidato, não teoria normativa. Próximo Osborne e comparação verbal especializada.
