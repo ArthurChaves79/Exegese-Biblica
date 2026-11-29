@@ -31,3 +31,6 @@ Três níveis: norma vigente (METODO.md), fundamentação científica auxiliar p
 
 ## Ciclo 068 — primeiro guia científico auxiliar
 LAB-GUIA-EXE05-07-11.md, commit 91a5e36d2bb902eb53f84a9027aaf744be89ea23: fundamentação de discurso, forma e síntese; conceitos de MORI-BASE, DOO, LEW, VAN, Austin, OSB e GRK; material auxiliar disponível na branch, não norma. Confronto documental Mt17 §§1.4,2.4.4–2.4.6,2.5 e conclusão: conteúdo amplamente presente; refinamento editorial localizado na distinção entre foco da pergunta dos discípulos e conhecimento do leitor sobre comissão. Não nova conclusão nem superioridade demonstrada. Preservar manuscrito e EXP004; próximos P03 hebraico e guias EXE09/12,13B/14 na rotação.
+
+## Ciclo 069 — hebraico e transferência
+UCM-SEM-001 0409e2ef634eff1b3a939baa4b9387fb6e023291: EXE03/04/05/07/11 forma verbal e função discursiva; EXE03/15B modalidades de tradução; EXE08/09/12 acontecimento e composição; EXE02/03 comparação crítica de versões. Enriquecimento candidato, limites de OCR e teoria verbal introdutória. LAB-TRANSFERENCIA-METODO-001 a4e2400fec298954a4c883e3940e9f52cb531461 define revisão em conversa separada e publicação mediante aprovação. Nenhuma alteração normativa.
