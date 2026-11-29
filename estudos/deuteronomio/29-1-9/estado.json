@@ -4,8 +4,8 @@
   "metodo": "metodo/METODO.md",
   "migrado_em": "2026-11-20",
   "origem": "conversa ChatGPT; síntese retrospectiva, não transcrição integral",
-  "etapa_atual": "EXE-08B: segunda unidade Dt 29.5–8",
-  "proxima_etapa": "EXE-08B: comentario Dt 29.9 e sintese",
+  "etapa_atual": "EXE-08B: comentário 29.2–9 desenvolvido provisoriamente",
+  "proxima_etapa": "EXE-08C e revisão de lacunas pertinentes",
   "etapas": {
     "leitura_inicial": "sintetizada",
     "EXE-01": "parcial",
@@ -15,7 +15,7 @@
     "EXE-04": "parcial",
     "EXE-05": "provisoria",
     "EXE-06": "parcial: לב, ידע, עשה, שכל e triade contextual; נתן/ראה/שמע sem verbetes integrais",
-    "EXE-08B": "parcial: 29.2–8"
+    "EXE-08B": "desenvolvido provisoriamente; 29.1 disputado"
   },
   "auditoria_independente": false,
   "aparato_critico_integral": false,
@@ -26,5 +26,11 @@
     "auditoria_independente": false,
     "exe_11_concluido": false
   },
-  "metodo_reformado_sincronizado_em": "2026-11-22"
+  "metodo_reformado_sincronizado_em": "2026-11-22",
+  "metodo_candidato": {
+    "commit": "4e83b00644a19f1e9df134754c71d0f1cfb80ba6",
+    "branch": "desenvolvimento/metodo-2026-11-29",
+    "estatuto": "uso voluntário; não homologada",
+    "registro": "MIGRACAO-RC1-2026-11-29.md"
+  }
 }
