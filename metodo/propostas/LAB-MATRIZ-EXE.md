@@ -55,3 +55,6 @@ LAB-GUIA-EXE02-03-04-06.md a7d8c2804e15daae0d03aa74ccebde6a2e1aa338: OSB001–00
 
 ## Ciclo 079 — Cook/Joosten
 UCM-SEM-003 00478d8916185b1ec68498c383a7cb6f941b10c6: comparação primária seletiva Cook (síntese e pressupostos, p4/11 cotejo visual) e Joosten 2020; perfectivo/perfeito, yiqtol, weqatal, particípio, referência temporal e composição. EXE03/04/05/06/07/11 e VAL01/04/05; diferença de teoria não implica diferença de tradução, Dt8.5 não discriminante isoladamente. Sem adjudicação ou norma.
+
+## Ciclo 080 — confronto textual hebraico
+UCM-SEM-004 cfc0ed041350424096993a616bb7309d1521e1e7: Gn37.15–16, Ex13.15, Dt8.5 e 1Sm1.7 cotejo eletrônico localizado; Cook pp13–16, habitualidade/transição narrativa e forma/função. EXE03/04/05/07/09/12/13B e VAL01/04/05. Sem adjudicação global; leitura contextual parcial, não aparato moderno.
