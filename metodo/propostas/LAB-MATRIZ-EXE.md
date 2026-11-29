@@ -64,3 +64,6 @@ UCM-GRK-002 (b65cfc0a12d9e260f30f7c4cefca1ae41bcee9b1), GRK-003 (7e1e06f070d9fce
 
 ## Ciclo 084 — estrutura informacional
 UCM-GRK-005 e2a23c48b6aedc31a8beb7a343e5dd71ccaf6cd1: Levinsohn, tópico/foco/ancoragem, ordem marcada, BART como representação interpretativa; EXE04/05/07/11 VAL01/04/05. Centralidade teológica não dedutível de proeminência local.
+
+## Ciclo 085 — 29/11/2026
+UCM-GRK-006 d3b915ce174951241ac72b7db973fb52f9080c13: Runge: escolha, efeito pragmático, conectivos e desenvolvimento; EXE03/04/05/06/07/11 VAL01/04/05.
