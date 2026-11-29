@@ -61,3 +61,6 @@ UCM-SEM-004 cfc0ed041350424096993a616bb7309d1521e1e7: Gn37.15–16, Ex13.15, Dt8
 
 ## Ciclos 081–083 — grego
 UCM-GRK-002 (b65cfc0a12d9e260f30f7c4cefca1ae41bcee9b1), GRK-003 (7e1e06f070d9fce3c367c3f4af0ec20703564dbf), GRK-004 (67d5b4364611f0cb359aa1e556c180a304f27d8e): aspecto, acervo didático, voz média e agência; EXE03/04/05/06/07/11/13B VAL01/04. Consulta parcial, sem adjudicação, norma ou cotejo crítico.
+
+## Ciclo 084 — estrutura informacional
+UCM-GRK-005 e2a23c48b6aedc31a8beb7a343e5dd71ccaf6cd1: Levinsohn, tópico/foco/ancoragem, ordem marcada, BART como representação interpretativa; EXE04/05/07/11 VAL01/04/05. Centralidade teológica não dedutível de proeminência local.
