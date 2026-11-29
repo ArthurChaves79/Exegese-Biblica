@@ -55,4 +55,6 @@
 
 | DT29-P36 | D | A diferença entre os sinais do Egito e a sustentação no deserto qualifica a progressão? | Sustentada como distinção lexical e temporal de ênfases; Dt 8.2–6 confirma dimensão instrutiva da sustentação; não oposição ontológica entre milagre e providência. |
 
+| DT29-P37 | D | Como a finalidade reveladora de 29.6 se relaciona com a não concessão de 29.4 e a exigência de 29.9? | Parcial: Jr24.7 e Ez20 distinguem concessão de receptividade, revelação, rebeldia, juízo e restauração; causalidade específica de 29.4 não demonstrada. |
+
 **Nota de preservação:** este é um registro consolidado, não a transcrição das 35 perguntas iniciais e das questões subsequentes. A lista detalhada continua na conversa de origem e pode ser migrada integralmente em revisão posterior.
