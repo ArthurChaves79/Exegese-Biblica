@@ -40,3 +40,6 @@ LAB-GUIA-EXE09-12.md d5812e46b19eae724093dff15d97b69031ab3906: fundamentação H
 
 ## Ciclo 071 — antropologia e resposta
 LAB-GUIA-EXE13B-14.md 1245cbd6eb2d2130cf22b19ad819657487e6ddee: EXE09B/13B/14 e VAL06; sustentação ontológica vs orientação religiosa, fé modal vs salvífica vs sentido local, integralidade sem reducionismo, compreensão/assentimento/resposta e ponte perspectival. Confronto documental Mt17 §3.2 confirma forte cobertura; enriquecimento científico auxiliar, não nova conclusão ou inovação validada. Preservar questões abertas e manuscrito.
+
+## Ciclo 075 — epistemologia e validação
+LAB-GUIA-EXE10B-VAL.md 1fd8e962a19ff42216afa7584b166bb269cffbfb: seção3, EXE10B e VAL01–06; verdade/justificação/convicção/alcance, objeção à proposição vs sustentação, evidência discriminante, dependência, virtudes e limites. EXP004 utilizado como autocontrole epistemológico; nenhuma inovação obrigatória demonstrada. Guia auxiliar, sem norma.
