@@ -46,3 +46,6 @@ LAB-GUIA-EXE10B-VAL.md 1fd8e962a19ff42216afa7584b166bb269cffbfb: seção3, EXE10
 
 ## Ciclo 076 — sistema verbal hebraico
 UCM-SEM-002 1b216a0f569d166bc2b9cb1dc5cb04f47e0519db: Mendes amostra oficial, vocalização/consoantes EXE02/03/VAL03; Joosten 2020, particípio predicativo, contemporaneidade relativa, TAM e função EXE03/04/05/07/11/VAL01. Kelley/Mendes OneDrive sem extração substantiva, Kelley resenha secundária, teoria Cook não consultada diretamente. Enriquecimento candidato, não teoria normativa. Próximo Osborne e comparação verbal especializada.
+
+## Ciclo 077 — semântica de Osborne
+UCM-HERM-OSB-002 841a14a70c2b42a1776ddf58ba2913cf1ca122e8: leitura OCR seletiva cap3 §§5–10/conclusão pp80–92. EXE03/04/05/06/07/11/11B/12B e VAL01/02/05: estrutura profunda subordinada à forma, amplitude/campo, semotaxis, sinonímia/hiponímia/oposição, análise componencial e ambiguidade; léxico interpretativo, não fato bruto. OEAR não ontologia; menor alteração contextual heurística, não neutralização de tensão. Exemplos autorais não revalidados. Próximo guia linguístico integrado inicial; aprofundamento técnico continua.
