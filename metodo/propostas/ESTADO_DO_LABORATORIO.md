@@ -205,3 +205,6 @@ LAB-ORIGEM-001: 0b762d161589945c8bf965134f7e5c381eff82af. Reconciliação propos
 
 ## Ciclo 065 — 29/11/2026
 Plano mestre e400c0dc1a51cfc2847475ac5f6fa5376f1dd29e criado; carteira P01–P08 e rotação. P01 executada: Fee/Stuart extração vazia; Osborne 1991 exemplar OneDrive consultado seletivamente, cap3 §§1–4. UCM-HERM-OSB-001: f56eeac0442c74244ed2efdefc12ab745bcee6fd. Valor intelectual semântico, relações e contexto; ressalvas sobre referência, mentalismo, exemplos e OCR. Próxima ação P02 grego, abrir Noções do Grego Bíblico; P01 próxima leitura Osborne §§5–10 e conclusão; Fee/Stuart pendente acesso alternativo. EXP004 preservado. Sem norma, merge ou auditoria independente.
+
+## Ciclo 066 — 29/11/2026
+Diretriz de aproveitamento integral incorporada ao plano mestre (51ebb8809b43f4962fc2ec84943408ac86a29aac). UCM-GRK-001 846c90cd5e9f1caf5374838138783422af8b3703: Rega/Bergmann 2004, leitura OCR seletiva de ficha/prefácio/sumário, §§4.2–4.6,5.1 e lição36; modo/força/verdade, voz/agência, pronome/ênfase; limites didáticos e aspecto pendente. Matriz EXE 15ca4cb7d996bc77bf911905635bd771bd5dad2a registra destinos candidatos, incluindo OSB001 e fila das 49 UCM históricas. Próximo P03 hebraico (Gusso/Kelley/Mendes conforme acesso). Sem mudança normativa, merge ou auditoria independente.
