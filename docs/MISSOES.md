@@ -19,7 +19,7 @@ Os perfis são funções de atribuição manual. No Laboratório, HERM-01–07 e
 
 ## Preparação de estudos exegéticos
 
-Para trabalho associado a uma perícope, use a [preparação interativa e autorização](PREPARACAO-EXEGETICA.md). O planejamento administrativo abaixo usa um exemplo bibliográfico do Laboratório. Missões substantivas de análise devem ter estudo, perguntas e aprovação prévia do pesquisador.
+Para trabalho associado a uma perícope, use a [preparação interativa e autorização](PREPARACAO-EXEGETICA.md). O planejamento administrativo abaixo usa um exemplo bibliográfico do Laboratório. Missões substantivas de análise devem ter estudo, perguntas e aprovação prévia do pesquisador. Use a [orquestração](ORQUESTRACAO.md) para planejar e trocar pacotes de trabalho.
 
 ## Operação
 

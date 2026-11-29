@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "missoes": [
+    {
+      "id": "TAREFA-TEXTO",
+      "escopo": "Examinar como as duas reações se sucedem no cenário fictício.",
+      "categoria": "analise",
+      "perfil": "CODEX-EXE",
+      "perguntas": ["P02"],
+      "dependencias": [],
+      "fontes": ["§§1–3 do cenário"],
+      "produto": "Relatório com evidência, alternativa e limites",
+      "criterios": ["Distinguir observação de inferência", "Identificar o localizador"],
+      "limites": "Corpus fictício. Sem uso como exegese real.",
+      "sucede": null
+    },
+    {
+      "id": "TAREFA-REVISAO",
+      "escopo": "Examinar a sustentação da alternativa no relatório aprovado.",
+      "categoria": "analise",
+      "perfil": "CODEX-VAL",
+      "perguntas": ["P02"],
+      "dependencias": ["TAREFA-TEXTO"],
+      "fontes": ["§§1–3 do cenário"],
+      "produto": "Parecer de alcance e evidência",
+      "criterios": ["Confrontar a alternativa com a evidência"],
+      "limites": "Exame operacional fictício.",
+      "sucede": null
+    }
+  ]
+}
