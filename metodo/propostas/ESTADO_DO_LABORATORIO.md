@@ -223,3 +223,6 @@ Pesquisador confirma início da revisão metodológica em outra conversa; LAB ma
 
 ## Ciclo 071 — 29/11/2026
 LAB-GUIA-EXE13B-14 1245cbd6eb2d2130cf22b19ad819657487e6ddee: integração documental DOO006–007, FRA005, VTI008, MORI-BASE; método main dd63947d9aafd9d9c04e801f78dfd832572c3211 e Mt17 §3.2 72b1603b7af76c274a308c2f2e0d6a88ea8cf315 confrontados. Sustentação ontológica vs direção/convicções, fé modal/salvífica/contextual, integralidade e ponte de resposta. Forte cobertura prévia, sem nova conclusão textual, nova consulta primária ou auditoria independente. Matriz vinculada. Próximo P05 EXP004 confirmar base/corpus e fontes antes de A, manter P03 e guia EXE10B/VAL em fila. Sem norma, merge ou alteração de manuscrito.
+
+## Ciclo 072 — 29/11/2026
+MORI-EXP-004-corpus dab9982dd5389926086435e166833fb74aab3599: base fixa confirmada c9a37961b448e051aea912bab4dc40a131790d6a no commit 970da43; main por nome retornou blob distinto. SBLGNT, Meyer aparato histórico, Doriani e IVP consultados seletivamente; NET 403 (excertos indexados), Smyth excerto, léxico especializado e cotejo canônico pendentes. Corpus inicial registrado antes de A; preparação parcial, não braço executado/congelado. Próximo conferir notas cap2, contexto e fontes canônicas/léxico, fechar corpus e executar A conforme protocolo, depois A2/B separados. Sem norma, merge ou auditoria independente.
