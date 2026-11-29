@@ -264,3 +264,6 @@ UCM-GRK-005 e2a23c48b6aedc31a8beb7a343e5dd71ccaf6cd1: excertos primários Levins
 
 ## Ciclo 085 — 29/11/2026
 UCM-GRK-006 d3b915ce174951241ac72b7db973fb52f9080c13: Runge amostra §§1.1–1.2, 2.3–2.5 seletivos; Mt17.13 exemplo autoral, sem cotejo independente. Próximo teste Mt17.10–20, P01 crítica textual, índice guias; aspecto/voz pendentes. Sem norma/merge/auditoria.
+
+## Ciclos 086–089 — 29/11/2026
+GRK007 75f8aadccdd950abc2ebced16cef32e57e949cdd; OSB003 e222c6a2cfb6ade4fa95a132587115f010f9e7e8; OSB004 6a59b788455d42c19d4135d9416f66f1cee904a6; OSB005 a639607a8059b208a8c2e34609051aee4be50a1f. 086–089 regularizados. 65 UCMs (contagem acumulada), cinco guias. Osborne cap4 pp93–105 seletivas, não crítica textual. Próximo concluir figuras, fonte especializada crítica textual, índice guias; cotejo Mt17.10–13, aspecto/voz pendentes. Sem norma/merge/auditoria.
