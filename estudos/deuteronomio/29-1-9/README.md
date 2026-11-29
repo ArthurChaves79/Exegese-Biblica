@@ -16,3 +16,5 @@ Pesquisa migrada da conversa de trabalho, em 20/11/2026, para o método vigente 
 **Proveniência:** síntese retrospectiva das respostas geradas nesta conversa, não transcrição integral autenticada. Conservar a conversa como fonte histórica; revisar as afirmações antes de citá-las academicamente. Nenhum material foi extraído diretamente do Logos, e nenhum aparato BHS/BHQ foi integralmente conferido.
 
 O manuscrito apresenta somente a exposição textual defensável até aqui. Informações operacionais, pendências e classificações ficam no acervo, não no manuscrito.
+
+**Atualização 29/11/2026:** uso voluntário da RC1 não homologada, commit `4e83b00644a19f1e9df134754c71d0f1cfb80ba6`. Comentário 29.2–9 desenvolvido provisoriamente; próxima conferência EXE-08C. Ver [migração](MIGRACAO-RC1-2026-11-29.md) e estado.json para estado atual.
