@@ -110,13 +110,13 @@ Selecionar palavras,expressões,colocações e fórmulas por relevância. Identi
 
 ### EXE-07 — Estrutura e forma literária
 
-Examinar como configuração, imagens e relações expressivas participam do conteúdo e da força. Distinguir gênero global e forma local, acontecimento referido e configuração narrativa. Testar perdas específicas na síntese ou paráfrase, sem exigir reprodução formal ou confundir ficção e historiografia.
+Examinar como configuração, imagens e relações expressivas participam do conteúdo e da força. Distinguir gênero global e forma local, acontecimento referido e configuração narrativa. Testar perdas específicas de conteúdo, referência, relações e força na síntese ou paráfrase, sem exigir reprodução formal ou confundir ficção e historiografia. Distinguir imagem, alvo figurativo e correspondências autorizadas pelo contexto; não inferir sentido de vividez imaginativa nem tratar imagem como ornamento necessariamente dispensável. Distinguir pretensão referencial de ocorrência histórica: realismo literário não demonstra historicidade e configuração literária não a refuta.
 
 Identificar gênero,unidades,progressão,recursos e relação forma–conteúdo. Confrontar estruturas alternativas por correspondências verificáveis e efeito interpretativo. Quiasmo exige evidência lexical/temática,simetria plausível e contribuição real;não presumir sua existência ou centro. Distinguir centralidade estrutural de relevância temática e função comunicativa. O roteiro foi recuperado no backup;as exigências acima são sua incorporação reformulada ao método,não certificação de execução anterior.
 
 ### EXE-08 — Contexto histórico-cultural
 
-Examinar dados políticos,sociais,religiosos,culturais,geográficos e históricos pertinentes,distinguindo fonte primária,reconstrução secundária e inferência sobre a passagem. Situar autor,destinatários e circunstâncias apenas conforme evidência disponível;avaliar alternativas e limites. Não converter pano de fundo em causa obrigatória,psicologia dos personagens ou detalhes narrativos. Desenvolver contexto que esclarece o sentido;documentar exclusões por falta de base.
+Examinar dados políticos,sociais,religiosos,culturais,geográficos e históricos pertinentes,distinguindo fonte primária,reconstrução secundária e inferência sobre a passagem. Situar autor,destinatários e circunstâncias apenas conforme evidência disponível;avaliar alternativas e limites. Não converter pano de fundo em causa obrigatória,psicologia dos personagens ou detalhes narrativos. Distinguir modelo intelectual de uso textual e afirmação efetiva; semelhança cultural não demonstra adesão integral, dependência genética ou identidade de conteúdo. Desenvolver contexto que esclarece o sentido;documentar exclusões por falta de base.
 
 ### EXE-08B — Comentário por unidades
 
@@ -150,7 +150,7 @@ Representar alternativas defensáveis;avaliar evidência favorável/contrária n
 
 ### EXE-11 — Síntese do sentido
 
-Integrar explicitamente a realidade tornada conhecida pela comunicação, preservando as relações decisivas descobertas na análise entre sujeitos, ações, palavras, imagens e desfecho. Distinguir efeito pretendido, efeito narrado e resposta do leitor quando identificáveis. A síntese não é soma de dados nem abstração doutrinária que substitui a passagem.
+Integrar explicitamente a realidade tornada conhecida pela comunicação, preservando as relações decisivas descobertas na análise entre sujeitos, ações, palavras, imagens e desfecho. Distinguir efeito pretendido, efeito narrado e resposta do leitor quando identificáveis. A síntese não é soma de dados nem abstração doutrinária que substitui a passagem. Distinguir fidelidade exegética de correção doutrinária isolada, mérito retórico e utilidade pastoral; preservar a particularidade histórica e literária quando ela participa daquilo que se comunica. Uma síntese concisa pode ser fiel, desde que não suprima relações decisivas.
 
 Integrar apenas resultados pertinentes para responder o que a passagem comunica,como e com qual finalidade. Identificar assunto,funções,necessidades,afirmações e conflitos quando presentes. Uma frase sintética pode ajudar,mas não se exige erro corretivo único ou que o tema aparente seja mero pretexto. Distinguir momentos de ação,ênfase,explicação e estrutura;somente propor centro governante se demonstrável. A síntese registra explícito,pressuposto,inferência e compatibilidade,alternativas e ambiguidades. A síntese incorpora as relações canônicas necessárias à compreensão da passagem, distinguindo sentido local e contribuição à revelação; permanece revisável por evidência e orienta o aprofundamento bíblico-teológico.
 
