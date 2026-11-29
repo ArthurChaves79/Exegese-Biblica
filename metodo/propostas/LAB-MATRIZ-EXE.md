@@ -37,3 +37,6 @@ UCM-SEM-001 0409e2ef634eff1b3a939baa4b9387fb6e023291: EXE03/04/05/07/11 forma ve
 
 ## Ciclo 070 — guia de historicidade e cânon
 LAB-GUIA-EXE09-12.md d5812e46b19eae724093dff15d97b69031ab3906: fundamentação H01–03; distinção desenvolvimento histórico-redentivo, revelacional e epistemológico; autoridade de relação canônica explícita distinta de reconstrução exegética. EXE09/12/12B e interface EXE05/13. Casos VAL001/003/004 reabertos, não nova exegese; forte sobreposição com norma. Guia auxiliar disponível para transferência em snapshot futuro; sem mudança normativa.
+
+## Ciclo 071 — antropologia e resposta
+LAB-GUIA-EXE13B-14.md 1245cbd6eb2d2130cf22b19ad819657487e6ddee: EXE09B/13B/14 e VAL06; sustentação ontológica vs orientação religiosa, fé modal vs salvífica vs sentido local, integralidade sem reducionismo, compreensão/assentimento/resposta e ponte perspectival. Confronto documental Mt17 §3.2 confirma forte cobertura; enriquecimento científico auxiliar, não nova conclusão ou inovação validada. Preservar questões abertas e manuscrito.
