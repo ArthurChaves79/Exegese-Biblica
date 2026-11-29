@@ -176,3 +176,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## Método homologado e Rm 11.8
 - Main verificada em 3fdab269bd7b409e2daae8a4d2ad8c2e31fda47e; vínculo atualizado sem reinício. Relatório EXE-09-Rm11-8-metodo-homologado.md. Próximo checkpoint EXE09 e EXE09B pertinente. Limpeza editorial integral e cadastro documental pendentes.
+
+## Aprofundamento profético após Rm11
+- EXE-09-aprofundamento-Jr24.md: correspondência de Jr24.7 com Dt29.4 e 29.6; restauração e retorno. Próximo Ez20; EXE09 permanece aberto.
