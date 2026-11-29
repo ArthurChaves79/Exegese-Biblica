@@ -187,3 +187,6 @@ MORI-EXP-002-A: b05c9c6247ba18feb362bf695023499d7504e5e6. Resultados: 6724d2c93c
 
 ## Ciclo 060 — 28/11/2026
 MORI-EXP-003 protocolo 0975dcb5dab137c34bf45ad3cbe35bbdb8ee29a1; A congelado f8075acffc3f59882d9f7b5bd0e89404c4f301f0; resultados 91f66e0ebd3af02dc52c483c01e697a60ead2083. SBLGNT 1Ts4.9–18 e 5.1–11 recuperado em busca textual; A parcial, B mesma base, não cego. Ponte explícita melhora formulação local (3), inovação metodológica 2, sem nova conclusão. C rejeita proibição de tristeza e aceita aplicação concisa. Custo qualitativo, sem medição. Próximo síntese comparativa EXP001–003, replicação integral e avaliação independente se disponível. Sem norma ou merge.
+
+## Ciclo 061 — 29/11/2026
+MORI-REV-003: 97c043651bfac5cb17fa945be86805c1054a82de. A e B/C dos três experimentos reabertos, método main confrontado. Ganhos editoriais sem inovação demonstrada; hipótese de perda na transferência análise/síntese/aplicação; confundimento por segunda leitura. Próximo MORI-EXP-004 protocolo prospectivo Tg2.1–13 com A2 revisão ordinária e B matriz, esforço equivalente. Sem novo teste, auditoria independente, norma ou merge.
