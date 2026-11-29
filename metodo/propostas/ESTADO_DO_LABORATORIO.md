@@ -258,3 +258,6 @@ UCM-GRK-002 b65cfc0a12d9e260f30f7c4cefca1ae41bcee9b1: mapa inicial aspecto grego
 UCM-GRK-003 7e1e06f070d9fce3c367c3f4af0ec20703564dbf: acervo 66 arquivos revalidado, dez unidades extraídas parcialmente; exemplos 1Co15, Jo19, 1Jo3 preliminares sem cotejo crítico.
 ## Ciclo 083 — 29/11/2026
 UCM-GRK-004 67d5b4364611f0cb359aa1e556c180a304f27d8e: Pennington 2009 introdução/excertos, Hughes 2020 excertos, Jensen 2018 excerto; voz média, agência, lexicalização e proeminência. Matriz atualizada 081–083. Próximo aprofundar Pennington, cotejo Fp2/Tg1/Rm8, pragmática Levinsohn/Runge, crítica textual; aspecto Porter/Fanning/Campbell primário pendente. Sem norma/merge/auditoria.
+
+## Ciclo 084 — 29/11/2026
+UCM-GRK-005 e2a23c48b6aedc31a8beb7a343e5dd71ccaf6cd1: excertos primários Levinsohn (ordem, BART, foco), sumário e resumo bibliográfico; não leitura integral nem cotejo bíblico novo. Matriz vinculada. Próximo Runge, voz média/aspecto ainda pendentes, P01 crítica textual e índice guias. Sem norma/merge/auditoria.
