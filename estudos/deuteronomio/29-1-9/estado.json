@@ -4,8 +4,8 @@
   "metodo": "metodo/METODO.md",
   "migrado_em": "2026-11-20",
   "origem": "conversa ChatGPT; síntese retrospectiva, não transcrição integral",
-  "etapa_atual": "EXE-09: desenvolvimento profético",
-  "proxima_etapa": "EXE-09: Rm 11.7–10, Dt 29.4 e Is 29.10",
+  "etapa_atual": "EXE-09: retomada apostólica e migração homologada",
+  "proxima_etapa": "Checkpoint EXE09 e EXE09B pertinente; EXE10/10B",
   "etapas": {
     "leitura_inicial": "sintetizada",
     "EXE-01": "parcial",
@@ -32,7 +32,13 @@
   "metodo_candidato": {
     "commit": "4e83b00644a19f1e9df134754c71d0f1cfb80ba6",
     "branch": "desenvolvimento/metodo-2026-11-29",
-    "estatuto": "uso voluntário; não homologada",
+    "estatuto": "histórico: uso voluntário anterior à homologação",
     "registro": "MIGRACAO-RC1-2026-11-29.md"
+  },
+  "metodo_vigente": {
+    "branch": "main",
+    "commit": "3fdab269bd7b409e2daae8a4d2ad8c2e31fda47e",
+    "estatuto": "RC1 homologada",
+    "registro": "EXE-09-Rm11-8-metodo-homologado.md"
   }
 }
