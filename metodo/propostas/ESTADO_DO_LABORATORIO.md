@@ -238,3 +238,6 @@ LAB-GUIA-EXE10B-VAL 1fd8e962a19ff42216afa7584b166bb269cffbfb: síntese documenta
 
 ## Ciclo 076 — 29/11/2026
 UCM-SEM-002 1b216a0f569d166bc2b9cb1dc5cb04f47e0519db: Kelley e Mendes OneDrive com extração insuficiente/vazia; recuperação alternativa Mendes amostra oficial (p13 cotejo visual), Kelley descrição e resenha secundária. Pesquisa direta Joosten 2020, particípio verbal, referência temporal e sistema TAM; divergência Cook não adjudicada. Matriz vinculada. Próximo P01 Osborne §§5–10/conclusão; posteriormente P03 Cook/Joosten e alternativa de acesso às gramáticas; guia linguístico após aprofundamento. Sem norma/merge, nova exegese ou auditoria independente.
+
+## Ciclo 077 — 29/11/2026
+UCM-HERM-OSB-002 841a14a70c2b42a1776ddf58ba2913cf1ca122e8: Osborne 1991 exemplar OneDrive, OCR cap3 §§5–10 e conclusão pp80–92, sem cotejo visual. Estrutura profunda/forma, sintaxe/semântica, amplitude/campo, OEAR, sinonímia/hiponímia/oposição, ambiguidade e estudo lexical; exemplos e autores mediados não revalidados. Matriz vinculada. Próximo guia inicial EXE02/03/04/06 com OSB001–002, GRK001, SEM001–002; depois aprofundar Cook/Joosten e crítica textual. Sem norma, merge, nova exegese ou auditoria independente.
