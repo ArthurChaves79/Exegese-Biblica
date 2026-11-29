@@ -157,3 +157,7 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 ## EXE-08B — segunda unidade, 29.5–8
 - Criado `EXE-08B-comentario-Dt29-5-8.md`, integrado ao manuscrito. Condução, preservação, finalidade de conhecimento, participação humana nas conquistas e herança; paralelos Êx 6.7; 16.12 e Dt 2–3; sem inferência de citação direta.
 - Próximo: 29.9 e síntese EXE-08B.
+
+## 29/11/2026 — RC1 voluntária e terceira unidade
+- Candidata não homologada fixada em 4e83b00644a19f1e9df134754c71d0f1cfb80ba6; ver MIGRACAO-RC1-2026-11-29.md. Preservados relatórios históricos; corrigida inferência de ênfase pronominal no manuscrito.
+- EXE-08B-comentario-Dt29-9.md: comentário e checkpoint; VAL01/02 revisão interna localizada. Próximo EXE08C e lacunas pertinentes. EXE11 não concluído.
