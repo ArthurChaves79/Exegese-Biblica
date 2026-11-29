@@ -2,7 +2,8 @@
 
 Pesquisa de Arthur Chaves: fontes preservadas, investigação revisável e redação acadêmica progressiva.
 
-- [Método vigente](metodo/METODO.md) — aprovado em 27/10/2026.
+- [Método vigente](metodo/METODO.md) — RC1 homologada em 29/11/2026; vigência após integração verificada à main.
+- [Fundamentação científica auxiliar](metodo/fundamentacao/GUIA-CIENTIFICO.md) · [Homologação e migração](metodo/fundamentacao/MIGRACAO-RC1.md).
 - [Manuscrito acadêmico de Mateus 17.14–21](estudos/mateus/17-14-20/manuscrito-academico.md) — exposição cumulativa principal.
 - [Acervo e relatórios de Mateus](estudos/mateus/17-14-20/README.md).
 - [Notas preparadas para o Logos](estudos/mateus/17-14-20/notas-logos.md) — não transferidas.
