@@ -190,3 +190,6 @@ MORI-EXP-003 protocolo 0975dcb5dab137c34bf45ad3cbe35bbdb8ee29a1; A congelado f80
 
 ## Ciclo 061 — 29/11/2026
 MORI-REV-003: 97c043651bfac5cb17fa945be86805c1054a82de. A e B/C dos três experimentos reabertos, método main confrontado. Ganhos editoriais sem inovação demonstrada; hipótese de perda na transferência análise/síntese/aplicação; confundimento por segunda leitura. Próximo MORI-EXP-004 protocolo prospectivo Tg2.1–13 com A2 revisão ordinária e B matriz, esforço equivalente. Sem novo teste, auditoria independente, norma ou merge.
+
+## Ciclo 062 — 29/11/2026
+MORI-EXP-004 protocolo: 1b16db6893d270a51c227d71c889a1ee2a8205cb. Caso candidato Tg2.1–13, controle A2 para efeito de segunda leitura, B matriz de transferência, orçamento comparável e critérios prévios. Corpus ainda não fixado por consulta efetiva; nenhuma exegese ou teste executado. Próximo fixar fontes e executar A conforme método, congelar antes das revisões. Sem norma, merge ou auditoria independente.
