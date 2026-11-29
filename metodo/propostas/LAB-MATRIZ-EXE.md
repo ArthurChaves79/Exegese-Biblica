@@ -70,3 +70,6 @@ UCM-GRK-006 d3b915ce174951241ac72b7db973fb52f9080c13: Runge: escolha, efeito pra
 
 ## Ciclos 086–089 — 29/11/2026
 GRK007 75f8aadccdd950abc2ebced16cef32e57e949cdd; OSB003 e222c6a2cfb6ade4fa95a132587115f010f9e7e8; OSB004 6a59b788455d42c19d4135d9416f66f1cee904a6; OSB005 a639607a8059b208a8c2e34609051aee4be50a1f. EXE04/05/07/11/13B VAL01/04 GRK007; EXE04/05/06/07/11 OSB003; EXE05/06/07/11/13B/14 OSB004; EXE03/06/07/11/13/14 VAL04/05 OSB005.
+
+## Ciclo 090 — 29/11/2026
+UCM-HERM-OSB-006 0ff334933d1cae173ca8a54826691823414f4ef0; pp105–110 seletivas; figuras e controles de inferência EXE03/04/05/06/07/08B/11/13/14 VAL04/05. 66 UCMs, cinco guias. Próximo exemplos Osborne e Ricoeur direto; crítica textual especializada, cotejo Mt17 e aspecto/voz pendentes. Sem norma/merge/auditoria.
