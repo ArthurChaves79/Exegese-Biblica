@@ -1,5 +1,5 @@
 # Migração e revisão RC1 — 29/11/2026
-Base main aab8601fbb5d41b48d20fc45661d6912a5573051; blob dd63947d9aafd9d9c04e801f78dfd832572c3211. Pesquisa snapshot 1aee82903421f48c805304f74187a1412eb5a72c. Candidata não homologada.
+Base main aab8601fbb5d41b48d20fc45661d6912a5573051; blob dd63947d9aafd9d9c04e801f78dfd832572c3211. Pesquisa snapshot 1aee82903421f48c805304f74187a1412eb5a72c. RC1 homologada em 29/11/2026; vigência após integração verificada à main.
 
 ## Diferenças e dependências
 Fundamentos: ontologia revelacional, autoridade, justificação e mediação; revisar somente atribuições indevidas de autoridade ou redução de sentido.
@@ -35,7 +35,10 @@ Comparação main/candidata antes da revisão: 23 commits adiante, zero atrás, 
 2. Recuperar resultados existentes, não reexecutar módulo apenas por mudança de versão.
 3. Comparar diferenças acima com conclusões decisivas; classificar preservada, enriquecida, ou revisão necessária com evidência e dependências.
 4. Reabrir apenas análise afetada e propagar mudança a síntese, teologia, aplicação e derivados. Preservar histórico e fontes. Questões abertas mantêm limites.
-5. Registrar adoção voluntária da candidata; após aprovação, verificar main e atualizar vínculo. Não presumir sincronização de conversas.
+5. Registrar a versão homologada por commit publicado na main e atualizar o vínculo do estudo. Preservar adoções voluntárias anteriores como histórico. Não presumir sincronização de conversas.
 
 ## Revisão e homologação
 As sínteses MORI-REV003, HERM-VAL01/02 e LAB-GUIA documentam forte sobreposição, ganhos editoriais delimitados, ausência de inovação comprovada. Não promover APC/AEUC ou matriz a etapas obrigatórias. EXP004 não executado. Verificar preservação dos identificadores e regras anteriores, links, consistência de estatuto, diferenças com main, exemplos negativos (Mt17: não universalizar cura nem atribuir sofrimento à fé; Os11/Mt2: não apagar Israel; 1Ts4: não proibir luto). Essas verificações são revisão documental, não nova exegese integral, teste automatizado ou auditoria independente. Concluída a revisão documental individual das 49 UCM históricas. Confrontadas as três UCM linguísticas posteriores do snapshot e realizada revisão global documental inicial DEV-03.1. Pendente: revalidação bibliográfica proporcional, regressão em manuscritos, exame final de coerência e testes pertinentes do repositório antes de homologação final. Não modificar main antes de aprovação explícita. Após aprovação, remover rótulo candidato, ajustar AGENTS/continuidade e confirmar publicação remota. 
+
+## HOM-01 — Homologação expressa em 29/11/2026
+O pesquisador aprovou formalmente a RC1 com as ressalvas científicas documentadas e autorizou a integração à main após revalidação do commit candidato, atualização dos registros de aprovação e verificação final de integridade. Candidata aprovada: 3ee1bb5b7823b5c94e2416b4518602379e40da40; execução 46298492590 aprovada (12 testes, auditoria e SHA-256). Revalidação: branch idêntica ao commit aprovado; main aab8601fbb5d41b48d20fc45661d6912a5573051. Revisão de publicação altera estatuto e registros, não conclusões exegéticas nem arquitetura. VAL-01.1 Mt17: regressão documental seletiva favorável, refinamentos locais; VAL-01.2 1Rs8: avaliação parcial, manuscrito anterior não recuperado. Superioridade incremental exclusiva não demonstrada; revisão independente e cotejos primários proporcionais pendentes. EXP004 não executado. A homologação autoriza uso metodológico, não certifica teses, exegeses, fontes externas ou adoção automática em outras conversas. PUB-01 depende de novo selamento, CI aprovado e confirmação remota da main. Laboratório permanece separado.
