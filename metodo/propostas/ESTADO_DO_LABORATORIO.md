@@ -253,3 +253,8 @@ UCM-SEM-004 cfc0ed041350424096993a616bb7309d1521e1e7: cotejo localizado Gn37.15�
 
 ## Ciclo 081 — 29/11/2026
 UCM-GRK-002 b65cfc0a12d9e260f30f7c4cefca1ae41bcee9b1: mapa inicial aspecto grego, perfeito Porter/Fanning/Campbell, excertos e sumário Perfect Storm; Fanning/Campbell mediados, acervo grego ainda não reaberto. Próximo recuperação acervo e confronto primário/textual 1Co15, Jo19, 1Jo3. Sem norma/merge/auditoria.
+
+## Ciclo 082 — registro retrospectivo 29/11/2026
+UCM-GRK-003 7e1e06f070d9fce3c367c3f4af0ec20703564dbf: acervo 66 arquivos revalidado, dez unidades extraídas parcialmente; exemplos 1Co15, Jo19, 1Jo3 preliminares sem cotejo crítico.
+## Ciclo 083 — 29/11/2026
+UCM-GRK-004 67d5b4364611f0cb359aa1e556c180a304f27d8e: Pennington 2009 introdução/excertos, Hughes 2020 excertos, Jensen 2018 excerto; voz média, agência, lexicalização e proeminência. Matriz atualizada 081–083. Próximo aprofundar Pennington, cotejo Fp2/Tg1/Rm8, pragmática Levinsohn/Runge, crítica textual; aspecto Porter/Fanning/Campbell primário pendente. Sem norma/merge/auditoria.
