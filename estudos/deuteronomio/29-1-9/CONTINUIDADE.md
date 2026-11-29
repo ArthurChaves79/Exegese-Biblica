@@ -161,3 +161,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 ## 29/11/2026 — RC1 voluntária e terceira unidade
 - Candidata não homologada fixada em 4e83b00644a19f1e9df134754c71d0f1cfb80ba6; ver MIGRACAO-RC1-2026-11-29.md. Preservados relatórios históricos; corrigida inferência de ênfase pronominal no manuscrito.
 - EXE-08B-comentario-Dt29-9.md: comentário e checkpoint; VAL01/02 revisão interna localizada. Próximo EXE08C e lacunas pertinentes. EXE11 não concluído.
+
+## EXE-08C — RC1
+- Conferência interna dos nove versículos em EXE-08C-conferencia-RC1.md; enriquecimentos integrados ao manuscrito. Tradução mantida provisoriamente. Próximo EXE-09; EXE-08 histórico-cultural não certificado, aparato e léxicos pendentes.
