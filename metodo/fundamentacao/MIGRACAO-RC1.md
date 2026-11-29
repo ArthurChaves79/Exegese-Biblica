@@ -9,6 +9,9 @@ EXE09/12: relação histórica, afirmação inspirada e explicação derivada; r
 EXE13B/14: estrutura/direção, fé modal/salvífica, realidade/situação/resposta; revisar diagnóstico, generalização cultural ou aplicação não derivada.
 EXE01–15, VAL e CTL preservados; sem etapas adicionais. Guia auxiliar ligado ao corpo e AGENTS.
 
+## Registro DEV-02.1 — 29/11/2026
+Reabertas integralmente as nove unidades ONT001–009 no snapshot fixado, sem nova consulta às fontes primárias. Guia §1.1–1.2 e §4.1 ampliados; hierarquia editorial da seção 3 corrigida e instrução histórica de fila removida do guia operacional. Norma: distinção entre autoridade escritural e formulação humana, certeza da fé e confiança especializada, compreensão semântica e apropriação salvífica, objeto humano de VAL, mistério/contradição e limitação localizada. Migração: revisar somente conclusões que confundam esses estatutos; 1Rs8.27–30, Jó42.7–8, Sl13 e Os11/Mt2 são exemplos de aplicação conceitual, não regressões executadas. Cotejo visual das fontes e anomalias de tradução pendente; nenhuma auditoria independente. Próxima série: PLA001–002 e DOO001–007, aprofundar guia sem multiplicar etapas. Commits de conteúdo 83481a300286029884008ee3840d9a29a061a69b e 2f9670922857d4868b5f6456ec35e12633d4faba.
+
 ## Protocolo
 1. Fixar versão anterior e candidata por commit, registrar perícope, estado, manuscrito e fontes.
 2. Recuperar resultados existentes, não reexecutar módulo apenas por mudança de versão.
