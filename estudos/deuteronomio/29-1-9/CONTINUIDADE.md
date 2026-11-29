@@ -167,3 +167,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## EXE-09 — primeira rodada RC1
 - Antecedentes patriarcais e êxodo registrados em EXE-09-antecedentes-patriarcais-exodo-RC1.md; VAL06 localizado, sem auditoria independente. Próximo Dt 10.16/30.1–10, profetas e Rm 11.8. Sem novo cotejo crítico.
+
+## EXE-09 — segunda rodada RC1
+- Criado EXE-09-coracao-exigencia-promessa-RC1.md; integrado ao manuscrito. Dt 10.16, 29.18–19, 30.6 e 6.5; exigência, diagnóstico e promessa distintos. VAL06 localizado. Próximo desenvolvimento profético e Rm 11.8.
