@@ -1,6 +1,6 @@
-# Método exegético — candidata RC1
+# Método exegético — RC1 homologada
 
-Nesta branch, [METODO.md](METODO.md) é a candidata não homologada, baseada na versão vigente aprovada em 27/10/2026 na main. Adoção voluntária somente com autorização e commit fixado; não confundir com aprovação oficial.
+[METODO.md](METODO.md) contém a RC1 homologada em 29/11/2026, com ressalvas científicas documentadas. A vigência operacional começa após integração verificada à main; a base anterior foi aprovada em 27/10/2026.
 
 - [Fundamentação científica auxiliar](fundamentacao/GUIA-CIENTIFICO.md): consulta seletiva conforme questão investigativa.
 - [Migração e histórico](fundamentacao/MIGRACAO-RC1.md): preservar estudos anteriores e reabrir apenas dependências afetadas.
