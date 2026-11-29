@@ -170,3 +170,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## EXE-09 — segunda rodada RC1
 - Criado EXE-09-coracao-exigencia-promessa-RC1.md; integrado ao manuscrito. Dt 10.16, 29.18–19, 30.6 e 6.5; exigência, diagnóstico e promessa distintos. VAL06 localizado. Próximo desenvolvimento profético e Rm 11.8.
+
+## EXE-09 — terceira rodada RC1
+- Criado EXE-09-desenvolvimento-profetico-RC1.md e integrado ao manuscrito: Is 6.9–10; Jr 5.20–25; 31.31–34; Ez 36.22–28. VAL06 localizado. Próximo Rm 11.7–10 e Is 29.10, contexto Rm 9–11; depois síntese EXE09.
