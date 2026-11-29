@@ -4,8 +4,8 @@
   "metodo": "metodo/METODO.md",
   "migrado_em": "2026-11-20",
   "origem": "conversa ChatGPT; síntese retrospectiva, não transcrição integral",
-  "etapa_atual": "EXE-08C: conferência interna provisória",
-  "proxima_etapa": "EXE-09: contexto canônico e história da redenção",
+  "etapa_atual": "EXE-09: antecedentes patriarcais e êxodo",
+  "proxima_etapa": "EXE-09: Dt 10.16/30.1–10, profetas e Rm 11.8",
   "etapas": {
     "leitura_inicial": "sintetizada",
     "EXE-01": "parcial",
@@ -16,7 +16,8 @@
     "EXE-05": "provisoria",
     "EXE-06": "parcial: לב, ידע, עשה, שכל e triade contextual; נתן/ראה/שמע sem verbetes integrais",
     "EXE-08B": "desenvolvido provisoriamente; 29.1 disputado",
-    "EXE-08C": "conferência interna provisória dos nove versos"
+    "EXE-08C": "conferência interna provisória dos nove versos",
+    "EXE-09": "parcial"
   },
   "auditoria_independente": false,
   "aparato_critico_integral": false,
