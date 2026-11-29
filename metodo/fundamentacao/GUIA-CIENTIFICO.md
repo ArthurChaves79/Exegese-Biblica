@@ -1,5 +1,5 @@
 # Fundamentação científica auxiliar — RC1
-Estado: candidata, subordinada a METODO.md. Não constitui norma concorrente nem etapa adicional. Fontes de pesquisa fixadas no [snapshot 1aee82903421f48c805304f74187a1412eb5a72c](https://github.com/ArthurChaves79/Exegese-Biblica/tree/1aee82903421f48c805304f74187a1412eb5a72c/metodo/propostas). Esta é síntese documental; não nova consulta primária integral. As referências e limites de acesso permanecem nos registros UCM/MORI/HERM respectivos.
+Estado: versão homologada em 29/11/2026, subordinada a METODO.md. Não constitui norma concorrente nem etapa adicional. Fontes de pesquisa fixadas no [snapshot 1aee82903421f48c805304f74187a1412eb5a72c](https://github.com/ArthurChaves79/Exegese-Biblica/tree/1aee82903421f48c805304f74187a1412eb5a72c/metodo/propostas). Esta é síntese documental; não nova consulta primária integral. As referências e limites de acesso permanecem nos registros UCM/MORI/HERM respectivos.
 
 ## Índice operacional
 Consultar por questão decisiva, não ler o guia inteiro a cada perícope. As entradas abaixo indicam destinos principais, não exclusividade ou exigência de cobertura. O corpo normativo determina as operações; o guia explica critérios, exemplos e limites.
