@@ -14,3 +14,7 @@ A base de engenharia `6665369729148248263e2e61de8394d24613d0bc` foi confirmada d
 Passaram 35 testes automatizados, incluindo os 29 anteriores, mais `python exegese.py auditar` e `python exegese.py verificar`. A [execução sintética](exemplos/execucao-exe-eng-003.md) contém saídas do CLI, o prompt emitido e o relatório de continuidade. Declarações, entregas e decisões de aceitação desse ensaio são fictícias.
 
 O intercâmbio implementado é manual e assistido por arquivos. A operação depende de um custodiante por vez, conferência humana de autoria e escopo, e possibilidade real de consultar a referência pública. Evidência de transporte e replay permite conferência de consistência, com a proteção do ambiente como controle contra edição arbitrária do banco. Nenhum serviço foi conectado, nenhum despacho foi enviado e nenhuma investigação real foi lançada. Consulte o [guia de operação](ORQUESTRACAO.md).
+
+## Revalidação solicitada na revisão 6105198657
+
+A revisão incremental acrescenta quatro regressões dedicadas, totalizando 39 testes. Produção recusa retornos simulados e dependências de ensaio. O despacho e a importação reconferem bytes de dependências, com testes de remoção e alteração. A retomada de autorização legada exige renovação expressa com custódia do original. A mudança isolada do guia auxiliar aciona avaliação explícita de impacto e nova autorização. A visibilidade pública foi confirmada pela API sem alteração da configuração. O ensaio público usa exclusivamente dados fictícios.

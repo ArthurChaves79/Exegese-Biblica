@@ -127,13 +127,17 @@ def git(referencia):
     return consulta.stdout.strip()
 
 
-def blob_metodo(commit):
+def blob_metodo(commit, caminho="metodo/METODO.md"):
     exigir(isinstance(commit, str) and COMMIT.fullmatch(commit), 'Commit do método inválido.')
-    objeto = commit + ':metodo/METODO.md'
+    objeto = commit + ':' + caminho
     tipo = subprocess.run(['git', 'cat-file', '-t', objeto], cwd=ROOT,
                           capture_output=True, text=True, check=False)
     exigir(tipo.stdout.strip() == 'blob', 'Método ausente no commit Git local.')
     return git(objeto)
+
+
+def blob_guia(commit):
+    return blob_metodo(commit, 'metodo/fundamentacao/GUIA-CIENTIFICO.md')
 
 
 def frase_decisao(estudo, decisao):
@@ -214,11 +218,14 @@ def pacote_exportavel(codigo, registro):
             'pacote': registro['pacote'],
             'estado_base': ({k: registro['anterior'][k] for k in ('id', 'sha256')}
                             if registro['anterior'] else None)}
+    if 'modo' in registro:
+        base['modo'] = registro['modo']
     return {**base, 'sha256': sha(base)}
 
 
 def validar_envelope(envelope):
-    esquema(envelope, 'schema estudo revisao metodo modalidade pacote sha256 estado_base')
+    campos = 'schema estudo revisao metodo modalidade pacote sha256 estado_base'
+    esquema(envelope, campos + (' modo' if 'modo' in envelope else ''))
     exigir(type(envelope['schema']) is int and envelope['schema'] == 1
            and type(envelope['revisao']) is int, 'Versão do envelope inválida.')
     validar_pacote(envelope['pacote'])
@@ -248,7 +255,12 @@ def aplicar_estudo(estudos, evento):
     exigir(IDENTIFICADOR.fullmatch(codigo), 'ID de estudo inválido.')
     if acao == 'estudo-preparar':
         exigir(codigo not in estudos, 'Estudo já preparado. Retome pelo mesmo ID.')
-        esquema(dados, 'pacote metodo modalidade main blob blob_main anterior experimental pesquisador')
+        campos = 'pacote metodo modalidade main blob blob_main anterior experimental pesquisador'
+        if 'modo' in dados:
+            campos += ' modo guia'
+            exigir(dados['modo'] in ('producao', 'ensaio') and COMMIT.fullmatch(dados['guia']),
+                   'Modo ou referência do guia inválidos.')
+        esquema(dados, campos)
         validar_pacote(dados['pacote'])
         exigir(dados['pesquisador'] == identidade(dados['pesquisador']), 'Pesquisador inválido.')
         for campo in ('metodo', 'main', 'blob', 'blob_main'):
@@ -348,6 +360,7 @@ def registrar_comandos(sub):
             comando.add_argument('--ator', required=True)
     preparar = sub.choices['estudo-preparar']
     preparar.add_argument('--arquivo', required=True, type=Path)
+    preparar.add_argument('--modo', choices=('producao', 'ensaio'), default='producao')
     preparar.add_argument('--metodo', required=True)
     preparar.add_argument('--estado', help='ID cadastrado do estado.json anterior')
     preparar.add_argument('--experimental', action='store_true')
@@ -386,7 +399,8 @@ def dados_cli(args, anexos=None):
         return {'pacote': pacote, 'metodo': args.metodo, 'main': main,
                 'blob': blob_metodo(args.metodo), 'blob_main': blob_metodo(main),
                 'modalidade': 'experimental' if prova else 'oficial', 'experimental': prova,
-                'anterior': anterior, 'pesquisador': pesquisador}
+                'anterior': anterior, 'pesquisador': pesquisador, 'modo': args.modo,
+                'guia': blob_guia(main)}
     if args.acao == 'estudo-editar':
         return {'envelope': ler_json(args.arquivo), 'natureza': args.natureza, 'motivo': args.motivo}
     if args.acao == 'estudo-revisar':
@@ -411,6 +425,7 @@ def relatorio(codigo, registro, missoes):
     linhas = [
         f'# Preparação do estudo {codigo}', '',
         f"- Estado operacional: {registro['estado']}",
+        f"- Modo do estudo: {registro.get('modo', 'producao')}",
         f"- Revisão {envelope['revisao']} · SHA-256 `{envelope['sha256']}`",
         f"- Método {envelope['modalidade']} em `{envelope['metodo']}`",
         f"- Perícope: {pacote['pericope']}",

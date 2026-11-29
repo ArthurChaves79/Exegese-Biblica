@@ -24,7 +24,7 @@ class PreparacaoTest(unittest.TestCase):
         self.repo = self.pasta / 'repo'
         self.repo.mkdir()
         for arquivo in ('missoes.py', 'exegese.py', 'preparacao.py', 'orquestracao.py', 'documentos.json',
-                        'metodo/METODO.md', 'estudos/mateus/17-14-20/estado.json'):
+                        'metodo/METODO.md', 'metodo/fundamentacao/GUIA-CIENTIFICO.md', 'estudos/mateus/17-14-20/estado.json'):
             destino = self.repo / arquivo
             destino.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / arquivo, destino)
@@ -424,7 +424,7 @@ class PreparacaoTest(unittest.TestCase):
         evidencia.write_text('Artefato fictício de teste.\n', encoding='utf-8')
         return {k: despacho[k] for k in ('estudo', 'missao', 'tentativa', 'autorizacao')} | {
             'schema': 1, 'pacote_sha256': despacho['sha256'], 'resumo': 'Retorno sintético',
-            'limites': 'Não houve investigação real', 'simulado': True,
+            'limites': 'Não houve investigação real', 'simulado': False,
             'evidencias': [{'arquivo': evidencia.name,
                             'sha256': hashlib.sha256(evidencia.read_bytes()).hexdigest(),
                             'proveniencia': 'Corpus fictício, seção 3',
@@ -441,7 +441,7 @@ class PreparacaoTest(unittest.TestCase):
         inicial = json.loads(self.arquivo.read_text(encoding='utf-8'))
         inicial['perguntas'].pop(0)
         self.arquivo = self.salvar('somente-texto.json', inicial)
-        self.preparar()
+        self.preparar('--modo', 'ensaio')
         proposta = self.pacote()
         proposta['pacote']['perguntas'][0].update(prioridade='Relevante',
                                                   redacao='Que relação as duas reações destacam?')
@@ -466,7 +466,7 @@ class PreparacaoTest(unittest.TestCase):
         self.assertIn(pacote['tentativa'], markdown)
         self.assertNotIn('Pesquisador Fictício', markdown)
         self.despachar(erro='Já existe um despacho')
-        primeira = self.receber(pacote)
+        primeira = self.receber(pacote, self.retorno(pacote, simulado=True))
         self.assertEqual(primeira['estado'], 'entregue')
         self.receber(pacote, erro='Registre início')
         self.cli('devolver', 'TAREFA-TEXTO', '--ator', 'revisor', '--entrega', primeira['entrega'],
@@ -474,7 +474,7 @@ class PreparacaoTest(unittest.TestCase):
         segunda_tentativa = self.despachar()
         self.assertNotEqual(segunda_tentativa['tentativa'], pacote['tentativa'])
         self.receber(pacote, erro='diferente da tentativa')
-        segunda = self.receber(segunda_tentativa)
+        segunda = self.receber(segunda_tentativa, self.retorno(segunda_tentativa, simulado=True))
         self.concluir('TAREFA-TEXTO', segunda)
         self.iniciar('TAREFA-REVISAO')
         analise = self.despachar('TAREFA-REVISAO')
@@ -506,6 +506,7 @@ class PreparacaoTest(unittest.TestCase):
         self.iniciar()
         self.entregar(erro='pelo comando receber')
         pacote = self.despachar()
+        self.receber(pacote, self.retorno(pacote, simulado=True), erro='modo do estudo')
         self.receber(pacote, pacote={**pacote, 'escopo': 'Outro'}, erro='Arquivo de despacho alterado')
         self.receber(pacote, self.retorno(pacote, autorizacao='0' * 64), erro='obsoleto ou divergente')
         self.receber(pacote, self.retorno(pacote, tentativa='antiga'), erro='obsoleto ou divergente')
@@ -649,3 +650,88 @@ class PreparacaoTest(unittest.TestCase):
         self.assertEqual(self.cli('listar')['TAREFA-TEXTO']['entrega'], entregue['entrega'])
         self.assertEqual(self.cli('despacho-atual', 'TAREFA-PENDENTE'), pacote)
         self.cli('verificar')
+
+    def test_producao_bloqueia_dependencia_de_ensaio(self):
+        self.preparar('--modo', 'ensaio')
+        self.autorizar()
+        self.planejar(self.item_plano())
+        self.atribuir()
+        self.iniciar()
+        pacote = self.despachar()
+        self.concluir('TAREFA-TEXTO', self.receber(pacote, self.retorno(pacote, simulado=True)))
+        self.codigo = 'ESTUDO-PRODUCAO'
+        self.preparar('--modo', 'producao')
+        self.autorizar()
+        self.planejar(self.item_plano('TAREFA-PRODUCAO', dependencias=['TAREFA-TEXTO']))
+        self.atribuir('TAREFA-PRODUCAO')
+        self.iniciar('TAREFA-PRODUCAO')
+        self.despachar('TAREFA-PRODUCAO', erro='não pode depender de ensaio')
+
+    def test_dependencia_custodiada_reconferida_no_despacho_e_retorno(self):
+        self.preparar()
+        self.autorizar()
+        self.planejar(self.item_plano(), self.item_plano('TAREFA-DEPENDENTE',
+                                                       dependencias=['TAREFA-TEXTO']))
+        self.atribuir()
+        self.atribuir('TAREFA-DEPENDENTE')
+        self.iniciar()
+        entrega = self.receber(self.despachar())
+        self.concluir('TAREFA-TEXTO', entrega)
+        self.iniciar('TAREFA-DEPENDENTE')
+        chave = entrega['retorno']['retorno']['evidencias'][0]['sha256']
+        with sqlite3.connect(self.banco) as conn:
+            original, = conn.execute('SELECT conteudo FROM anexos WHERE sha256 = ?', (chave,)).fetchone()
+            conn.execute('UPDATE anexos SET conteudo = ? WHERE sha256 = ?', (b'alterado', chave))
+        self.despachar('TAREFA-DEPENDENTE', erro='Evidência ausente ou alterada')
+        with sqlite3.connect(self.banco) as conn:
+            conn.execute('UPDATE anexos SET conteudo = ? WHERE sha256 = ?', (original, chave))
+        despacho = self.despachar('TAREFA-DEPENDENTE')
+        with sqlite3.connect(self.banco) as conn:
+            conn.execute('DELETE FROM anexos WHERE sha256 = ?', (chave,))
+        self.cli('despacho-atual', 'TAREFA-DEPENDENTE', erro='Evidência ausente ou alterada')
+        self.receber(despacho, erro='Evidência ausente ou alterada')
+
+    def test_autorizacao_legada_exige_renovacao_expressa_em_producao(self):
+        self.preparar()
+        self.autorizar()
+        antiga = self.pacote()
+        with sqlite3.connect(self.banco) as conn:
+            seq, registro = conn.execute(
+                'SELECT sequencia, registro FROM eventos ORDER BY sequencia DESC LIMIT 1'
+            ).fetchone()
+            evento = json.loads(registro)
+            conn.execute('DELETE FROM anexos WHERE sha256 = ?', (evento.pop('prova_custodiada'),))
+            conn.execute('UPDATE eventos SET registro = ? WHERE sequencia = ?', (json.dumps(evento), seq))
+        self.planejar(self.item_plano())
+        self.atribuir()
+        self.iniciar()
+        self.despachar(erro='sem original custodiado')
+        self.decidir(antiga, escolha='revogar', frase='continue', erro='declaração expressa')
+        self.decidir(antiga, escolha='revogar')
+        self.autorizar()
+        self.iniciar()
+        self.despachar()
+        self.cli('verificar')
+
+    def test_mudanca_apenas_do_guia_exige_avaliacao(self):
+        self.preparar()
+        self.autorizar()
+        self.planejar(self.item_plano())
+        self.atribuir()
+        self.iniciar()
+        anterior = self.despachar()
+        guia = self.repo / 'metodo/fundamentacao/GUIA-CIENTIFICO.md'
+        guia.write_text('Guia auxiliar fictício revisado.', encoding='utf-8')
+        self.git('commit', '-qam', 'Altera apenas o guia fictício')
+        novo = self.git('rev-parse', 'HEAD')
+        self.git('update-ref', 'refs/remotes/origin/main', novo)
+        self.cli('despacho-atual', 'TAREFA-TEXTO', erro='Guia científico auxiliar alterado')
+        self.receber(anterior, erro='Guia científico auxiliar alterado')
+        dados = {'schema': 1, 'sha256': self.pacote()['sha256'], 'metodo': novo,
+                 'motivo': 'A alteração do guia não afeta a hipótese do cenário',
+                 'impactos': {'TAREFA-TEXTO': {'decisao': 'retomar', 'motivo': 'Mesmo escopo'}}}
+        self.cli('estudo-migrar', self.codigo, '--ator', 'operador',
+                 '--arquivo', self.salvar('migracao-guia.json', dados))
+        self.autorizar()
+        self.iniciar()
+        self.assertNotEqual(self.despachar()['guia_cientifico'], anterior['guia_cientifico'])

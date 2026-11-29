@@ -54,6 +54,8 @@ def pacote_despacho(evento, missao, estudo, missoes, autorizacao):
         'documentos_metodo': ['AGENTS.md', 'metodo/METODO.md',
                              'metodo/fundamentacao/GUIA-CIENTIFICO.md'],
     }
+    if 'guia_main' in evento:
+        base.update(modo=estudo.get('modo', 'producao'), guia_cientifico=evento['guia_main'])
     return {**base, 'sha256': prep.sha(base)}
 
 
@@ -207,8 +209,11 @@ def migrar(codigo, estudo, missoes, evento):
     main, blob = evento['main_verificada'], evento['blob_main']
     exigir(dados['metodo'] == main and prep.COMMIT.fullmatch(main)
            and prep.COMMIT.fullmatch(blob), 'Migração requer o commit da main confirmada.')
-    exigir(blob != estudo['blob'] or estudo['modalidade'] == 'experimental',
-           'O corpo oficial permanece o mesmo. A migração não é necessária.')
+    guia = evento.get('guia_main')
+    guia_anterior = estudo.get('guia', evento.get('guia_base'))
+    exigir(blob != estudo['blob'] or estudo['modalidade'] == 'experimental'
+           or (guia is not None and guia != guia_anterior),
+           'Corpo e guia permanecem os mesmos. A migração não é necessária.')
     impactos = dados['impactos']
     vinculadas = {id_: m for id_, m in missoes.items() if m.get('estudo') == codigo}
     exigir(isinstance(impactos, dict) and impactos.keys() == vinculadas.keys(),
@@ -234,6 +239,8 @@ def migrar(codigo, estudo, missoes, evento):
                     missao['estado'] = 'atribuida'
             else:
                 missao['estado'] = 'substituida'
+    if guia is not None:
+        estudo['guia'] = guia
     estudo.update(metodo=main, main=main, blob=blob, blob_main=blob, modalidade='oficial',
                   experimental=None, estado='preparacao', autorizacao=None,
                   revisao=estudo['revisao'] + 1)

@@ -105,3 +105,15 @@ python missoes.py --banco ../mestre-novo.sqlite3 verificar
 ```
 
 A restauração exige destino livre e confere hash, marco, eventos e anexos. Ela não mescla históricos concorrentes nem sobrescreve o mestre. Se houver duas cópias divergentes, suspenda a escrita e confronte os históricos com o custodiante antes de escolher a sequência válida. O banco e suas cópias são privados e ficam fora do manifesto do acervo. O replay e os hashes verificam consistência e transporte. A custódia, a autoria da decisão e a proteção contra adulteração arbitrária dependem de controles humanos e do ambiente. O CLI não bloqueia atividades feitas fora dele.
+
+## Separação de ensaio e produção
+
+Fixe `--modo ensaio` em preparações fictícias e use `simulado: true` nos retornos desse modo. Em produção, use `--modo producao` e retornos com `simulado: false`. Estudos legados são tratados como produção. O modo fica fixado na preparação e aparece no despacho. Aprovações de ensaio servem à continuidade do próprio ensaio. A produção recusa dependências diretas ou transitivas de ensaio, inclusive retornos antigos marcados como simulados.
+
+No despacho, na recuperação do despacho e na importação de retorno, o CLI reconfere o original e os anexos das dependências aprovadas. Entregas diretas novas também guardam o arquivo original. Para dependências legadas sem arquivo custodiado, recupere o trabalho por revisão documentada em missão sucessora, com evidência preservada antes de aprovar a entrega.
+
+Para uma autorização legada sem original custodiado, obtenha do pesquisador a revogação expressa da autorização anterior, reapresente a nova revisão e registre a nova decisão e seu arquivo original antes da retomada. O relatório e o histórico conservam a decisão anterior. Use apenas mensagens efetivamente recebidas.
+
+A referência vigente confere também os bytes do guia científico oficial. Se apenas o guia mudou, compare as seções pertinentes e registre a avaliação no motivo e nos impactos de `estudo-migrar`. Preserve resultados válidos, encaminhe os dependentes afetados à revisão e reapresente as perguntas para nova autorização. Esse controle documental não atribui ao guia autoridade normativa concorrente.
+
+A visibilidade pública do GitHub foi confirmada na revisão. Publique somente os exemplos fictícios e a documentação autorizada. Mantenha decisões, fontes restritas e bancos sob custódia privada.
