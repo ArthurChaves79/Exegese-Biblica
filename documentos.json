@@ -759,6 +759,58 @@
       "depende_de": [
         "MT-EDITORIAL-P4"
       ]
+    },
+    {
+      "id": "RC1-GUIA-CIENTIFICO",
+      "path": "metodo/fundamentacao/GUIA-CIENTIFICO.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "METODO"
+      ]
+    },
+    {
+      "id": "RC1-MIGRACAO",
+      "path": "metodo/fundamentacao/MIGRACAO-RC1.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "METODO",
+        "RC1-GUIA-CIENTIFICO"
+      ]
+    },
+    {
+      "id": "RC1-VAL-MT17",
+      "path": "metodo/fundamentacao/VAL-01.1-MT17.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "RC1-MIGRACAO",
+        "MT1714-21-MANUSCRITO",
+        "APLICACAO-DERIVADO"
+      ]
+    },
+    {
+      "id": "RC1-VAL-1RS8",
+      "path": "metodo/fundamentacao/VAL-01.2-1RS8.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "RC1-MIGRACAO"
+      ]
+    },
+    {
+      "id": "RC1-ENTRADA-METODO",
+      "path": "metodo/README.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "METODO",
+        "RC1-GUIA-CIENTIFICO",
+        "RC1-MIGRACAO",
+        "RC1-VAL-MT17",
+        "RC1-VAL-1RS8"
+      ]
     }
   ]
 }
