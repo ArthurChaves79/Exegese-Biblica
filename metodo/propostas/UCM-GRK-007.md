@@ -1,0 +1,3 @@
+# UCM-GRK-007
+
+Ciclo 086. Manuscrito Mt17 main blob 72b1603b7af76c274a308c2f2e0d6a88ea8cf315 §§1.2–1.4,2.1–2.2 reaberto. Conectivos kai, de, gar, hoti, tote em 17.14–20 analisados sobre transcrição preservada, não cotejo independente. Tote 17.13 encerra diálogo com reconhecimento; 17.19 abre diálogo particular, não prova paralelismo. Dependência de Cristo e relação conhecimento/confiança/ação em Mt16–17 hipótese temática, não mecanismo antropológico demonstrado. Ganho de fundamentação, não correção ou nova evidência. EXE04/05/07/11/13B VAL01/04. Sem norma.
