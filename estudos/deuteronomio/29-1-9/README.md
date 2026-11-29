@@ -4,7 +4,7 @@ Pesquisa migrada da conversa de trabalho, em 20/11/2026, para o método vigente 
 
 **Recorte de investigação:** Dt 29.1–9 (numeração hebraica: Dt 28.69–29.8). **Unidade discursiva preferida, ainda provisória:** Dt 29.2–9; 29.1 pode ser enquadramento ou transição. Contexto ampliado: Dt 28–30.
 
-**Etapa atual:** EXE-09, retomada apostólica; **próxima:** checkpoint EXE-09 e EXE-09B pertinente. As etapas EXE-01 a EXE-05 foram trabalhadas na conversa, mas exigem revisão documental e linguística. Não são etapas integralmente auditadas.
+**Etapa atual:** EXE-09, aprofundamento profético após Rm 11 (Jr 24 e Ez 20); **próxima:** Ez 18/36 e Jr 31/32. As etapas EXE-01 a EXE-05 foram trabalhadas na conversa, mas exigem revisão documental e linguística. Não são etapas integralmente auditadas.
 
 - [Continuidade e pendências](CONTINUIDADE.md)
 - [Perguntas da leitura inicial](perguntas.md)
