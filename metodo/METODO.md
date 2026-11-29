@@ -1,6 +1,6 @@
 # Método exegético consolidado
 
-**Estado: vigente, aprovado pelo pesquisador em 27/10/2026.** A redação consolidada reúne os originais e o backup reavaliado. A aprovação e a implantação estão documentadas no histórico separado. LEIA-PRIMEIRO, FONTES-01 e POSTURA-01 não foram localizados: suas instruções históricas não são presumidas. As regras abaixo são suficientes para continuar; complementações novas serão identificadas no histórico como autoria atual.
+**Estado: candidata RC1 — 29/11/2026, não homologada.** Base vigente aprovada em 27/10/2026; esta revisão não substitui main antes de aprovação explícita. A redação consolidada reúne os originais e o backup reavaliado. A aprovação e a implantação estão documentadas no histórico separado. LEIA-PRIMEIRO, FONTES-01 e POSTURA-01 não foram localizados: suas instruções históricas não são presumidas. As regras abaixo são suficientes para continuar; complementações novas serão identificadas no histórico como autoria atual.
 
 ## 1. Finalidade e princípio de interpretação
 
@@ -23,6 +23,11 @@ Realizar checkpoints de retorno ao conjunto: após a leitura/delimitação inici
 Cada aprofundamento lexical, histórico, redacional, canônico ou doutrinário deve indicar a **questão textual que o motivou**, o dado que examinou e o efeito efetivo sobre a compreensão. Se não alterar a leitura central, classificá-lo como esclarecimento, hipótese auxiliar ou excursus no acervo, sem promovê-lo automaticamente ao eixo do manuscrito. A falta de efeito não invalida a pesquisa, mas orienta sua proporção editorial. Não descartar dados contrários por serem secundários.
 
 Os checkpoints não substituem etapas técnicas, não certificam auditoria e não obrigam reescrever todo o estudo a cada avanço. Uma pergunta aberta bloqueia apenas a conclusão que depende dela. Registrar checkpoints no acervo; incorporar ao manuscrito somente resultados interpretativos demonstrados, sem linguagem de controle operacional.
+
+### Fundamentação ontológica e epistemológica
+A investigação é atividade criatural subordinada à realidade criada e à autorrevelação de Deus. Conhecer verdadeiramente não exige conhecer exaustivamente; a finitude do intérprete não constitui a realidade nem implica relativismo. A Escritura inspirada é autoridade normativa; a interpretação humana é derivada, corrigível e responsável perante a evidência pública. A inspiração legitima a investigação da mediação linguística, histórica e literária, sem reduzir a palavra divina a seus mecanismos humanos. Distinguir autoridade da Escritura, verdade da proposição interpretativa e justificação do exegeta. Pressupostos orientam a investigação sem dispensar exame de argumentos; não rejeitar observação por sua origem intelectual nem aceitar sua teoria subjacente sem crítica.
+Distinguir realidade referida, significado comunicativo, forma expressiva, força do ato e resposta. A realidade não é constituída pela leitura; a forma pode integrar aquilo que se comunica. Conhecimento divino excede o humano, mas isso não prova por si conteúdo adicional numa passagem nem identidade exaustiva de intenções. Distinguir composição inspirada, voz narrativa e fala registrada; desenvolvimento canônico inspirado possui autoridade que a reconstrução do exegeta não possui. Iluminação não é nova inspiração. A teoria completa da dupla autoria permanece aberta à investigação dentro dos compromissos confessionais.
+O [guia científico auxiliar](fundamentacao/GUIA-CIENTIFICO.md) integra conceitos e instrumentos nos EXE e VAL pertinentes, subordinado a este corpo; o patrimônio do Laboratório permanece fonte de pesquisa, não norma concorrente. Consultar as seções pertinentes ao executar os módulos, sem criar etapas ou formulários adicionais.
 
 ## 2. Funções documentais distintas
 
@@ -84,6 +89,8 @@ Apresentar texto adotado,tradução literal inicial,segmentação de unidades e 
 
 ### EXE-04 — Sintaxe
 
+Distinguir modo gramatical, força comunicativa e verdade da afirmação; voz morfológica, participantes e agência efetiva; sujeito expresso e ênfase demonstrada. Em grego e hebraico, avaliar aspecto, temporalidade e construção no contexto, sem regras mecânicas de duração ou conversão temporal. Consultar o guia científico, seção linguística.
+
 Analisar orações principais e subordinadas,coordenação,sujeitos,complementos,verbos,participiais,infinitivos,pronomes,referentes,conectivos e ambiguidades. Explicar marcador,opções e impacto sobre o sentido;usar blocos ou diagramas quando úteis. Distinguir categoria formal de função contextual e considerar alternativas. Testar o alcance de condicionais antes de estender seu cenário a segmentos fora de seu escopo. Reutilizar a identificação morfológica anterior,aprofundando-a ou corrigindo-a com registro,sem repetir inventários como fim em si mesmos.
 
 ### EXE-05 — Discurso
@@ -94,9 +101,13 @@ Ao concluir a análise discursiva provisória, reconstruir o percurso integral d
 
 ### EXE-06 — Léxico
 
+Distinguir potencial semântico convencional, sentido contextual e referente; avaliar relações sintagmáticas (combinações efetivas) e paradigmáticas (alternativas pertinentes), sem presumir que toda escolha foi contraste intencional ou que o contexto elimina toda ambiguidade.
+
 Selecionar palavras,expressões,colocações e fórmulas por relevância. Identificar forma,lema,morfologia,domínio e alternativas de sentido;examinar contexto imediato,livro,autor e corpora históricos pertinentes. Comparações precisam considerar gênero,sintaxe e situação. Não usar etimologia como sentido contextual nem transferir totalidade semântica. Avaliar se um sentido técnico é exigido e justificar descarte de alternativas. Redigir o efeito exegético,sem acumular definições irrelevantes.
 
 ### EXE-07 — Estrutura e forma literária
+
+Examinar como configuração, imagens e relações expressivas participam do conteúdo e da força. Distinguir gênero global e forma local, acontecimento referido e configuração narrativa. Testar perdas específicas na síntese ou paráfrase, sem exigir reprodução formal ou confundir ficção e historiografia.
 
 Identificar gênero,unidades,progressão,recursos e relação forma–conteúdo. Confrontar estruturas alternativas por correspondências verificáveis e efeito interpretativo. Quiasmo exige evidência lexical/temática,simetria plausível e contribuição real;não presumir sua existência ou centro. Distinguir centralidade estrutural de relevância temática e função comunicativa. O roteiro foi recuperado no backup;as exigências acima são sua incorporação reformulada ao método,não certificação de execução anterior.
 
@@ -113,6 +124,8 @@ Integrar texto,sintaxe,discurso,léxico,estrutura e história em explicação co
 Conferir cobertura de frases e relações do comentário,ligando cada versículo às unidades anteriores. Verificar grego,tradução,referentes,função e contribuição sem fragmentar o argumento ou duplicar todo o comentário. Partir da tradução identificada;se revisão necessária,voltar à análise e registrar o motivo. Não há proibição absoluta de revisão nem obrigação de produzir um segundo manuscrito paralelo. O acervo registra a conferência;explicações novas fundamentadas entram na redação acadêmica pertinente.
 
 ### EXE-09 — Contexto canônico e história da redenção
+
+Distinguir a relação entre realidades históricas, sua afirmação inspirada no cânon e a explicação falível de seu nexo pelo pesquisador. Não exigir antecipação consciente exaustiva pelo escritor anterior nem inferir conteúdo adicional da onisciência divina. Identificar alteração de referente, força ou finalidade quando demonstrável.
 
 Retomar as perguntas canônicas suscitadas desde a leitura inicial e testar quais relações esclarecem o texto ou sua contribuição à revelação. Distinguir o horizonte comunicativo da passagem dos desenvolvimentos posteriores e levar à síntese os nexos decisivos já sustentados.
 
@@ -131,6 +144,8 @@ Organizar a investigação por questões relevantes e intérpretes efetivamente 
 Representar alternativas defensáveis;avaliar evidência favorável/contrária no contexto imediato,livro,cânon e síntese da revelação. Nenhum nível posterior anula arbitrariamente o anterior. Distinguir analogia escriturística de harmonização e compatibilidade de evidência positiva. Perguntar que dado confirmaria ou enfraqueceria a proposta e se existe. Concluir proporcionalmente,com tensões preservadas;remeter novas evidências às análises dependentes.
 
 ### EXE-11 — Síntese do sentido
+
+Integrar explicitamente a realidade tornada conhecida pela comunicação, preservando as relações decisivas descobertas na análise entre sujeitos, ações, palavras, imagens e desfecho. Distinguir efeito pretendido, efeito narrado e resposta do leitor quando identificáveis. A síntese não é soma de dados nem abstração doutrinária que substitui a passagem.
 
 Integrar apenas resultados pertinentes para responder o que a passagem comunica,como e com qual finalidade. Identificar assunto,funções,necessidades,afirmações e conflitos quando presentes. Uma frase sintética pode ajudar,mas não se exige erro corretivo único ou que o tema aparente seja mero pretexto. Distinguir momentos de ação,ênfase,explicação e estrutura;somente propor centro governante se demonstrável. A síntese registra explícito,pressuposto,inferência e compatibilidade,alternativas e ambiguidades. A síntese incorpora as relações canônicas necessárias à compreensão da passagem, distinguindo sentido local e contribuição à revelação; permanece revisável por evidência e orienta o aprofundamento bíblico-teológico.
 
@@ -158,9 +173,13 @@ Selecionar loci pertinentes,diferenciando afirmação local,pressuposto,inferên
 
 ### EXE-13B — Antropologia,ética e sabedoria
 
+Distinguir estrutura criacional e direção religiosa, crenças articuladas, confiança, disposição e resposta; não identificar automaticamente coração bíblico, modalidade pística, raiz religiosa e fé salvífica. Examinar a integralidade da pessoa sem reduzir motivos a uma dimensão nem presumir diagnóstico secreto. Perspectivas normativa, situacional e existencial podem esclarecer a mesma realidade sem constituir módulos adicionais.
+
 Reconstruir a visão de Deus,mundo,pessoa,conhecimento e vida sustentada pelo texto. Distinguir causa,manifestação e consequência;sofrimento,pecado,responsabilidade,limites e circunstâncias. Examinar coração,desejos,afetos,vontade,relações,queda e redenção sem inventar motivos. Identificar normas,virtudes,princípios e relações sociais pertinentes. É ponte para aplicação,não diagnóstico de pessoa atual ou catálogo obrigatório de todas as esferas.
 
 ### EXE-14 — Aplicação
+
+Distinguir realidade revelada, significância para a situação atual e resposta correspondente. Investigar a situação contemporânea quando a aplicação depende de afirmações empíricas, com fontes, população, data e limites proporcionais; distinguir descrição, interpretação cultural e juízo normativo. A resposta pode incluir compreensão, confiança, adoração ou consolação, não apenas comportamento.
 
 Relacionar situação/função original,sentido,teologia,ponte justificada e resposta atual. Registrar continuidade/descontinuidade de destinatários,funções,estágio redentivo e práticas. Distinguir mandamento,implicação e conselho prudencial;não elevar alternativa aberta a obrigação. Desenvolver somente áreas pertinentes. No aconselhamento,ouvir e não inferir motivo secreto ou culpa do sofrimento por analogia. Fundamentar a resposta na ação de Deus e obra de Cristo sem alegoria ou mérito humano. Estudo,oração e dependência do Espírito não são operações verificáveis de ferramenta ou garantias de acerto. Aplicação entra em seção própria do manuscrito se pertinente à finalidade,ou no derivado solicitado;sem remissão a módulo retirado.
 
@@ -193,6 +212,8 @@ Preservar estudo completo independentemente de colheita,sem exigir substituiçã
 Ao perceber expansão desproporcional de um tema, repetição de excursus, aplicações distantes ou conclusão incapaz de explicar o desfecho, suspender novas ramificações e executar retorno ao conjunto. Comparar a hipótese atual com a anterior e registrar: pergunta que governa o estudo, evidências que a sustentam, pontos que a desafiam, o que permanece útil das análises anteriores e próximos testes discriminantes. Não apagar pesquisas válidas; reposicioná-las como fundamento, contexto, alternativa ou questão aberta. A retomada do rumo não autoriza declarar concluída etapa técnica pendente.
 
 ## 6. Revisão e propagação — regra principal comum
+
+Na atualização de versão, identificar base anterior e nova, preservar fontes e manuscritos e revisar somente dependências materiais: novos conceitos podem enriquecer uma explicação sem invalidar a conclusão; mudança de sentido, referente, força ou alcance exige revisão dos produtos afetados. Não reiniciar pesquisa por atualização metodológica.
 
 Uma interpretação pode ser revisada em qualquer momento com razão e evidência. Registrar no acervo a decisão anterior,nova decisão,motivo,fontes,grau e documentos afetados. Revisar tradução,comentário,síntese,teologia,aplicação,manuscrito e derivados conforme dependência real. Um ajuste tipográfico não obriga reconstruir toda a cadeia;mudança de sentido exige rastrear seus efeitos.
 
