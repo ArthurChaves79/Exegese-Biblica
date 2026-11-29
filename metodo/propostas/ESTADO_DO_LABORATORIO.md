@@ -193,3 +193,6 @@ MORI-REV-003: 97c043651bfac5cb17fa945be86805c1054a82de. A e B/C dos três experi
 
 ## Ciclo 062 — 29/11/2026
 MORI-EXP-004 protocolo: 1b16db6893d270a51c227d71c889a1ee2a8205cb. Caso candidato Tg2.1–13, controle A2 para efeito de segunda leitura, B matriz de transferência, orçamento comparável e critérios prévios. Corpus ainda não fixado por consulta efetiva; nenhuma exegese ou teste executado. Próximo fixar fontes e executar A conforme método, congelar antes das revisões. Sem norma, merge ou auditoria independente.
+
+## Adendo ao ciclo 062 — diretriz do pesquisador
+LAB-DIRETRIZ-ACERVO-001: 8c2ba13d54bc03a0cc661ebef88951e45e155a9a. Motivação original: explorar conhecimento do patrimônio bibliográfico OneDrive para aprimorar método; problemas identificados são apenas uma frente. Manter exploração bibliográfica e validação em paralelo. EXP004 preservado. Sem alteração normativa.
