@@ -241,3 +241,6 @@ UCM-SEM-002 1b216a0f569d166bc2b9cb1dc5cb04f47e0519db: Kelley e Mendes OneDrive c
 
 ## Ciclo 077 — 29/11/2026
 UCM-HERM-OSB-002 841a14a70c2b42a1776ddf58ba2913cf1ca122e8: Osborne 1991 exemplar OneDrive, OCR cap3 §§5–10 e conclusão pp80–92, sem cotejo visual. Estrutura profunda/forma, sintaxe/semântica, amplitude/campo, OEAR, sinonímia/hiponímia/oposição, ambiguidade e estudo lexical; exemplos e autores mediados não revalidados. Matriz vinculada. Próximo guia inicial EXE02/03/04/06 com OSB001–002, GRK001, SEM001–002; depois aprofundar Cook/Joosten e crítica textual. Sem norma, merge, nova exegese ou auditoria independente.
+
+## Ciclo 078 — 29/11/2026
+LAB-GUIA-EXE02-03-04-06 a7d8c2804e15daae0d03aa74ccebde6a2e1aa338: síntese OSB001–002, GRK001, SEM001–002; método main dd63947d9aafd9d9c04e801f78dfd832572c3211 e Mt17 §§2.4.4–2.4.5.1 72b1603b7af76c274a308c2f2e0d6a88ea8cf315 reabertos. Cinco de cinco agrupamentos iniciais produzidos, não conclusão do programa. Sem nova leitura primária, exegese ou auditoria independente. Próximo P03 Cook/Joosten conforme acesso, depois P02 grego e P01 crítica textual/Osborne cap4; índice de guias para transferência futura, sem intervir na revisão paralela. Sem norma/merge.
