@@ -34,3 +34,6 @@ LAB-GUIA-EXE05-07-11.md, commit 91a5e36d2bb902eb53f84a9027aaf744be89ea23: fundam
 
 ## Ciclo 069 — hebraico e transferência
 UCM-SEM-001 0409e2ef634eff1b3a939baa4b9387fb6e023291: EXE03/04/05/07/11 forma verbal e função discursiva; EXE03/15B modalidades de tradução; EXE08/09/12 acontecimento e composição; EXE02/03 comparação crítica de versões. Enriquecimento candidato, limites de OCR e teoria verbal introdutória. LAB-TRANSFERENCIA-METODO-001 a4e2400fec298954a4c883e3940e9f52cb531461 define revisão em conversa separada e publicação mediante aprovação. Nenhuma alteração normativa.
+
+## Ciclo 070 — guia de historicidade e cânon
+LAB-GUIA-EXE09-12.md d5812e46b19eae724093dff15d97b69031ab3906: fundamentação H01–03; distinção desenvolvimento histórico-redentivo, revelacional e epistemológico; autoridade de relação canônica explícita distinta de reconstrução exegética. EXE09/12/12B e interface EXE05/13. Casos VAL001/003/004 reabertos, não nova exegese; forte sobreposição com norma. Guia auxiliar disponível para transferência em snapshot futuro; sem mudança normativa.
