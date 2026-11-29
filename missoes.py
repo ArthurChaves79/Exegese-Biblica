@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from exegese import ROOT, catalog, digest
+import orquestracao as orq
 import preparacao as prep
 from preparacao import COMMIT, IDENTIFICADOR, SHA256, exigir
 
@@ -35,8 +37,36 @@ MARCADOR_ANALISE = re.compile(r'(?<![A-Z0-9])(?:EXE|VAL)[- ]?\d', re.I)
 
 
 def dependencias_aprovadas(missoes, missao):
-    pendencias = [dep for dep in missao['dependencias'] if missoes[dep]['estado'] != 'aprovada']
+    pendencias = [dep for dep in missao['dependencias']
+                  if missoes[dep]['estado'] != 'aprovada'
+                  or missoes[dep].get('revisao_metodo_pendente')]
     exigir(not pendencias, 'Dependências sem aprovação: ' + ', '.join(pendencias))
+
+
+def conferir_dependencias_custodiadas(conexao, missoes, missao):
+    pendentes = list(missao['dependencias'])
+    conferidas = set()
+    while pendentes:
+        codigo = pendentes.pop()
+        if codigo in conferidas:
+            continue
+        conferidas.add(codigo)
+        dependencia = missoes[codigo]
+        exigir(dependencia['estado'] == 'aprovada'
+               and not dependencia.get('revisao_metodo_pendente'),
+               'Dependências sem aprovação: ' + codigo)
+        retorno = dependencia.get('retorno')
+        if missao.get('modo', 'producao') == 'producao':
+            exigir(dependencia.get('modo', 'producao') != 'ensaio'
+                   and not (retorno and retorno['retorno']['simulado']),
+                   'Produção não pode depender de ensaio: ' + codigo)
+        if retorno:
+            orq.conferir_custodia_retorno(conexao, retorno)
+        else:
+            exigir(dependencia.get('anexo_entrega'),
+                   'Dependência sem evidência custodiada: ' + codigo)
+            orq.conferir_anexo(conexao, dependencia['anexo_entrega'])
+        pendentes.extend(dependencia['dependencias'])
 
 
 def conferir_vinculo(dados, estudos, codigo):
@@ -48,8 +78,8 @@ def conferir_vinculo(dados, estudos, codigo):
     exigir(len(perguntas) == len(set(perguntas)), 'IDs de pergunta devem ser distintos.')
     if categoria == 'analise':
         exigir(perguntas, 'Uma análise deve indicar as perguntas associadas ao escopo.')
-    else:
-        exigir(not perguntas, 'Vínculo a perguntas reservado a missões de análise.')
+    elif categoria == 'administrativa':
+        exigir(not perguntas, 'Vínculo a perguntas reservado a missões do estudo.')
     if categoria != 'administrativa':
         exigir(id_estudo in estudos, 'Vínculo obrigatório com um estudo preparado.')
         exigir(dados['metodo'] == estudos[id_estudo]['metodo'],
@@ -80,6 +110,9 @@ def conferir_metodo(estudo, evento):
     exigir(isinstance(blob, str) and COMMIT.fullmatch(blob), 'Verificação do método ausente.')
     exigir(estudo['modalidade'] == 'experimental' or blob == estudo['blob'],
            'Método oficial deixou de coincidir com a main verificada.')
+    if 'guia_main' in evento:
+        exigir(evento['guia_main'] == estudo.get('guia', evento.get('guia_base')),
+               'Guia científico auxiliar alterado. Avalie os impactos em estudo-migrar.')
 
 
 def liberar_analise(missoes, estudo, missao, evento):
@@ -90,9 +123,82 @@ def liberar_analise(missoes, estudo, missao, evento):
     return estudo['autorizacao']['sha256']
 
 
-def aplicar(missoes, estudos, evento, legado=False):
+def despacho_liberado(missoes, estudos, missao, evento):
+    exigir(missao.get('plano') and missao.get('categoria') == 'analise' and missao.get('estudo'),
+           'Despacho exige missão planejada de análise vinculada ao estudo.')
+    estudo = estudos[missao['estudo']]
+    aprovado = liberar_analise(missoes, estudo, missao, evento)
+    exigir(missao['estado'] == 'iniciada' and missao.get('autorizacao_inicio') == aprovado,
+           'Registre início ou retomada sob autorização vigente antes do despacho.')
+    return estudo, aprovado
+
+
+def aplicar_coordenacao(missoes, estudos, evento):
+    acao, dados = evento['acao'], evento['dados']
+    if acao in orq.ACOES_ESTUDO:
+        codigo = evento['estudo']
+        exigir(codigo in estudos, 'Estudo desconhecido.')
+        estudo = estudos[codigo]
+        if acao == 'estudo-migrar':
+            orq.migrar(codigo, estudo, missoes, evento)
+            return
+        prep.esquema(dados, 'schema missoes')
+        exigir(type(dados['schema']) is int and dados['schema'] == 1, 'Schema de plano inválido.')
+        prep.lista(dados['missoes'], lambda item: isinstance(item, dict), 'missões')
+        exigir(dados['missoes'], 'Informe ao menos uma missão necessária.')
+        for item in dados['missoes']:
+            orq.plano_item(item)
+            exigir(item['perfil'] in PERFIS, 'Perfil desconhecido.')
+            registro = {k: item[k] for k in ('escopo', 'categoria', 'perguntas',
+                                              'dependencias', 'sucede')}
+            registro.update(estudo=codigo, referencia=codigo, metodo=estudo['metodo'], documentos=[])
+            aplicar(missoes, estudos, {**evento, 'acao': 'criar', 'missao': item['id'],
+                                       'dados': registro})
+            missao = missoes[item['id']]
+            missao['plano'] = item
+            orq.fontes_da_missao(missao, estudo)
+        return
+
+    codigo = evento['missao']
+    exigir(codigo in missoes, 'Missão desconhecida.')
+    missao = missoes[codigo]
+    estudo, aprovado = despacho_liberado(missoes, estudos, missao, evento)
+    exigir(evento['ator'] == missao['responsavel'],
+           'Despacho e retorno reservados ao responsável atribuído.')
+    tentativa = missao.get('despacho')
+    if acao == 'despachar':
+        prep.esquema(dados, 'pacote')
+        exigir(not tentativa or tentativa['autorizacao'] != aprovado,
+               'Já existe um despacho para esta execução. Recupere o arquivo com despacho-atual.')
+        esperado = orq.pacote_despacho(evento, missao, estudo, missoes, aprovado)
+        exigir(dados['pacote'] == esperado, 'Despacho registrado divergente do estado da tentativa.')
+        missao['despacho'] = dados['pacote']
+        return
+
+    prep.esquema(dados, 'retorno original_sha256 pacote_sha256_verificado')
+    exigir(tentativa and tentativa['autorizacao'] == aprovado,
+           'Despacho ausente ou obsoleto para a autorização atual.')
+    exigir(prep.SHA256.fullmatch(dados['original_sha256']), 'Hash do arquivo original inválido.')
+    exigir(dados['pacote_sha256_verificado'] == tentativa['sha256'],
+           'Arquivo de despacho diferente da tentativa registrada.')
+    retorno = dados['retorno']
+    if 'guia_main' in evento:
+        ensaio = estudo.get('modo', 'producao') == 'ensaio'
+        exigir(retorno['simulado'] == ensaio, 'Retorno incompatível com o modo do estudo.')
+    orq.conferir_retorno(retorno, tentativa)
+    entrega = {'resumo': retorno['resumo'], 'limites': retorno['limites'],
+               'evidencia': 'Retorno ' + tentativa['tentativa'], 'sha256': dados['original_sha256']}
+    aplicar(missoes, estudos, {**evento, 'acao': 'entregar', 'dados': entrega}, retorno_validado=True)
+    missao['retorno'] = dados
+
+
+def aplicar(missoes, estudos, evento, legado=False, retorno_validado=False):
     acao, ator, dados = (evento[chave] for chave in ('acao', 'ator', 'dados'))
     exigir(ator == prep.identidade(ator), 'Identidade inválida.')
+    if acao in (*orq.ACOES_ESTUDO, *orq.ACOES_MISSAO):
+        exigir(not legado, 'Coordenação exige o schema atual.')
+        aplicar_coordenacao(missoes, estudos, evento)
+        return
     if acao in prep.ACOES:
         if acao == 'estudo-decidir' and dados['decisao'] == 'autorizar':
             estudo = estudos.get(evento['estudo'])
@@ -119,6 +225,8 @@ def aplicar(missoes, estudos, evento, legado=False):
             prep.esquema(dados, CAMPOS_MISSAO[acao])
             conferir_vinculo(dados, estudos, codigo)
         missoes[codigo] = {**dados, 'estado': 'planejada'}
+        if dados.get('estudo') in estudos and 'modo' in estudos[dados['estudo']]:
+            missoes[codigo]['modo'] = estudos[dados['estudo']]['modo']
         return
 
     exigir(codigo in missoes, 'Missão desconhecida.')
@@ -147,6 +255,8 @@ def aplicar(missoes, estudos, evento, legado=False):
         exigir(dados['perfil'] in PERFIS, 'Perfil desconhecido.')
         if not legado:
             conferir_perfil(missao, dados['perfil'])
+            exigir(not missao.get('plano') or dados['perfil'] == missao['plano']['perfil'],
+                   'O perfil atribuído deve coincidir com o perfil do plano.')
         responsavel = dados['responsavel']
         exigir(responsavel == responsavel.strip().casefold(), 'Responsável inválido.')
         missao.update(perfil=dados['perfil'], responsavel=responsavel, estado='atribuida')
@@ -161,6 +271,8 @@ def aplicar(missoes, estudos, evento, legado=False):
         estudo['estado'] = 'execucao-iniciada'
         return
     if acao == 'entregar':
+        exigir(not missao.get('plano') or retorno_validado,
+               'Missão planejada exige retorno pelo comando receber.')
         exigir(ator == missao['responsavel'], 'Entrega reservada ao responsável atribuído.')
         if not legado:
             exigir(missao.get('categoria') != 'exploratoria',
@@ -173,6 +285,9 @@ def aplicar(missoes, estudos, evento, legado=False):
         dependencias_aprovadas(missoes, missao)
         exigir(bool(SHA256.fullmatch(dados['sha256'])), 'Hash da evidência inválido.')
         missao.update(resultado=dados, entrega=evento['id'], estado='entregue')
+        if evento.get('anexo_entrega'):
+            exigir(evento['anexo_entrega'] == dados['sha256'], 'Anexo da entrega divergente.')
+            missao['anexo_entrega'] = evento['anexo_entrega']
         return
     exigir(dados['entrega'] == missao['entrega'], 'A decisão precisa identificar a entrega atual.')
     if acao in ('revisar', 'devolver'):
@@ -184,6 +299,9 @@ def aplicar(missoes, estudos, evento, legado=False):
             missao.pop('entrega')
             missao.pop('revisor', None)
             missao.pop('parecer', None)
+            missao.pop('despacho', None)
+            missao.pop('retorno', None)
+            missao.pop('anexo_entrega', None)
             missao.update(estado='iniciada' if analise else 'atribuida')
     elif acao == 'aprovar':
         exigir(ator != missao['responsavel'], 'O responsável pela entrega não pode aprová-la.')
@@ -204,7 +322,7 @@ def carregar(conexao):
         exigir(type(versao) is int and versao in (1, 2), 'Schema de evento inválido.')
         if versao == 1:
             exigir(not houve_migracao
-                   and evento['acao'] not in (*prep.ACOES, 'iniciar')
+                   and evento['acao'] not in (*prep.ACOES, *orq.ACOES_ESTUDO, *orq.ACOES_MISSAO, 'iniciar')
                    and not {'categoria', 'estudo', 'perguntas'} & evento['dados'].keys(),
                    'Evento legado fora da sequência de migração.')
         houve_migracao = houve_migracao or versao == 2
@@ -214,23 +332,48 @@ def carregar(conexao):
     return missoes, estudos, eventos
 
 
-def operar(banco, acao, evento=None, estudo=None, formato='markdown'):
+def conferir_prova_autorizacao(conexao, estudo):
+    decisao = estudo['autorizacao']
+    if decisao and estudo.get('modo', 'producao') == 'producao':
+        exigir(decisao.get('prova_custodiada'),
+               'Autorização anterior sem original custodiado. Revogue e obtenha nova decisão expressa.')
+    if decisao and decisao.get('prova_custodiada'):
+        orq.conferir_anexo(conexao, decisao['prova_custodiada'])
+
+
+def referencia_vigente(estudo):
+    main = prep.main_verificada()
+    return {'main_verificada': main, 'blob_main': prep.blob_metodo(main),
+            'guia_main': prep.blob_guia(main),
+            'guia_base': estudo.get('guia') or prep.blob_guia(estudo.get('main', main))}
+
+
+def operar(banco, acao, evento=None, estudo=None, formato='markdown', *,
+           missao_id=None, anexos=None, alvo=None, sha256=None):
     """Grava missões e estudos na mesma transação, com validação pelo replay."""
     conexao = sqlite3.connect(banco, isolation_level=None)
     try:
         conexao.execute(
             'CREATE TABLE IF NOT EXISTS eventos (sequencia INTEGER PRIMARY KEY, registro TEXT NOT NULL)'
         )
-        conexao.execute('BEGIN IMMEDIATE' if evento else 'BEGIN')
+        conexao.execute('CREATE TABLE IF NOT EXISTS anexos ('
+                        'sha256 TEXT PRIMARY KEY, conteudo BLOB NOT NULL)')
+        conexao.execute('BEGIN IMMEDIATE' if evento or acao == 'despacho-atual' else 'BEGIN')
         missoes, estudos, eventos = carregar(conexao)
         if evento:
             exigir(evento['acao'] == acao, 'A ação deve coincidir com o evento.')
             exigir(evento['schema'] == 2, 'Novas operações exigem o schema de eventos atual.')
             exigir(not any(e['id'] == evento['id'] for e in eventos), 'ID de evento duplicado.')
             missao = missoes.get(evento.get('missao'), {})
-            if acao == 'iniciar' or (acao == 'entregar' and missao.get('categoria') == 'analise') or (
-                    acao == 'estudo-decidir' and evento['dados']['decisao'] == 'autorizar'):
-                evento['blob_main'] = prep.blob_metodo(prep.main_verificada())
+            if acao in ('iniciar', 'despachar', 'receber', 'estudo-migrar') or (
+                    acao == 'estudo-decidir' and evento['dados']['decisao'] == 'autorizar') or (
+                    acao == 'entregar' and missao.get('categoria') == 'analise'):
+                estudo_atual = estudos.get(evento.get('estudo') or missao.get('estudo'), {})
+                evento.update(referencia_vigente(estudo_atual))
+            if acao == 'despachar':
+                estudo_despacho, aprovado = despacho_liberado(missoes, estudos, missao, evento)
+                evento['dados']['pacote'] = orq.pacote_despacho(
+                    evento, missao, estudo_despacho, missoes, aprovado)
             if acao in ('criar', 'entregar'):
                 dados = evento['dados'] if acao == 'criar' else missao
                 if dados.get('categoria', 'administrativa') == 'administrativa':
@@ -238,10 +381,60 @@ def operar(banco, acao, evento=None, estudo=None, formato='markdown'):
                     exigir(not protegidos.intersection([dados.get('referencia'),
                                                       *dados.get('documentos', [])]),
                            'Documento de estudo exige vínculo explícito e categoria de trabalho.')
+            if acao == 'aprovar' and missao.get('retorno'):
+                retorno = missao['retorno']
+                exigir(retorno['retorno']['simulado'] == (missao.get('modo') == 'ensaio'),
+                       'Retorno incompatível com o modo do estudo.')
+                orq.conferir_custodia_retorno(conexao, retorno)
+            if acao == 'aprovar' and missao.get('anexo_entrega'):
+                orq.conferir_anexo(conexao, missao['anexo_entrega'])
+            if acao in ('despachar', 'receber') and missao.get('estudo') in estudos:
+                conferir_prova_autorizacao(conexao, estudos[missao['estudo']])
+                conferir_dependencias_custodiadas(conexao, missoes, missao)
+            for chave, conteudo in (anexos or {}).items():
+                exigir(orq.hash_bytes(conteudo) == chave, 'Anexo divergente.')
+                conexao.execute('INSERT OR IGNORE INTO anexos VALUES (?, ?)', (chave, conteudo))
+            if acao == 'estudo-decidir' and 'prova_custodiada' in evento:
+                orq.conferir_anexo(conexao, evento['prova_custodiada'])
+            if acao == 'receber':
+                orq.conferir_custodia_retorno(conexao, evento['dados'])
             aplicar(missoes, estudos, evento)
             conexao.execute('INSERT INTO eventos (registro) VALUES (?)',
                             (json.dumps(evento, ensure_ascii=False),))
+        if acao == 'verificar':
+            for registro in eventos:
+                if 'prova_custodiada' in registro:
+                    orq.conferir_anexo(conexao, registro['prova_custodiada'])
+                if registro.get('anexo_entrega'):
+                    orq.conferir_anexo(conexao, registro['anexo_entrega'])
+                if registro['acao'] == 'receber':
+                    orq.conferir_custodia_retorno(conexao, registro['dados'])
+        if acao == 'anexo':
+            conteudo = orq.conferir_anexo(conexao, sha256)
+            with open(alvo, 'xb', opener=orq.abrir_privado) as saida:
+                saida.write(conteudo)
+            return {'sha256': sha256}
+        if acao in ('despachar', 'despacho-atual'):
+            missao = missoes.get(missao_id)
+            exigir(missao and missao.get('despacho'), 'Despacho ainda inexistente.')
+            pacote = missao['despacho']
+            if acao == 'despacho-atual':
+                estudo_despacho, aprovado = despacho_liberado(
+                    missoes, estudos, missao, referencia_vigente(estudos[missao['estudo']]))
+                conferir_dependencias_custodiadas(conexao, missoes, missao)
+                conferir_prova_autorizacao(conexao, estudo_despacho)
+                exigir(pacote['autorizacao'] == aprovado, 'Despacho obsoleto.')
+            conexao.commit()
+            return orq.despacho_markdown(pacote) if formato == 'markdown' else pacote
         conexao.commit()
+        if acao in ('planejar', 'plano'):
+            exigir(estudo in estudos, 'Estudo desconhecido.')
+            return [{'id': id_, 'estudo': estudo, 'metodo': m['metodo'], 'status': m['estado'],
+                     'revisao_metodo_pendente': m.get('revisao_metodo_pendente', False),
+                     **m['plano']} for id_, m in missoes.items()
+                    if m.get('estudo') == estudo and m.get('plano')]
+        if acao == 'receber':
+            return missoes[missao_id]
         if acao == 'historico':
             return eventos
         if acao == 'estudos':
@@ -262,6 +455,36 @@ def operar(banco, acao, evento=None, estudo=None, formato='markdown'):
         return missoes
     finally:
         conexao.close()
+
+
+def transportar(banco, args):
+    if args.acao == 'custodia':
+        destino = args.destino.resolve()
+        exigir(ROOT not in destino.parents and banco.is_file(),
+               'Use banco existente e destino fora do acervo.')
+        orq.copia_sqlite(banco, destino)
+        try:
+            # Valide a própria cópia antes de divulgar sua impressão digital.
+            operar(destino, 'verificar')
+            eventos = operar(destino, 'historico')
+            return {**orq.resumo_custodia(eventos), 'sha256': digest(destino)}
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+            destino.unlink()
+            raise
+
+    exigir(not banco.exists(), 'Banco mestre já existe. A restauração nunca sobrescreve.')
+    with TemporaryDirectory() as pasta:
+        temporario = Path(pasta) / 'banco.sqlite3'
+        conteudo = args.arquivo.read_bytes()
+        exigir(orq.hash_bytes(conteudo) == args.sha256, 'Hash da cópia de custódia divergente.')
+        temporario.write_bytes(conteudo)
+        operar(temporario, 'verificar')
+        eventos = operar(temporario, 'historico')
+        resumo = orq.resumo_custodia(eventos)
+        exigir(resumo == {'eventos': args.eventos, 'ultimo_evento': args.ultimo_evento},
+               'Marco do diário divergente. Confirme o último handoff.')
+        orq.copia_sqlite(temporario, banco)
+        return resumo
 
 
 def main():
@@ -289,6 +512,7 @@ def main():
         for campo in argumentos:
             comando.add_argument('--' + campo, required=True)
     prep.registrar_comandos(sub)
+    orq.registrar_comandos(sub)
     criar = sub.choices['criar']
     criar.add_argument('--categoria', choices=('administrativa', 'exploratoria', 'analise'))
     criar.add_argument('--estudo', help='ID do estudo preparado')
@@ -307,6 +531,10 @@ def main():
         banco = args.banco.resolve()
         exigir(ROOT not in banco.parents, 'Mantenha o banco fora da árvore do acervo.')
         evento = None
+        anexos = None
+        if args.acao in ('custodia', 'custodia-restaurar'):
+            print(json.dumps(transportar(banco, args), ensure_ascii=False, indent=2))
+            return 0
         if args.acao in campos:
             dados = {campo: getattr(args, campo) for campo in campos[args.acao]}
             if args.acao == 'criar':
@@ -319,20 +547,42 @@ def main():
             elif args.acao == 'atribuir':
                 dados['responsavel'] = dados['responsavel'].strip().casefold()
             elif args.acao == 'entregar':
-                dados['sha256'] = digest(Path(dados.pop('arquivo')))
+                conteudo = Path(dados.pop('arquivo')).read_bytes()
+                dados['sha256'] = orq.hash_bytes(conteudo)
+                anexos = {dados['sha256']: conteudo}
             evento = {
                 'acao': args.acao, 'missao': args.missao, 'ator': prep.identidade(args.ator),
                 'schema': 2,
                 'id': uuid4().hex, 'data': datetime.now(timezone.utc).isoformat(), 'dados': dados,
             }
+            if args.acao == 'entregar':
+                evento['anexo_entrega'] = dados['sha256']
+        elif args.acao in (*orq.ACOES_ESTUDO, *orq.ACOES_MISSAO):
+            dados = {}
+            chave = 'estudo' if args.acao in orq.ACOES_ESTUDO else 'missao'
+            if args.acao in orq.ACOES_ESTUDO:
+                dados = prep.ler_json(args.arquivo)
+            elif args.acao == 'receber':
+                dados, anexos = orq.ler_retorno(args.arquivo, args.pacote)
+            evento = {'acao': args.acao, chave: getattr(args, chave), 'schema': 2,
+                      'ator': prep.identidade(args.ator), 'id': uuid4().hex,
+                      'data': datetime.now(timezone.utc).isoformat(), 'dados': dados}
         elif args.acao in prep.ACOES:
+            anexos = {}
             evento = {'acao': args.acao, 'estudo': args.estudo, 'ator': prep.identidade(args.ator),
                       'schema': 2, 'id': uuid4().hex, 'data': datetime.now(timezone.utc).isoformat(),
-                      'dados': prep.dados_cli(args)}
+                      'dados': prep.dados_cli(args, anexos)}
+            if args.acao == 'estudo-decidir':
+                evento['prova_custodiada'] = evento['dados']['evidencia_sha256']
         else:
             exigir(banco.is_file(), 'Banco de missões ainda inexistente.')
+        alvo = getattr(args, 'destino', None)
+        if alvo:
+            exigir(ROOT not in alvo.resolve().parents, 'Mantenha a custódia fora do acervo.')
         resultado = operar(banco, args.acao, evento, estudo=getattr(args, 'estudo', None),
-                           formato=getattr(args, 'formato', 'markdown'))
+                           formato=getattr(args, 'formato', 'markdown'),
+                           missao_id=getattr(args, 'missao', None), anexos=anexos,
+                           alvo=alvo, sha256=getattr(args, 'sha256', None))
         if args.acao == 'conferir':
             entrega = resultado.get(args.missao, {}).get('resultado')
             exigir(entrega and digest(args.arquivo) == entrega['sha256'],

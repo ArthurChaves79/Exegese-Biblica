@@ -1,9 +1,11 @@
 """Pacotes de preparação e decisões humanas para o controle de missões."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+from tempfile import gettempdir
 
 from exegese import ROOT, catalog, digest
 
@@ -53,7 +55,8 @@ def ler_json(arquivo):
         exigir(len(objeto) == len(pares), 'JSON contém chaves duplicadas.')
         return objeto
 
-    return json.loads(arquivo.read_text(encoding='utf-8'), object_pairs_hook=sem_duplicatas)
+    conteudo = arquivo if isinstance(arquivo, bytes) else arquivo.read_bytes()
+    return json.loads(conteudo.decode('utf-8'), object_pairs_hook=sem_duplicatas)
 
 
 def sha(objeto):
@@ -90,16 +93,31 @@ def validar_pacote(pacote):
                and pergunta['status'] in ('aberta', 'em-investigacao', 'desativada')
                and isinstance(pergunta['resposta_preliminar'], str),
                'Origem, prioridade, status ou resposta inválida.')
-    origens = {p['origem'] for p in pacote['perguntas'] if p['status'] != 'desativada'}
-    exigir({'pesquisador', 'texto'} <= origens,
-           'Registre perguntas ativas do pesquisador e do texto.')
+    exigir(any(p['origem'] == 'texto' and p['status'] != 'desativada'
+               for p in pacote['perguntas']), 'Registre perguntas textuais ativas.')
+
+
+REMOTO_OFICIAL = 'https://github.com/ArthurChaves79/Exegese-Biblica.git'
 
 
 def main_verificada():
+    ambiente = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    ambiente.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull,
+                    GIT_TERMINAL_PROMPT='0')
     try:
-        return git('refs/remotes/origin/main')
-    except ValueError as exc:
-        raise ValueError('Atualize a referência oficial com git fetch origin main.') from exc
+        consulta = subprocess.run(
+            ['git', '-c', 'credential.helper=', '-c', 'credential.interactive=never',
+             'ls-remote', '--exit-code', REMOTO_OFICIAL, 'refs/heads/main'],
+            cwd=gettempdir(), env=ambiente, capture_output=True, text=True, check=False,
+            timeout=15,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ValueError('Não foi possível confirmar a main no remoto oficial.') from exc
+    campos = consulta.stdout.split()
+    exigir(consulta.returncode == 0 and len(campos) == 2
+           and campos[1] == 'refs/heads/main' and COMMIT.fullmatch(campos[0]),
+           'Não foi possível confirmar a main no remoto oficial.')
+    return campos[0]
 
 
 def git(referencia):
@@ -109,19 +127,29 @@ def git(referencia):
     return consulta.stdout.strip()
 
 
-def blob_metodo(commit):
+def blob_metodo(commit, caminho="metodo/METODO.md"):
     exigir(isinstance(commit, str) and COMMIT.fullmatch(commit), 'Commit do método inválido.')
-    objeto = commit + ':metodo/METODO.md'
+    objeto = commit + ':' + caminho
     tipo = subprocess.run(['git', 'cat-file', '-t', objeto], cwd=ROOT,
                           capture_output=True, text=True, check=False)
     exigir(tipo.stdout.strip() == 'blob', 'Método ausente no commit Git local.')
     return git(objeto)
 
 
+def blob_guia(commit):
+    return blob_metodo(commit, 'metodo/fundamentacao/GUIA-CIENTIFICO.md')
+
+
 def frase_decisao(estudo, decisao):
     verbo = {'autorizar': 'AUTORIZO O INÍCIO OU A RETOMADA',
-             'solicitar-ajustes': 'SOLICITO AJUSTES ANTES DA AUTORIZAÇÃO'}[decisao['decisao']]
+             'solicitar-ajustes': 'SOLICITO AJUSTES ANTES DA AUTORIZAÇÃO',
+             'revogar': 'REVOGO A AUTORIZAÇÃO'}[decisao['decisao']]
     return (f"{verbo} | {decisao['pesquisador']} | {estudo} | "
+            f"revisão {decisao['revisao']} | SHA-256 {decisao['sha256']}")
+
+
+def frase_sem_perguntas(estudo, decisao):
+    return (f"NÃO ACRESCENTO PERGUNTAS PRÓPRIAS | {decisao['pesquisador']} | {estudo} | "
             f"revisão {decisao['revisao']} | SHA-256 {decisao['sha256']}")
 
 
@@ -146,13 +174,16 @@ def validar_decisao(decisao, prova=False):
     campos = 'schema estudo pesquisador revisao sha256 decisao localizador'
     if prova:
         campos += ' evidencia_sha256'
+        if 'sem_perguntas_proprias' in decisao:
+            campos += ' sem_perguntas_proprias'
+            exigir(type(decisao['sem_perguntas_proprias']) is bool, 'Manifestação inválida.')
     esquema(decisao, campos)
     textos(decisao, 'estudo pesquisador sha256 localizador')
     identidade(decisao['pesquisador'])
     exigir(type(decisao['schema']) is int and decisao['schema'] == 1
            and type(decisao['revisao']) is int and decisao['revisao'] > 0
            and SHA256.fullmatch(decisao['sha256'])
-           and decisao['decisao'] in ('autorizar', 'solicitar-ajustes'),
+           and decisao['decisao'] in ('autorizar', 'solicitar-ajustes', 'revogar'),
            'Decisão humana inválida ou insuficiente.')
     if prova:
         validar_prova(decisao)
@@ -187,11 +218,14 @@ def pacote_exportavel(codigo, registro):
             'pacote': registro['pacote'],
             'estado_base': ({k: registro['anterior'][k] for k in ('id', 'sha256')}
                             if registro['anterior'] else None)}
+    if 'modo' in registro:
+        base['modo'] = registro['modo']
     return {**base, 'sha256': sha(base)}
 
 
 def validar_envelope(envelope):
-    esquema(envelope, 'schema estudo revisao metodo modalidade pacote sha256 estado_base')
+    campos = 'schema estudo revisao metodo modalidade pacote sha256 estado_base'
+    esquema(envelope, campos + (' modo' if 'modo' in envelope else ''))
     exigir(type(envelope['schema']) is int and envelope['schema'] == 1
            and type(envelope['revisao']) is int, 'Versão do envelope inválida.')
     validar_pacote(envelope['pacote'])
@@ -221,7 +255,12 @@ def aplicar_estudo(estudos, evento):
     exigir(IDENTIFICADOR.fullmatch(codigo), 'ID de estudo inválido.')
     if acao == 'estudo-preparar':
         exigir(codigo not in estudos, 'Estudo já preparado. Retome pelo mesmo ID.')
-        esquema(dados, 'pacote metodo modalidade main blob blob_main anterior experimental pesquisador')
+        campos = 'pacote metodo modalidade main blob blob_main anterior experimental pesquisador'
+        if 'modo' in dados:
+            campos += ' modo guia'
+            exigir(dados['modo'] in ('producao', 'ensaio') and COMMIT.fullmatch(dados['guia']),
+                   'Modo ou referência do guia inválidos.')
+        esquema(dados, campos)
         validar_pacote(dados['pacote'])
         exigir(dados['pesquisador'] == identidade(dados['pesquisador']), 'Pesquisador inválido.')
         for campo in ('metodo', 'main', 'blob', 'blob_main'):
@@ -285,12 +324,29 @@ def aplicar_estudo(estudos, evento):
     validar_decisao(dados, prova=True)
     exigir(identidade(dados['pesquisador']) == estudo['pesquisador'],
            'A decisão precisa ser do pesquisador registrado para o estudo.')
+    decisao = {**dados, 'data': evento['data'], 'operador': evento['ator']}
+    if 'prova_custodiada' in evento:
+        exigir(evento['prova_custodiada'] == dados['evidencia_sha256'],
+               'Prova custodiada divergente da decisão.')
+        decisao['prova_custodiada'] = evento['prova_custodiada']
+    if dados['decisao'] == 'revogar':
+        vigente = estudo['autorizacao']
+        exigir(vigente and dados['estudo'] == codigo and dados['revisao'] == vigente['revisao']
+               and dados['sha256'] == vigente['sha256'], 'Revogação sem autorização correspondente.')
+        estudo.update(estado='preparacao', autorizacao=None, decisao=decisao,
+                      revisao=estudo['revisao'] + 1)
+        return
     exigir(dados['estudo'] == codigo and dados['revisao'] == atual['revisao']
            and dados['sha256'] == atual['sha256'], 'Decisão de versão antiga ou divergente.')
     exigir(estudo['estado'] == 'em-revisao', 'A preparação precisa estar em revisão.')
-    decisao = {**dados, 'data': evento['data'], 'operador': evento['ator']}
     estudo['decisao'] = decisao
     if dados['decisao'] == 'autorizar':
+        pergunta_propria = any(p['origem'] == 'pesquisador' and p['status'] != 'desativada'
+                               for p in estudo['pacote']['perguntas'])
+        exigir(pergunta_propria or dados.get('sem_perguntas_proprias'),
+               'Falta manifestação expressa do pesquisador sem perguntas próprias.')
+        exigir(not (pergunta_propria and dados.get('sem_perguntas_proprias')),
+               'A manifestação sem perguntas próprias diverge do pacote ativo.')
         estudo.update(estado='autorizada', autorizacao=decisao)
     else:
         estudo.update(estado='preparacao', revisao=estudo['revisao'] + 1)
@@ -304,6 +360,7 @@ def registrar_comandos(sub):
             comando.add_argument('--ator', required=True)
     preparar = sub.choices['estudo-preparar']
     preparar.add_argument('--arquivo', required=True, type=Path)
+    preparar.add_argument('--modo', choices=('producao', 'ensaio'), default='producao')
     preparar.add_argument('--metodo', required=True)
     preparar.add_argument('--estado', help='ID cadastrado do estado.json anterior')
     preparar.add_argument('--experimental', action='store_true')
@@ -322,7 +379,7 @@ def registrar_comandos(sub):
                                                default='markdown')
 
 
-def dados_cli(args):
+def dados_cli(args, anexos=None):
     if args.acao == 'estudo-preparar':
         main = main_verificada()
         pesquisador = identidade(args.pesquisador)
@@ -342,7 +399,8 @@ def dados_cli(args):
         return {'pacote': pacote, 'metodo': args.metodo, 'main': main,
                 'blob': blob_metodo(args.metodo), 'blob_main': blob_metodo(main),
                 'modalidade': 'experimental' if prova else 'oficial', 'experimental': prova,
-                'anterior': anterior, 'pesquisador': pesquisador}
+                'anterior': anterior, 'pesquisador': pesquisador, 'modo': args.modo,
+                'guia': blob_guia(main)}
     if args.acao == 'estudo-editar':
         return {'envelope': ler_json(args.arquivo), 'natureza': args.natureza, 'motivo': args.motivo}
     if args.acao == 'estudo-revisar':
@@ -351,7 +409,14 @@ def dados_cli(args):
     validar_decisao(decisao)
     exigir(decisao['estudo'] == args.estudo, 'Decisão pertence a outro estudo.')
     frase = frase_decisao(args.estudo, decisao)
-    return {**decisao, 'evidencia_sha256': verificar_evidencia(args.evidencia, frase)}
+    conteudo = args.evidencia.read_bytes()
+    linhas = conteudo.decode('utf-8').splitlines()
+    exigir(frase in linhas, 'A evidência não contém a declaração expressa para este estudo e versão.')
+    sha256 = hashlib.sha256(conteudo).hexdigest()
+    if anexos is not None:
+        anexos[sha256] = conteudo
+    return {**decisao, 'evidencia_sha256': sha256,
+            'sem_perguntas_proprias': frase_sem_perguntas(args.estudo, decisao) in linhas}
 
 
 def relatorio(codigo, registro, missoes):
@@ -360,6 +425,7 @@ def relatorio(codigo, registro, missoes):
     linhas = [
         f'# Preparação do estudo {codigo}', '',
         f"- Estado operacional: {registro['estado']}",
+        f"- Modo do estudo: {registro.get('modo', 'producao')}",
         f"- Revisão {envelope['revisao']} · SHA-256 `{envelope['sha256']}`",
         f"- Método {envelope['modalidade']} em `{envelope['metodo']}`",
         f"- Perícope: {pacote['pericope']}",
@@ -399,6 +465,8 @@ def relatorio(codigo, registro, missoes):
                       f" · {decisao['data']} · SHA-256 `{decisao['sha256']}`")
     else:
         linhas.append('- Aguardando decisão humana.')
+    if decisao and decisao.get('sem_perguntas_proprias'):
+        linhas.append('- O pesquisador declarou que não acrescentaria perguntas próprias nesta revisão.')
     if registro['autorizacao']:
         aprovada = registro['autorizacao']['revisao']
         linhas.append(f'- Autorização vigente para o escopo da revisão {aprovada}.')
@@ -406,6 +474,8 @@ def relatorio(codigo, registro, missoes):
         linhas.append('- Este pacote aguarda autorização vigente.')
     for id_, missao in sorted(missoes.items()):
         if missao.get('estudo') == codigo:
-            deps = ', '.join(f"{dep} ({missoes[dep]['estado']})" for dep in missao['dependencias'])
+            deps = ', '.join(
+                f"{dep} (revisão metodológica pendente)" if missoes[dep].get('revisao_metodo_pendente')
+                else f"{dep} ({missoes[dep]['estado']})" for dep in missao['dependencias'])
             linhas.append(f"- {id_} ({missao['estado']}) · dependências: {deps or 'nenhuma'}")
     return '\n'.join(linhas) + '\n'

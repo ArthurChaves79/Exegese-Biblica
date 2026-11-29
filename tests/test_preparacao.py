@@ -1,6 +1,9 @@
 from concurrent.futures import ThreadPoolExecutor
 import copy
+import hashlib
 import json
+import os
+import shlex
 from pathlib import Path
 import shutil
 import sqlite3
@@ -10,7 +13,7 @@ import tempfile
 import unittest
 
 from exegese import ROOT
-from preparacao import frase_decisao, frase_experimental, sha
+from preparacao import frase_decisao, frase_experimental, frase_sem_perguntas, sha
 
 
 class PreparacaoTest(unittest.TestCase):
@@ -20,8 +23,8 @@ class PreparacaoTest(unittest.TestCase):
         self.pasta = Path(temporario.name)
         self.repo = self.pasta / 'repo'
         self.repo.mkdir()
-        for arquivo in ('missoes.py', 'exegese.py', 'preparacao.py', 'documentos.json',
-                        'metodo/METODO.md', 'estudos/mateus/17-14-20/estado.json'):
+        for arquivo in ('missoes.py', 'exegese.py', 'preparacao.py', 'orquestracao.py', 'documentos.json',
+                        'metodo/METODO.md', 'metodo/fundamentacao/GUIA-CIENTIFICO.md', 'estudos/mateus/17-14-20/estado.json'):
             destino = self.repo / arquivo
             destino.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / arquivo, destino)
@@ -30,12 +33,31 @@ class PreparacaoTest(unittest.TestCase):
         self.git('commit', '-qm', 'Método de teste')
         self.main = self.git('rev-parse', 'HEAD')
         self.git('update-ref', 'refs/remotes/origin/main', self.main)
+        pasta_git = self.pasta / 'bin'
+        pasta_git.mkdir()
+        self.transporte = pasta_git / 'git'
+        self.git_real = shutil.which('git')
+        self.ambiente = dict(os.environ, PATH=str(pasta_git) + os.pathsep + os.environ['PATH'])
+        self.configurar_transporte()
         self.banco = self.pasta / 'banco.sqlite3'
         self.arquivo = self.pasta / 'preparacao.json'
         shutil.copyfile(ROOT / 'docs/exemplos/preparacao-ficticia.json', self.arquivo)
         self.relatorio = self.pasta / 'entrega.md'
         self.relatorio.write_text('Relatório fictício de teste.', encoding='utf-8')
         self.codigo = 'ESTUDO-TESTE'
+
+    def configurar_transporte(self, disponivel=True):
+        # Substitui somente o transporte da consulta pública no processo isolado do teste.
+        git = shlex.quote(self.git_real)
+        repo = shlex.quote(str(self.repo))
+        consulta = (f'sha=$({git} -C {repo} rev-parse refs/remotes/origin/main) || exit 2\n'
+                    'printf "%s\\trefs/heads/main\\n" "$sha"\n') if disponivel else 'exit 2\n'
+        self.transporte.write_text(
+            '#!/bin/sh\n'
+            'if [ "$5" = ls-remote ]; then\n'
+            '  [ "$7" = https://github.com/ArthurChaves79/Exegese-Biblica.git ] || exit 2\n'
+            + consulta + 'else\nexec ' + git + ' "$@"\nfi\n', encoding='utf-8')
+        self.transporte.chmod(0o700)
 
     def git(self, *args):
         return subprocess.run(
@@ -46,7 +68,7 @@ class PreparacaoTest(unittest.TestCase):
     def rodar(self, *args):
         return subprocess.run([sys.executable, str(self.repo / 'missoes.py'),
                                '--banco', str(self.banco), *map(str, args)],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, env=self.ambiente)
 
     def cli(self, *args, erro=None, markdown=False):
         resposta = self.rodar(*args)
@@ -80,14 +102,17 @@ class PreparacaoTest(unittest.TestCase):
         return self.cli('estudo-revisar', self.codigo, '--ator', 'operador',
                         '--sha256', pacote['sha256'])
 
-    def decidir(self, pacote, escolha='autorizar', erro=None, frase=None, **alteracoes):
+    def decidir(self, pacote, escolha='autorizar', erro=None, frase=None,
+                sem_perguntas=False, **alteracoes):
         decisao = {'schema': 1, 'estudo': self.codigo, 'pesquisador': 'Pesquisador Fictício',
                    'revisao': pacote['revisao'], 'sha256': pacote['sha256'],
                    'decisao': escolha, 'localizador': 'registro-ficticio/decisao', **alteracoes}
         arquivo = self.salvar('decisao.json', decisao)
         evidencia = self.pasta / 'decisao.txt'
-        evidencia.write_text(frase if frase is not None else frase_decisao(self.codigo, decisao),
-                             encoding='utf-8')
+        mensagem = frase if frase is not None else frase_decisao(self.codigo, decisao)
+        if sem_perguntas:
+            mensagem += '\n' + frase_sem_perguntas(self.codigo, decisao)
+        evidencia.write_text(mensagem, encoding='utf-8')
         return self.cli('estudo-decidir', self.codigo, '--ator', 'operador',
                         '--arquivo', arquivo, '--evidencia', evidencia, erro=erro)
 
@@ -378,3 +403,335 @@ class PreparacaoTest(unittest.TestCase):
         self.entregar('TAREFA-ADMIN')
         self.assertIn('TAREFA-ADMIN', self.cli('listar'))
         self.assertEqual(self.cli('verificar')['eventos'], 3)
+
+    def item_plano(self, codigo='TAREFA-TEXTO', **alteracoes):
+        return {'id': codigo, 'escopo': 'Examinar o contraste', 'categoria': 'analise',
+                'perfil': 'CODEX-EXE', 'perguntas': ['P02'], 'dependencias': [],
+                'fontes': ['§§1–3 do cenário'], 'produto': 'Relatório documentado',
+                'criterios': ['Distinguir evidência e inferência'], 'limites': 'Corpus sintético',
+                'sucede': None, **alteracoes}
+
+    def planejar(self, *itens, erro=None):
+        arquivo = self.salvar('plano.json', {'schema': 1, 'missoes': list(itens)})
+        return self.cli('planejar', self.codigo, '--ator', 'operador', '--arquivo', arquivo,
+                        erro=erro)
+
+    def despachar(self, codigo='TAREFA-TEXTO', erro=None):
+        return self.cli('despachar', codigo, '--ator', 'equipe', erro=erro)
+
+    def retorno(self, despacho, **alteracoes):
+        evidencia = self.pasta / 'produto.md'
+        evidencia.write_text('Artefato fictício de teste.\n', encoding='utf-8')
+        return {k: despacho[k] for k in ('estudo', 'missao', 'tentativa', 'autorizacao')} | {
+            'schema': 1, 'pacote_sha256': despacho['sha256'], 'resumo': 'Retorno sintético',
+            'limites': 'Não houve investigação real', 'simulado': False,
+            'evidencias': [{'arquivo': evidencia.name,
+                            'sha256': hashlib.sha256(evidencia.read_bytes()).hexdigest(),
+                            'proveniencia': 'Corpus fictício, seção 3',
+                            'fontes': ['§§1–3 do cenário']}], **alteracoes,
+        }
+
+    def receber(self, despacho, retorno=None, erro=None, pacote=None):
+        arquivo_pacote = self.salvar('despacho.json', despacho if pacote is None else pacote)
+        arquivo = self.salvar('retorno.json', retorno if retorno is not None else self.retorno(despacho))
+        return self.cli('receber', despacho['missao'], '--ator', 'equipe', '--arquivo', arquivo,
+                        '--pacote', arquivo_pacote, erro=erro)
+
+    def test_orquestracao_completa_e_devolucao(self):
+        inicial = json.loads(self.arquivo.read_text(encoding='utf-8'))
+        inicial['perguntas'].pop(0)
+        self.arquivo = self.salvar('somente-texto.json', inicial)
+        self.preparar('--modo', 'ensaio')
+        proposta = self.pacote()
+        proposta['pacote']['perguntas'][0].update(prioridade='Relevante',
+                                                  redacao='Que relação as duas reações destacam?')
+        self.editar(proposta)
+        revisado = self.pacote()
+        self.revisao(revisado)
+        self.decidir(revisado, erro='sem perguntas próprias')
+        self.decidir(revisado, sem_perguntas=True)
+        plano = self.planejar(self.item_plano(),
+                             self.item_plano('TAREFA-REVISAO', perfil='CODEX-VAL',
+                                             dependencias=['TAREFA-TEXTO']))
+        self.assertEqual([m['id'] for m in plano], ['TAREFA-TEXTO', 'TAREFA-REVISAO'])
+        self.atribuir()
+        self.atribuir('TAREFA-REVISAO', 'CODEX-VAL')
+        self.despachar(erro='Registre início')
+        self.despachar('TAREFA-REVISAO', erro='Dependências sem aprovação')
+        self.iniciar()
+        pacote = self.despachar()
+        self.assertEqual(pacote['main_verificada'], self.main)
+        self.assertEqual(pacote, self.cli('despacho-atual', 'TAREFA-TEXTO'))
+        markdown = self.cli('despacho-atual', 'TAREFA-TEXTO', '--formato', 'markdown', markdown=True)
+        self.assertIn(pacote['tentativa'], markdown)
+        self.assertNotIn('Pesquisador Fictício', markdown)
+        self.despachar(erro='Já existe um despacho')
+        primeira = self.receber(pacote, self.retorno(pacote, simulado=True))
+        self.assertEqual(primeira['estado'], 'entregue')
+        self.receber(pacote, erro='Registre início')
+        self.cli('devolver', 'TAREFA-TEXTO', '--ator', 'revisor', '--entrega', primeira['entrega'],
+                 '--parecer', 'Especifique a cobertura.')
+        segunda_tentativa = self.despachar()
+        self.assertNotEqual(segunda_tentativa['tentativa'], pacote['tentativa'])
+        self.receber(pacote, erro='diferente da tentativa')
+        segunda = self.receber(segunda_tentativa, self.retorno(segunda_tentativa, simulado=True))
+        self.concluir('TAREFA-TEXTO', segunda)
+        self.iniciar('TAREFA-REVISAO')
+        analise = self.despachar('TAREFA-REVISAO')
+        self.assertEqual(analise['dependencias'], {'TAREFA-TEXTO': segunda['entrega']})
+        relatorio = self.cli('estudo-exportar', self.codigo, markdown=True)
+        self.assertIn('declarou que não acrescentaria perguntas', relatorio)
+        self.assertIn('TAREFA-TEXTO (aprovada)', relatorio)
+        self.assertEqual(sum(e['acao'] == 'receber' for e in self.cli('historico')), 2)
+        original = self.pasta / 'original-recuperado.json'
+        self.cli('anexo', primeira['retorno']['original_sha256'], original)
+        self.assertIn(pacote['tentativa'], original.read_text(encoding='utf-8'))
+        self.cli('verificar')
+
+    def test_bloqueios_de_despacho_e_retorno(self):
+        self.preparar()
+        self.planejar(self.item_plano(categoria='administrativa'), erro='Categoria inadequada')
+        self.planejar(self.item_plano(perguntas=[]), erro='indicar as perguntas')
+        self.planejar(self.item_plano(fontes=['privada']), erro='Fonte planejada ausente')
+        self.planejar(self.item_plano(), self.item_plano('TAREFA-FALHA', perfil='INEXISTENTE'),
+                      erro='Perfil desconhecido')
+        self.assertEqual(self.cli('plano', self.codigo), [])
+        self.planejar(self.item_plano())
+        self.atribuir(perfil='CODEX-BIB', erro='perfil do plano')
+        self.atribuir()
+        self.despachar(erro='Falta autorização')
+        self.criar('TAREFA-ADMINISTRATIVA', vinculada=False)
+        self.despachar('TAREFA-ADMINISTRATIVA', erro='missão planejada')
+        self.autorizar()
+        self.iniciar()
+        self.entregar(erro='pelo comando receber')
+        pacote = self.despachar()
+        self.receber(pacote, self.retorno(pacote, simulado=True), erro='modo do estudo')
+        self.receber(pacote, pacote={**pacote, 'escopo': 'Outro'}, erro='Arquivo de despacho alterado')
+        self.receber(pacote, self.retorno(pacote, autorizacao='0' * 64), erro='obsoleto ou divergente')
+        self.receber(pacote, self.retorno(pacote, tentativa='antiga'), erro='obsoleto ou divergente')
+        conteudo = self.retorno(pacote)
+        conteudo['evidencias'][0]['fontes'] = ['não-autorizada']
+        self.receber(pacote, conteudo, erro='fonte não autorizada')
+        conteudo = self.retorno(pacote)
+        (self.pasta / 'produto.md').write_text('Evidência divergente', encoding='utf-8')
+        self.receber(pacote, conteudo, erro='Hash divergente')
+        (self.pasta / 'produto.md').unlink()
+        self.receber(pacote, conteudo, erro='Arquivo de evidência ausente')
+        entrega = self.receber(pacote)
+        self.cli('revisar', 'TAREFA-TEXTO', '--ator', 'revisor', '--entrega', entrega['entrega'],
+                 '--parecer', 'Relatório examinado.')
+        self.cli('aprovar', 'TAREFA-TEXTO', '--ator', 'equipe', '--entrega', entrega['entrega'],
+                 '--decisao', 'Aprovo.', erro='não pode aprová-la')
+        with sqlite3.connect(self.banco) as conexao:
+            chave = entrega['retorno']['retorno']['evidencias'][0]['sha256']
+            conexao.execute('DELETE FROM anexos WHERE sha256 = ?', (chave,))
+        self.cli('aprovar', 'TAREFA-TEXTO', '--ator', 'revisor', '--entrega', entrega['entrega'],
+                 '--decisao', 'Aprovo.', erro='Evidência ausente')
+        self.cli('verificar', erro='Evidência ausente')
+
+    def test_confirmacao_remota_obrigatoria(self):
+        self.configurar_transporte(False)
+        self.preparar(erro='confirmar a main no remoto oficial')
+        self.configurar_transporte()
+        self.preparar()
+        self.planejar(self.item_plano())
+        self.atribuir()
+        pacote = self.pacote()
+        self.revisao(pacote)
+        self.configurar_transporte(False)
+        self.decidir(pacote, erro='confirmar a main')
+        self.configurar_transporte()
+        self.decidir(pacote)
+        self.iniciar()
+        self.configurar_transporte(False)
+        self.despachar(erro='confirmar a main')
+        self.cli('verificar')
+        self.configurar_transporte()
+        decisao = next(e for e in self.cli('historico') if e['acao'] == 'estudo-decidir')
+        with sqlite3.connect(self.banco) as conexao:
+            conexao.execute('DELETE FROM anexos WHERE sha256 = ?', (decisao['prova_custodiada'],))
+        self.despachar(erro='Evidência ausente')
+        self.cli('verificar', erro='Evidência ausente')
+
+    def test_revogacao_edicao_material_e_renovacao_de_tentativa(self):
+        self.preparar()
+        self.autorizar()
+        aprovado = self.pacote()
+        self.planejar(self.item_plano())
+        self.atribuir()
+        self.iniciar()
+        antigo = self.despachar()
+        self.decidir(aprovado, escolha='revogar')
+        self.receber(antigo, erro='Falta autorização')
+        self.cli('despacho-atual', 'TAREFA-TEXTO', erro='Falta autorização')
+        self.autorizar()
+        self.iniciar()
+        segundo = self.despachar()
+        proposta = self.pacote()
+        proposta['pacote']['escopo'] += ' e ampliar o corpus'
+        self.editar(proposta)
+        self.receber(segundo, erro='Falta autorização')
+        self.autorizar()
+        self.iniciar()
+        self.despachar()
+        self.receber(segundo, erro='diferente da tentativa')
+
+    def test_migracao_suspende_dependencia_material_sem_apagar_entrega(self):
+        self.preparar()
+        self.autorizar()
+        self.planejar(self.item_plano(), self.item_plano('TAREFA-DEPENDENTE',
+                                                       dependencias=['TAREFA-TEXTO']))
+        self.atribuir()
+        self.atribuir('TAREFA-DEPENDENTE')
+        self.iniciar()
+        entrega = self.receber(self.despachar())
+        self.concluir('TAREFA-TEXTO', entrega)
+        (self.repo / 'metodo/METODO.md').write_text('Método distinto fictício.',
+                                                  encoding='utf-8')
+        self.git('commit', '-qam', 'Mudança de método')
+        novo = self.git('rev-parse', 'HEAD')
+        self.git('update-ref', 'refs/remotes/origin/main', novo)
+        migracao = self.salvar('migracao.json', {
+            'schema': 1, 'sha256': self.pacote()['sha256'], 'metodo': novo,
+            'motivo': 'Dado decisivo afetado', 'impactos': {
+                'TAREFA-TEXTO': {'decisao': 'revisar-em-sucessora', 'motivo': 'Rever tese'},
+                'TAREFA-DEPENDENTE': {'decisao': 'retomar', 'motivo': 'Exige resultado revisto'},
+            },
+        })
+        self.cli('estudo-migrar', self.codigo, '--ator', 'operador', '--arquivo', migracao)
+        self.autorizar()
+        self.iniciar('TAREFA-DEPENDENTE', erro='Dependências sem aprovação')
+        self.assertEqual(self.cli('listar')['TAREFA-TEXTO']['entrega'], entrega['entrega'])
+        self.cli('verificar')
+
+    def test_migracao_e_handoff_preservam_trabalho(self):
+        self.preparar()
+        self.autorizar()
+        self.planejar(self.item_plano(), self.item_plano('TAREFA-PENDENTE'))
+        self.atribuir()
+        self.atribuir('TAREFA-PENDENTE')
+        self.iniciar()
+        self.iniciar('TAREFA-PENDENTE')
+        antigo = self.despachar('TAREFA-PENDENTE')
+        entregue = self.receber(self.despachar())
+        self.concluir('TAREFA-TEXTO', entregue)
+        (self.repo / 'metodo/METODO.md').write_text('Revisão metodológica sintética.',
+                                                  encoding='utf-8')
+        self.git('commit', '-qam', 'Método sintético alterado')
+        novo = self.git('rev-parse', 'HEAD')
+        self.git('update-ref', 'refs/remotes/origin/main', novo)
+        self.cli('despacho-atual', 'TAREFA-PENDENTE', erro='deixou de coincidir')
+        proposta = {'schema': 1, 'sha256': self.pacote()['sha256'], 'metodo': novo,
+                    'motivo': 'Revisão de dependências por mudança metodológica',
+                    'impactos': {
+                        'TAREFA-TEXTO': {'decisao': 'preservar', 'motivo': 'Entrega válida no escopo'},
+                        'TAREFA-PENDENTE': {'decisao': 'retomar', 'motivo': 'Revisar após autorização'},
+                    }}
+        arquivo = self.salvar('migracao.json', proposta)
+        self.cli('estudo-migrar', self.codigo, '--ator', 'operador', '--arquivo', arquivo)
+        self.assertEqual(self.pacote()['metodo'], novo)
+        self.despachar('TAREFA-PENDENTE', erro='Falta autorização')
+        self.autorizar()
+        self.iniciar('TAREFA-PENDENTE')
+        pacote = self.despachar('TAREFA-PENDENTE')
+        self.assertEqual(pacote['metodo'], novo)
+        self.receber(antigo, erro='diferente da tentativa')
+        destino = self.pasta / 'handoff.sqlite3'
+        marco = self.cli('custodia', destino)
+        self.assertEqual(destino.stat().st_mode & 0o777, 0o600)
+        self.cli('custodia', destino, erro='File exists')
+        argumentos = ('custodia-restaurar', destino, '--sha256', marco['sha256'],
+                      '--eventos', marco['eventos'], '--ultimo-evento', marco['ultimo_evento'])
+        self.cli(*argumentos, erro='já existe')
+        self.banco = self.pasta / 'mestre-restaurado.sqlite3'
+        self.cli(*argumentos, '--ultimo-evento', 'outro', erro='Marco do diário divergente')
+        self.cli(*argumentos)
+        self.assertEqual(self.cli('listar')['TAREFA-TEXTO']['entrega'], entregue['entrega'])
+        self.assertEqual(self.cli('despacho-atual', 'TAREFA-PENDENTE'), pacote)
+        self.cli('verificar')
+
+    def test_producao_bloqueia_dependencia_de_ensaio(self):
+        self.preparar('--modo', 'ensaio')
+        self.autorizar()
+        self.planejar(self.item_plano())
+        self.atribuir()
+        self.iniciar()
+        pacote = self.despachar()
+        self.concluir('TAREFA-TEXTO', self.receber(pacote, self.retorno(pacote, simulado=True)))
+        self.codigo = 'ESTUDO-PRODUCAO'
+        self.preparar('--modo', 'producao')
+        self.autorizar()
+        self.planejar(self.item_plano('TAREFA-PRODUCAO', dependencias=['TAREFA-TEXTO']))
+        self.atribuir('TAREFA-PRODUCAO')
+        self.iniciar('TAREFA-PRODUCAO')
+        self.despachar('TAREFA-PRODUCAO', erro='não pode depender de ensaio')
+
+    def test_dependencia_custodiada_reconferida_no_despacho_e_retorno(self):
+        self.preparar()
+        self.autorizar()
+        self.planejar(self.item_plano(), self.item_plano('TAREFA-DEPENDENTE',
+                                                       dependencias=['TAREFA-TEXTO']))
+        self.atribuir()
+        self.atribuir('TAREFA-DEPENDENTE')
+        self.iniciar()
+        entrega = self.receber(self.despachar())
+        self.concluir('TAREFA-TEXTO', entrega)
+        self.iniciar('TAREFA-DEPENDENTE')
+        chave = entrega['retorno']['retorno']['evidencias'][0]['sha256']
+        with sqlite3.connect(self.banco) as conn:
+            original, = conn.execute('SELECT conteudo FROM anexos WHERE sha256 = ?', (chave,)).fetchone()
+            conn.execute('UPDATE anexos SET conteudo = ? WHERE sha256 = ?', (b'alterado', chave))
+        self.despachar('TAREFA-DEPENDENTE', erro='Evidência ausente ou alterada')
+        with sqlite3.connect(self.banco) as conn:
+            conn.execute('UPDATE anexos SET conteudo = ? WHERE sha256 = ?', (original, chave))
+        despacho = self.despachar('TAREFA-DEPENDENTE')
+        with sqlite3.connect(self.banco) as conn:
+            conn.execute('DELETE FROM anexos WHERE sha256 = ?', (chave,))
+        self.cli('despacho-atual', 'TAREFA-DEPENDENTE', erro='Evidência ausente ou alterada')
+        self.receber(despacho, erro='Evidência ausente ou alterada')
+
+    def test_autorizacao_legada_exige_renovacao_expressa_em_producao(self):
+        self.preparar()
+        self.autorizar()
+        antiga = self.pacote()
+        with sqlite3.connect(self.banco) as conn:
+            seq, registro = conn.execute(
+                'SELECT sequencia, registro FROM eventos ORDER BY sequencia DESC LIMIT 1'
+            ).fetchone()
+            evento = json.loads(registro)
+            conn.execute('DELETE FROM anexos WHERE sha256 = ?', (evento.pop('prova_custodiada'),))
+            conn.execute('UPDATE eventos SET registro = ? WHERE sequencia = ?', (json.dumps(evento), seq))
+        self.planejar(self.item_plano())
+        self.atribuir()
+        self.iniciar()
+        self.despachar(erro='sem original custodiado')
+        self.decidir(antiga, escolha='revogar', frase='continue', erro='declaração expressa')
+        self.decidir(antiga, escolha='revogar')
+        self.autorizar()
+        self.iniciar()
+        self.despachar()
+        self.cli('verificar')
+
+    def test_mudanca_apenas_do_guia_exige_avaliacao(self):
+        self.preparar()
+        self.autorizar()
+        self.planejar(self.item_plano())
+        self.atribuir()
+        self.iniciar()
+        anterior = self.despachar()
+        guia = self.repo / 'metodo/fundamentacao/GUIA-CIENTIFICO.md'
+        guia.write_text('Guia auxiliar fictício revisado.', encoding='utf-8')
+        self.git('commit', '-qam', 'Altera apenas o guia fictício')
+        novo = self.git('rev-parse', 'HEAD')
+        self.git('update-ref', 'refs/remotes/origin/main', novo)
+        self.cli('despacho-atual', 'TAREFA-TEXTO', erro='Guia científico auxiliar alterado')
+        self.receber(anterior, erro='Guia científico auxiliar alterado')
+        dados = {'schema': 1, 'sha256': self.pacote()['sha256'], 'metodo': novo,
+                 'motivo': 'A alteração do guia não afeta a hipótese do cenário',
+                 'impactos': {'TAREFA-TEXTO': {'decisao': 'retomar', 'motivo': 'Mesmo escopo'}}}
+        self.cli('estudo-migrar', self.codigo, '--ator', 'operador',
+                 '--arquivo', self.salvar('migracao-guia.json', dados))
+        self.autorizar()
+        self.iniciar()
+        self.assertNotEqual(self.despachar()['guia_cientifico'], anterior['guia_cientifico'])
