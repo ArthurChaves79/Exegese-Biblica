@@ -52,3 +52,6 @@ UCM-HERM-OSB-002 841a14a70c2b42a1776ddf58ba2913cf1ca122e8: leitura OCR seletiva 
 
 ## Ciclo 078 — guia linguístico integrado inicial
 LAB-GUIA-EXE02-03-04-06.md a7d8c2804e15daae0d03aa74ccebde6a2e1aa338: OSB001–002, GRK001, SEM001–002; constituição textual, tradução, morfossintaxe, amplitude/campo, relações e ambiguidade, interfaces EXE05/07/11/12B e VAL01–03/05. Mt17 §§2.4.4–2.4.5.1 confrontados, forte cobertura existente; nenhum resultado novo. Quinto agrupamento inicial concluído, crítica textual e teorias verbais ainda demandam especialização. Sem norma.
+
+## Ciclo 079 — Cook/Joosten
+UCM-SEM-003 00478d8916185b1ec68498c383a7cb6f941b10c6: comparação primária seletiva Cook (síntese e pressupostos, p4/11 cotejo visual) e Joosten 2020; perfectivo/perfeito, yiqtol, weqatal, particípio, referência temporal e composição. EXE03/04/05/06/07/11 e VAL01/04/05; diferença de teoria não implica diferença de tradução, Dt8.5 não discriminante isoladamente. Sem adjudicação ou norma.
