@@ -3,8 +3,10 @@
   ".gitignore": "933b561866b61a0a38e5e1c61cb244a37364c423a453ae63310c8d59c88c0c3c",
   "AGENTS.md": "fbd4d06b6f6b52bde5175c7af23b0bb96ce633457ebdf8421aba81f11de3b800",
   "README.md": "1172a8a31c12a9b0fb1622bd732461dc83a6d58876678c27fa6ba3b48c21e9af",
-  "docs/OPERACAO.md": "c6e8a8a1b6c8a0596d61c735355cb377f8a9fec27a8089efc6053d337297550a",
-  "documentos.json": "8ea8ceb49f76a71664465a3808f26f6351860fc163dcb20a12b435886776b125",
+  "docs/AUDITORIA-EXE-ENG-001.md": "fe4bc30247f3b644cb7984c261101f5f7e5591462369d7de628471a706b0823f",
+  "docs/MISSOES.md": "7d438fb72d71c8369341965468a36233faaffa1a4c9e2aa6107709b7868b1354",
+  "docs/OPERACAO.md": "1b3da875d27b2b367fc5fd2d170d03e99d7b7c2435d4b0b58bdcadc5b7aacd44",
+  "documentos.json": "476656cf56b70be84a6562f0fbe23a28755ab8e455e417e0b5d57a8b887a3238",
   "estudos/mateus/17-14-20/CONTINUIDADE.md": "c00804cc2feec0e2de9dcc71b3124173f04a20ee30093a8d834e8af17ff30c9e",
   "estudos/mateus/17-14-20/EXE-01-01B-07-contexto-estrutura.md": "10ac55151d3dc36518729e0ef46a7a9b3b6cb3eac388656344012292acd483c5",
   "estudos/mateus/17-14-20/EXE-02-03-texto-traducao.md": "6a5d2f86eea97ff7aa99c18cf0d671067d840b991ad0b617cd6707f52f4de8e3",
@@ -184,6 +186,8 @@
   "metodo/propostas/prioridade-1/fontes-backup/VAL-06.md": "f6e531b591d4fa07b972d08319f9844c19a269d15da4661f8fd116d0302db132",
   "metodo/propostas/prioridade-1/inventario-backup.json": "bd0c8afb82e09bab8489127f56230b6afc0e32c178de367efd79e1c69efc5eef",
   "metodo/propostas/prioridade-1/inventario.json": "0053e0dd724b833a1a6021833a29bf7bcd4bd2ad041e521ab8136815bc8281c2",
+  "missoes.py": "3815f0da7931959a66a93811933a0cc1f7dc5395a5ab360218a76f195fcbe3d9",
   "tests/test_acervo.py": "f90309d461d235ccb9f9aab669cef59cc84e7828889a23ef7d46d9357de68d87",
-  "tests/test_metodo.py": "3d8a97f0b0c1326cf6b2cfcb8c3efd56da157c62bce7c3014340fc51564759c3"
+  "tests/test_metodo.py": "3d8a97f0b0c1326cf6b2cfcb8c3efd56da157c62bce7c3014340fc51564759c3",
+  "tests/test_missoes.py": "bec26ce16458a35b157b17ec727bf516756f456c4728be48990d1d04ce972749"
 }
