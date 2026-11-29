@@ -1,0 +1,66 @@
+{
+  "pericope": "Narrativa fictícia §§1–3",
+  "delimitacao": "Da chegada do mensageiro até a resposta coletiva",
+  "contexto": "Texto inventado para testar o programa. §1 apresenta um mensageiro. §2 registra seu convite. §3 descreve duas reações.",
+  "escopo": "Investigar a relação entre o convite e as duas reações",
+  "estado_anterior": "Estudo fictício novo, sem resultados anteriores.",
+  "observacoes": [
+    "O convite é enunciado antes da mudança de participantes.",
+    "As duas reações são narradas em sequência."
+  ],
+  "hipotese": {
+    "situacao": "Um mensageiro se dirige ao grupo.",
+    "necessidade": "Talvez orientar a leitura das duas reações ao convite.",
+    "progressao": "Chegada, convite e reações.",
+    "conteudo": "O narrador apresenta uma resposta dividida.",
+    "resposta": "A eventual resposta visada permanece em aberto.",
+    "evidencias": "A mudança de participantes em §3 e o convite de §2.",
+    "alternativa": "O contraste pode caracterizar os participantes sem orientar uma resposta do leitor.",
+    "lacunas": "A unidade seguinte pode alterar a compreensão do contraste."
+  },
+  "fontes": [
+    {
+      "referencia": "Corpus fictício incluído na descrição do cenário",
+      "localizador": "§§1–3 do cenário",
+      "acesso": "Descrição integral disponível",
+      "limites": "Exclusivo para teste técnico"
+    }
+  ],
+  "perguntas": [
+    {
+      "id": "P01",
+      "origem": "pesquisador",
+      "redacao": "Quais elementos do convite merecem investigação?",
+      "justificativa": "Interesse inicial registrado para o cenário.",
+      "prioridade": "Relevante",
+      "status": "aberta",
+      "evidencia": "§2 do cenário.",
+      "resposta_preliminar": "",
+      "impacto": "Delimita o levantamento inicial."
+    },
+    {
+      "id": "P02",
+      "origem": "texto",
+      "redacao": "Como a sucessão das reações estrutura a unidade?",
+      "justificativa": "Duas reações encerram a unidade.",
+      "prioridade": "Decisiva",
+      "status": "aberta",
+      "evidencia": "§3 do cenário.",
+      "resposta_preliminar": "",
+      "impacto": "Uma resposta diferente pode afetar o eixo da leitura."
+    },
+    {
+      "id": "P03",
+      "origem": "orientacao-comunicativa",
+      "redacao": "A narrativa procura suscitar uma resposta do leitor?",
+      "justificativa": "O contraste permite mais de uma hipótese sobre a função do desfecho.",
+      "prioridade": "Relevante",
+      "status": "aberta",
+      "evidencia": "Relação entre o convite de §2 e a reação de §3.",
+      "resposta_preliminar": "Hipótese auxiliar em exame. A caracterização é uma alternativa defensável.",
+      "impacto": "Pode qualificar a hipótese de necessidade comunicativa."
+    }
+  ],
+  "pendencias": ["Conferir a unidade seguinte somente se o escopo for ampliado."],
+  "conflitos": ["P02 precede P01 no esforço previsto. O interesse do pesquisador permanece registrado."]
+}

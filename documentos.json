@@ -47,6 +47,35 @@
       ]
     },
     {
+      "id": "EXE-ENG-002-PREPARACAO",
+      "path": "docs/PREPARACAO-EXEGETICA.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "METODO",
+        "EXE-ENG-001-MISSOES"
+      ]
+    },
+    {
+      "id": "EXE-ENG-002-ENSAIO",
+      "path": "docs/exemplos/execucao-exe-eng-002.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "EXE-ENG-002-PREPARACAO"
+      ]
+    },
+    {
+      "id": "EXE-ENG-002-AUDITORIA",
+      "path": "docs/AUDITORIA-EXE-ENG-002.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "EXE-ENG-002-PREPARACAO",
+        "EXE-ENG-002-ENSAIO"
+      ]
+    },
+    {
       "id": "PROTOCOLO",
       "path": "AGENTS.md",
       "tipo": "acervo",

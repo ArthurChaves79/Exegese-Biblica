@@ -4,9 +4,13 @@
   "AGENTS.md": "fbd4d06b6f6b52bde5175c7af23b0bb96ce633457ebdf8421aba81f11de3b800",
   "README.md": "1172a8a31c12a9b0fb1622bd732461dc83a6d58876678c27fa6ba3b48c21e9af",
   "docs/AUDITORIA-EXE-ENG-001.md": "fe4bc30247f3b644cb7984c261101f5f7e5591462369d7de628471a706b0823f",
-  "docs/MISSOES.md": "7d438fb72d71c8369341965468a36233faaffa1a4c9e2aa6107709b7868b1354",
+  "docs/AUDITORIA-EXE-ENG-002.md": "2a7be9f3a042eab2a8615460ccfd7aa2b3672188ca65971b1e61ff6c45b663f3",
+  "docs/MISSOES.md": "eda7b0f2bae4161362226d84763799bdcdb5cb7bc7ac671779c8c066ef658923",
   "docs/OPERACAO.md": "1b3da875d27b2b367fc5fd2d170d03e99d7b7c2435d4b0b58bdcadc5b7aacd44",
-  "documentos.json": "476656cf56b70be84a6562f0fbe23a28755ab8e455e417e0b5d57a8b887a3238",
+  "docs/PREPARACAO-EXEGETICA.md": "201da7eab06f714fdfb299bbbe41504221257a85d2b4384e1128a357d7f05d82",
+  "docs/exemplos/execucao-exe-eng-002.md": "1ac53549005be76baaf19b1fe6258352f6860d7f726b01df0f2f55b62e46de9b",
+  "docs/exemplos/preparacao-ficticia.json": "1866ab79b96ee9effa411840acb864f761cc4100527b260341fbd9924f2825d8",
+  "documentos.json": "b6257c05225a78cc9d86daae06564265f8d6b7933599d128029f4c69873b4f60",
   "estudos/mateus/17-14-20/CONTINUIDADE.md": "c00804cc2feec0e2de9dcc71b3124173f04a20ee30093a8d834e8af17ff30c9e",
   "estudos/mateus/17-14-20/EXE-01-01B-07-contexto-estrutura.md": "10ac55151d3dc36518729e0ef46a7a9b3b6cb3eac388656344012292acd483c5",
   "estudos/mateus/17-14-20/EXE-02-03-texto-traducao.md": "6a5d2f86eea97ff7aa99c18cf0d671067d840b991ad0b617cd6707f52f4de8e3",
@@ -186,8 +190,10 @@
   "metodo/propostas/prioridade-1/fontes-backup/VAL-06.md": "f6e531b591d4fa07b972d08319f9844c19a269d15da4661f8fd116d0302db132",
   "metodo/propostas/prioridade-1/inventario-backup.json": "bd0c8afb82e09bab8489127f56230b6afc0e32c178de367efd79e1c69efc5eef",
   "metodo/propostas/prioridade-1/inventario.json": "0053e0dd724b833a1a6021833a29bf7bcd4bd2ad041e521ab8136815bc8281c2",
-  "missoes.py": "3815f0da7931959a66a93811933a0cc1f7dc5395a5ab360218a76f195fcbe3d9",
+  "missoes.py": "6db632fd067944835d713c1baf69177711231507040dff1f28a4ef4540eaf70d",
+  "preparacao.py": "e2212bd4885934a05507aa4138821e1d7aad6ccc59f1583eaa462e492c836ac8",
   "tests/test_acervo.py": "f90309d461d235ccb9f9aab669cef59cc84e7828889a23ef7d46d9357de68d87",
   "tests/test_metodo.py": "3d8a97f0b0c1326cf6b2cfcb8c3efd56da157c62bce7c3014340fc51564759c3",
-  "tests/test_missoes.py": "bec26ce16458a35b157b17ec727bf516756f456c4728be48990d1d04ce972749"
+  "tests/test_missoes.py": "bec26ce16458a35b157b17ec727bf516756f456c4728be48990d1d04ce972749",
+  "tests/test_preparacao.py": "6b09a6a097f873286c7c67619e75cfa2ed8af57242243014a28bb55ab751f260"
 }
