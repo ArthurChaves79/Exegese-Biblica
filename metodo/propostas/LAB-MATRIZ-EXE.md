@@ -58,3 +58,6 @@ UCM-SEM-003 00478d8916185b1ec68498c383a7cb6f941b10c6: comparação primária sel
 
 ## Ciclo 080 — confronto textual hebraico
 UCM-SEM-004 cfc0ed041350424096993a616bb7309d1521e1e7: Gn37.15–16, Ex13.15, Dt8.5 e 1Sm1.7 cotejo eletrônico localizado; Cook pp13–16, habitualidade/transição narrativa e forma/função. EXE03/04/05/07/09/12/13B e VAL01/04/05. Sem adjudicação global; leitura contextual parcial, não aparato moderno.
+
+## Ciclos 081–083 — grego
+UCM-GRK-002 (b65cfc0a12d9e260f30f7c4cefca1ae41bcee9b1), GRK-003 (7e1e06f070d9fce3c367c3f4af0ec20703564dbf), GRK-004 (67d5b4364611f0cb359aa1e556c180a304f27d8e): aspecto, acervo didático, voz média e agência; EXE03/04/05/06/07/11/13B VAL01/04. Consulta parcial, sem adjudicação, norma ou cotejo crítico.
