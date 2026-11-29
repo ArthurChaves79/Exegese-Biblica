@@ -179,3 +179,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## Aprofundamento profético após Rm11
 - EXE-09-aprofundamento-Jr24.md: correspondência de Jr24.7 com Dt29.4 e 29.6; restauração e retorno. Próximo Ez20; EXE09 permanece aberto.
+
+## Aprofundamento Ez20
+- EXE-09-aprofundamento-Ez20.md: mesma história, rebeldia das gerações, concessão de instrução, juízo e restauração. Causa de Dt29.4 aberta; VAL06 interno. Próximo Ez18/36.
