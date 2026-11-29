@@ -232,3 +232,6 @@ MORI-EXP-004-A 6b4000a2299b17cfc7c23597ba1f12470eb4e743: corpus complementado e 
 
 ## Ciclo 074 — 29/11/2026
 EXP004 A2 6fe05bc53a3a6b6f3c3bf776e923ca42e860a069, B 7ed94e4f8e9cd9ca2b3f5d41017fd6c6a5b2d7b0, resultado 91a03115bf2f467dfc18e55347449901f022069a: três refinamentos comuns (vv5–7,10–11,12–13), controles C e avaliação interna; nenhum ganho específico B demonstrado; rastreabilidade possível. A parcial, revisão dos registros, mesmo modelo/sessão, B conhece A2, sem cegamento, tempo não medido. Próximo guia EXE10B/VAL, depois P03 e P01; sem norma/merge.
+
+## Ciclo 075 — 29/11/2026
+LAB-GUIA-EXE10B-VAL 1fd8e962a19ff42216afa7584b166bb269cffbfb: síntese documental MORI-BASE, PLA001, VTI008, FRA005, VAN008 e EXP004; confronto direto seção3/EXE10B/VAL do método main dd63947d9aafd9d9c04e801f78dfd832572c3211. Distinções epistemológicas e objeções, aplicação autocritica ao experimento; forte sobreposição normativa. Quatro de cinco grupos de guias produzidos; sem nova leitura primária ou auditoria independente. Próximo P03 Kelley/Mendes, depois P01 Osborne §§5–10/conclusão; guia linguístico após aprofundamento. Sem norma/merge.
