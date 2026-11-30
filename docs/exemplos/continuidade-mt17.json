@@ -1,12 +1,12 @@
 {
   "estudo": "MT1714-21",
-  "passagem": "Mateus 17.14–20 (v. 21 em nota)",
+  "passagem": "Mt 17.14–21 (texto principal 14–20; v21 em nota)",
   "evidencias": [
     {
       "id": "ESTADO",
       "linhas": [
         2,
-        22
+        106
       ]
     },
     {
@@ -20,7 +20,7 @@
       "id": "DECISOES",
       "linhas": [
         3,
-        19
+        138
       ]
     },
     {
@@ -50,12 +50,19 @@
         1,
         5
       ]
+    },
+    {
+      "id": "MT1714-21-MANUSCRITO",
+      "linhas": [
+        398,
+        402
+      ]
     }
   ],
   "perguntas": [
     {
       "id": "P03",
-      "texto": "Aberta interpretativa. O coletivo provavelmente inclui os discípulos e sua extensão precisa permanece indeterminada.",
+      "texto": "“Quem é a geração?” (redação original, l. 9). Aberta interpretativa. O coletivo provavelmente inclui os discípulos e sua extensão precisa permanece indeterminada.",
       "evidencias": [
         "PERGUNTAS"
       ],
@@ -63,7 +70,7 @@
     },
     {
       "id": "P34",
-      "texto": "Qualificada. Capacidade efetiva anunciada com fronteiras de aplicação não enumeradas.",
+      "texto": "“O que afirma positivamente a promessa e até onde se estende?” (redação original, l. 40). Qualificada. Capacidade efetiva anunciada com fronteiras de aplicação não enumeradas.",
       "evidencias": [
         "PERGUNTAS"
       ],
@@ -71,7 +78,7 @@
     },
     {
       "id": "P37",
-      "texto": "Qualificada. Funções retóricas distintas são preferidas.",
+      "texto": "“Como explicar pouca fé/mostarda?” (redação original, l. 43). Qualificada. Funções retóricas distintas são preferidas.",
       "evidencias": [
         "PERGUNTAS"
       ],
@@ -79,7 +86,7 @@
     },
     {
       "id": "P44",
-      "texto": "Aberta decisiva. A comparação canônica deixa fronteiras da promessa em aberto.",
+      "texto": "“Qual é a extensão da promessa sob a comparação canônica?” (redação original, l. 50). Aberta decisiva. A comparação canônica deixa fronteiras da promessa em aberto.",
       "evidencias": [
         "PERGUNTAS",
         "RC1-VAL-MT17"
@@ -88,7 +95,7 @@
     },
     {
       "id": "P50",
-      "texto": "Aberta interpretativa. O referente de “esta espécie” em Marcos permanece em exame.",
+      "texto": "“Qual é o referente de “esta espécie” em Marcos?” (redação original, l. 56). Aberta interpretativa. O referente de “esta espécie” em Marcos permanece em exame.",
       "evidencias": [
         "PERGUNTAS"
       ],
@@ -108,6 +115,14 @@
   ],
   "conclusoes": [
     {
+      "id": "Conclusão central do manuscrito",
+      "texto": "Síntese documental das linhas 400–402. A leitura publicada reúne socorro ao menino e formação dos discípulos no mesmo acontecimento. A promessa conserva eficácia sem atribuir aos discípulos controle arbitrário dos resultados.",
+      "evidencias": [
+        "MT1714-21-MANUSCRITO"
+      ],
+      "confianca": null
+    },
+    {
       "id": "Atribuição restrita",
       "texto": "VAL-01.1 preserva a distinção entre o fracasso dos enviados e a origem da doença.",
       "evidencias": [
@@ -124,6 +139,23 @@
         "DECISOES"
       ],
       "confianca": "Baixo"
+    },
+    {
+      "id": "UCM-HERM-OSB-006",
+      "texto": "Contribuição auxiliar para P37. A ficha considera a distinção entre a figura da mostarda em Mc4.31–32 e em Mt17.20. Seu recorte foi seletivo, com OCR sem cotejo visual e sem cotejo bíblico independente. Fica como apoio candidato para uma retomada autorizada.",
+      "evidencias": [
+        "UCM-HERM-OSB-006",
+        "PERGUNTAS"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "UCM-GRK-006",
+      "texto": "Contribuição auxiliar de contexto anterior. A ficha de Runge registra Mt17.13 como exemplo autoral e propõe futuro teste em Mt17.10–20. Não há cotejo independente registrado nem inferência nova para a perícope.",
+      "evidencias": [
+        "UCM-GRK-006"
+      ],
+      "confianca": null
     }
   ],
   "decisoes": [
@@ -150,6 +182,32 @@
       "texto": "Explicitar o que o leitor sabe da comissão e revisar a expressão “efeitos coordenados” para “funções comunicativas coordenadas”. Propostas editoriais pendentes de autorização pertinente.",
       "evidencias": [
         "RC1-VAL-MT17"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "D81–D85",
+      "texto": "Síntese da revisão canônica, l. 123. As conexões específicas anteriormente abandonadas não foram restauradas. Tradução e síntese foram mantidas.",
+      "evidencias": [
+        "DECISOES"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "D91–D95 e D96–D99",
+      "texto": "Síntese das linhas 133–138. A aplicação levou a seção correspondente ao derivado. A consolidação recuperou recepção seletiva e atualizou notas, perguntas e estado, mantendo a tradução.",
+      "evidencias": [
+        "DECISOES"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "Reabertura de novembro",
+      "texto": "O estado identifica revisão editorial de 6/11. VAL-01.1 indica a versão em revisão como referência editorial mais recente do recorte, com o fechamento reaberto. A conclusão citada neste pacote é a do manuscrito acadêmico principal no commit do acervo.",
+      "evidencias": [
+        "ESTADO",
+        "RC1-VAL-MT17",
+        "MT1714-21-MANUSCRITO"
       ],
       "confianca": null
     }
@@ -203,6 +261,28 @@
         "RC1-VAL-MT17"
       ],
       "confianca": null
+    }
+  ],
+  "escopo": {
+    "estado": "ESTADO",
+    "perguntas": "PERGUNTAS"
+  },
+  "contribuicoes": [
+    {
+      "id": "UCM-GRK-006",
+      "commit": "a505f99dd66a7e9a38636022a27ef2a6d8d782b1",
+      "linhas": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "UCM-HERM-OSB-006",
+      "commit": "a505f99dd66a7e9a38636022a27ef2a6d8d782b1",
+      "linhas": [
+        1,
+        2
+      ]
     }
   ]
 }

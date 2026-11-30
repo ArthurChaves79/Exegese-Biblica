@@ -1,6 +1,6 @@
 """Recuperação documental em commits Git e intercâmbio de continuidade."""
 import argparse
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, ExitStack
 import hashlib
 import io
 import json
@@ -19,6 +19,7 @@ from preparacao import COMMIT, IDENTIFICADOR, exigir, ler_json, pacote_exportave
 
 LAB = 'a505f99dd66a7e9a38636022a27ef2a6d8d782b1'
 LAB_PATH = 'metodo/propostas/'
+PESQUISA_ID = re.compile(r'(?:LAB|HERM|UCM|MORI|EXP|VAL)-[A-Z0-9][A-Z0-9.-]*')
 METODO = 'metodo/METODO.md'
 GUIA = 'metodo/fundamentacao/GUIA-CIENTIFICO.md'
 BASES = (METODO, GUIA, 'metodo/fundamentacao/MIGRACAO-RC1.md')
@@ -161,6 +162,8 @@ def recuperar(pasta, versao, filtros):
         impacto = {x['id'] for x in dependents(pasta, filtros['dependencia'])}
     resultados = []
     for nome in candidatos:
+        if filtros.get('prefixo') and not nome.startswith(filtros['prefixo']):
+            continue
         registro = registros.get(nome, {'path': nome})
         tipo, estado = classification(pasta, nome)
         if estado == 'historico' and not filtros.get('historico'):
@@ -240,7 +243,7 @@ def diario(raiz, banco, codigo):
             if dep not in vinculadas:
                 vinculadas.add(dep)
                 pendentes.append(dep)
-    return {
+    return estudo['pacote']['pericope'], {
         'revisao': estudo['revisao'], 'preparacao_sha256': pacote_exportavel(codigo, estudo)['sha256'],
         'modo': estudo.get('modo', 'producao'), 'fase': estudo['estado'],
         'metodo': estudo['metodo'],
@@ -278,10 +281,7 @@ def selecao_documental(pasta, versao, plano):
         exigir(set(recorte) == {'id', 'linhas'}, 'Recorte documental inválido.')
         codigo = recorte['id']
         exigir(codigo not in itens and codigo in registros, 'ID documental ausente ou repetido.')
-        linhas = recorte['linhas']
-        exigir(isinstance(linhas, list) and len(linhas) == 2
-               and all(type(x) is int for x in linhas), 'Linhas inválidas.')
-        itens[codigo] = evidencia(pasta, versao, registros[codigo], linhas)
+        itens[codigo] = evidencia(pasta, versao, registros[codigo], intervalo(recorte['linhas']))
     exigir(itens, 'Selecione ao menos uma evidência.')
     pendentes = list(itens)
     bases = {}
@@ -301,9 +301,87 @@ def selecao_documental(pasta, versao, plano):
     return itens, bases
 
 
+def contribuicoes(raiz, recortes, contra=None):
+    exigir(isinstance(recortes, list), 'Informe a lista de contribuições científicas.')
+    itens = {}
+    with ExitStack() as pilha:
+        snapshots = {}
+        for recorte in recortes:
+            exigir(isinstance(recorte, dict) and set(recorte) == {'id', 'commit', 'linhas'},
+                   'Recorte de contribuição inválido.')
+            codigo, versao = recorte['id'], contra or recorte['commit']
+            exigir(PESQUISA_ID.fullmatch(codigo) and codigo not in itens,
+                   'ID científico inválido ou repetido.')
+            if versao not in snapshots:
+                snapshots[versao] = pilha.enter_context(snapshot(raiz, versao))
+            pasta = snapshots[versao]
+            candidatos = sorted((pasta / LAB_PATH).rglob(codigo + '.md'))
+            exigir(len(candidatos) == 1, 'Contribuição ausente ou ambígua: ' + codigo)
+            caminho = candidatos[0].relative_to(pasta).as_posix()
+            linhas = intervalo(recorte['linhas'])
+            item = evidencia(pasta, versao, {'id': codigo, 'path': caminho}, linhas)
+            item.update(papel='patrimonio', estatuto='auxiliar não normativo',
+                        origem='registro científico versionado',
+                        cobertura='Recorte do registro auxiliar; fontes externas não reabertas.',
+                        limites='Recuperação documental; sem revalidação de tese, teste ou consulta primária.')
+            itens[codigo] = item
+    return itens
+
+
+def intervalo(linhas):
+    exigir(isinstance(linhas, list) and len(linhas) == 2
+           and all(type(x) is int for x in linhas), 'Linhas inválidas.')
+    return linhas
+
+
+def mesma_passagem(a, b):
+    refs_a, refs_b = referencias(a), referencias(b)
+    return refs_a == refs_b if refs_a or refs_b else normalizar(a).strip() == normalizar(b).strip()
+
+
+def validar_escopo(pasta, plano, itens, fotografia):
+    questoes = plano['perguntas']
+    ids = [p['id'] for p in questoes]
+    exigir(ids and len(ids) == len(set(ids)), 'Selecione perguntas com IDs distintos no plano.')
+    escopo = plano['escopo']
+    if fotografia:
+        pericope, estado = fotografia
+        exigir(mesma_passagem(plano['passagem'], pericope), 'Perícope diverge da preparação do estudo.')
+        exigir(set(ids) <= {p['id'] for p in estado['perguntas']},
+               'Pergunta fora do escopo do estudo no diário.')
+    exigir(escopo is not None or fotografia, 'Informe o escopo documental ou forneça o diário.')
+    cadernos_citados = {id_ for pergunta in questoes for id_ in pergunta['evidencias']
+                        if id_ in itens and itens[id_]['path'].endswith('/perguntas.md')}
+    if escopo is None:
+        exigir(not cadernos_citados, 'Vincule o caderno de perguntas por meio do escopo documental.')
+        return
+    exigir(isinstance(escopo, dict) and set(escopo) == {'estado', 'perguntas'}
+           and all(chave in itens for chave in escopo.values()),
+           'Escopo documental requer estado e perguntas selecionados.')
+    exigir(cadernos_citados <= {escopo['perguntas']}, 'Caderno de perguntas de outro estudo.')
+    estado_item = itens[escopo['estado']]
+    perguntas_item = itens[escopo['perguntas']]
+    caminho_estado = PurePosixPath(estado_item['path'])
+    caminho_perguntas = PurePosixPath(perguntas_item['path'])
+    exigir(caminho_estado.name == 'estado.json' and caminho_perguntas.name == 'perguntas.md'
+           and caminho_estado.parent == caminho_perguntas.parent
+           and caminho_estado.parts[0] == 'estudos', 'Estado e perguntas devem pertencer ao mesmo estudo.')
+    estado = ler_json(pasta / caminho_estado)
+    id_estudo = estado.get('documento_mestre', {}).get('id', '').removesuffix('-MESTRE')
+    exigir(id_estudo == plano['estudo'], 'ID diverge do estado documental do estudo.')
+    exigir(mesma_passagem(plano['passagem'], estado['passagem']), 'Perícope diverge do estado documental.')
+    inicio, fim = perguntas_item['linhas']
+    linha_pergunta = re.compile(r'^\s*\|\s*(P\d+)\s*\|')
+    recorte = (pasta / caminho_perguntas).read_text(encoding='utf-8').splitlines()[inicio - 1:fim]
+    ids_documentados = {m.group(1) for linha in recorte if (m := linha_pergunta.match(linha))}
+    exigir(set(ids) <= ids_documentados and all(escopo['perguntas'] in p['evidencias']
+                                               for p in questoes),
+           'Pergunta sem correspondência no recorte documental do estudo.')
+
+
 def validar_plano(plano, itens):
     exigir(isinstance(plano, dict) and set(plano) == {
-        'estudo', 'passagem', 'evidencias', *CAMPOS
+        'estudo', 'passagem', 'escopo', 'evidencias', 'contribuicoes', *CAMPOS
     }, 'Campos do plano de continuidade inválidos.')
     exigir(IDENTIFICADOR.fullmatch(plano['estudo']) and referencias(plano['passagem']),
            'Estudo ou passagem inválidos.')
@@ -319,10 +397,15 @@ def validar_plano(plano, itens):
                    'Registro ou referência de evidência inválida em ' + campo)
 
 
-def montar(raiz, pasta, versao, plano, banco):
+def montar(raiz, pasta, versao, plano, fotografia):
     itens, bases = selecao_documental(pasta, versao, plano)
-    validar_plano(plano, itens)
-    estado = diario(raiz, banco, plano['estudo'])
+    pesquisa = contribuicoes(raiz, plano['contribuicoes'])
+    exigir(not itens.keys() & pesquisa.keys(), 'ID compartilhado por recorte documental e científico.')
+    validar_plano(plano, itens | pesquisa)
+    validar_escopo(pasta, plano, itens, fotografia)
+    estado = None
+    if fotografia:
+        estado = {**fotografia[1], 'perguntas': [dict(p) for p in fotografia[1]['perguntas']]}
     if estado:
         exigir(bytes_git(raiz, estado['metodo'], METODO) == (pasta / METODO).read_bytes()
                and estado['guia'] == git(raiz, 'rev-parse', f'{versao}:{GUIA}').decode().strip(),
@@ -332,25 +415,27 @@ def montar(raiz, pasta, versao, plano, banco):
             item = por_id.get(pergunta['id'])
             pergunta['evidencias'] = item['evidencias'] if item else []
     base = {
-        'schema': 'continuidade/1', 'finalidade': 'recuperacao-documental',
+        'schema': 'continuidade/2', 'finalidade': 'recuperacao-documental',
         'autorizacao_de_execucao': False, 'commit': versao, 'plano': plano,
         'institucional': {c: hashlib.sha256((pasta / c).read_bytes()).hexdigest() for c in BASES},
         'evidencias': itens, 'dependencias_documentais': bases, 'diario': estado,
+        'contribuicoes': pesquisa,
     }
     return {**base, 'sha256': sha(base)}
 
 
-def validar_importacao(raiz, pacote, banco, atual):
-    exigir(isinstance(pacote, dict) and pacote.get('schema') == 'continuidade/1',
-           'Contrato de continuidade inválido.')
+def validar_importacao(raiz, pacote, banco, atual, pesquisa_contra=None):
+    exigir(isinstance(pacote, dict) and pacote.get('schema') == 'continuidade/2',
+           'Contrato de continuidade inválido ou anterior. Reexporte o plano atualizado.')
     sem_hash = {k: v for k, v in pacote.items() if k != 'sha256'}
     exigir(pacote.get('sha256') == sha(sem_hash), 'Hash do pacote divergente.')
     versao = pacote['commit']
+    fotografia = diario(raiz, banco, pacote['plano']['estudo'])
     with snapshot(raiz, versao) as pasta:
-        esperado = montar(raiz, pasta, versao, pacote['plano'], banco)
+        esperado = montar(raiz, pasta, versao, pacote['plano'], fotografia)
     exigir(esperado == pacote, 'Pacote obsoleto ou divergência do diário/custódia.')
     with snapshot(raiz, atual) as pasta:
-        atuais = montar(raiz, pasta, atual, pacote['plano'], banco)
+        atuais = montar(raiz, pasta, atual, pacote['plano'], fotografia)
     exigir(atuais['institucional'] == pacote['institucional'],
            'Método ou guia alterado. Confira a migração.')
     for grupo in ('evidencias', 'dependencias_documentais'):
@@ -359,6 +444,13 @@ def validar_importacao(raiz, pacote, banco, atual):
             anterior = pacote[grupo][codigo]
             exigir(all(v == anterior[k] for k, v in registro.items() if k != 'commit'),
                    'Fonte, dependência ou metadado alterado: ' + codigo)
+    exigir(atuais['diario'] == pacote['diario'], 'Resumo do diário divergente.')
+    if pesquisa_contra:
+        revisadas = contribuicoes(raiz, pacote['plano']['contribuicoes'], pesquisa_contra)
+        for codigo, registro in revisadas.items():
+            anterior = pacote['contribuicoes'][codigo]
+            exigir(all(v == anterior[k] for k, v in registro.items() if k != 'commit'),
+                   'Contribuição alterada no commit científico de comparação: ' + codigo)
     return {'valido': True, 'sha256': pacote['sha256'], 'autorizacao_de_execucao': False}
 
 
@@ -420,9 +512,15 @@ def markdown(pacote):
     for id_, e in pacote['evidencias'].items():
         a, b = e['linhas']
         linhas.append(f"- **{id_}** · `{e['path']}:{a}–{b}` · {e['papel']} · {e['estado']} · {e['acesso']}.")
-        linhas.append(f"  Cobertura: {e['cobertura']}. SHA-256: `{e['sha256']}`.")
+        linhas.append(f"  Cobertura: {e['cobertura'].rstrip('.')}. SHA-256: `{e['sha256']}`.")
         if e['aviso']:
             linhas.append(f"  {e['aviso']} `{e['revisao_vigente']}` · {e['alcance_superacao']}")
+    if pacote['contribuicoes']:
+        linhas.extend(['', '## Contribuições científicas auxiliares', ''])
+        for id_, e in pacote['contribuicoes'].items():
+            a, b = e['linhas']
+            linhas.append(f"- **{id_}** · `{e['path']}:{a}–{b}` · commit `{e['commit']}` · {e['estatuto']}.")
+            linhas.append(f"  {e['cobertura']} SHA-256: `{e['sha256']}`.")
     return '\n'.join(linhas)
 
 
@@ -458,25 +556,38 @@ def main():
     importar.add_argument('arquivo', type=Path)
     importar.add_argument('--contra', help='Commit atual conferido. Padrão: HEAD.')
     importar.add_argument('--banco', type=Path)
+    importar.add_argument('--pesquisa-contra', help='Commit científico para avaliação de diferenças.')
     impactos = sub.add_parser('impacto')
     impactos.add_argument('documento')
     impactos.add_argument('--de', required=True)
     impactos.add_argument('--ate', required=True)
-    sub.add_parser('laboratorio')
+    lab = sub.add_parser('laboratorio')
+    lab.add_argument('--commit')
+    lab.add_argument('--tema')
+    lab.add_argument('--id')
     args = cli.parse_args()
     try:
         if args.acao == 'laboratorio':
-            resultado = laboratorio(args.raiz)
+            if args.commit:
+                resultado = ProvedorGit(args.raiz).buscar(args.commit, {
+                    'tema': args.tema, 'historico': True, 'tipo': 'patrimonio',
+                    'estudo': args.id, 'prefixo': LAB_PATH,
+                })
+            else:
+                exigir(not (args.id or args.tema), 'Informe commit científico para aplicar filtros.')
+                resultado = laboratorio(args.raiz)
         elif args.acao == 'impacto':
             resultado = impacto(args.raiz, args.de, args.ate, args.documento)
         elif args.acao == 'validar':
             atual = args.contra or git(args.raiz, 'rev-parse', 'HEAD').decode().strip()
-            resultado = validar_importacao(args.raiz, ler_json(args.arquivo), args.banco, atual)
+            resultado = validar_importacao(args.raiz, ler_json(args.arquivo), args.banco, atual, args.pesquisa_contra)
         elif args.acao == 'buscar':
             resultado = ProvedorGit(args.raiz).buscar(args.commit, vars(args))
         else:
             with snapshot(args.raiz, args.commit) as pasta:
-                resultado = montar(args.raiz, pasta, args.commit, ler_json(args.plano), args.banco)
+                plano = ler_json(args.plano)
+                fotografia = diario(args.raiz, args.banco, plano['estudo'])
+                resultado = montar(args.raiz, pasta, args.commit, plano, fotografia)
             if args.formato == 'markdown':
                 resultado = markdown(resultado)
         print(resultado if isinstance(resultado, str) else

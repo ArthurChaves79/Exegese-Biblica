@@ -11,3 +11,9 @@ A base integrada `7e3417be4610940468fb42d4bb4fb94d55134b6a` coincide com o conte
 | Limites | Nenhum acesso primário adicional, análise exegética nova, banco privado consultado para o piloto ou redistribuição de arquivos de fonte. Custódia e autorizações do ensaio automatizado usam exemplos fictícios. |
 
 O diff preserva método, guia, manuscritos, fontes e patrimônio. A operação permanece documental e sem integração externa executada. [Guia e contrato](CONTINUIDADE-DOCUMENTAL.md) · [Piloto de Mateus](exemplos/continuidade-mt17.md)
+
+## Revalidação da revisão 6112077572
+
+O contrato v2 seleciona contribuições individuais por ID, commit e linhas. No piloto, UCM-HERM-OSB-006 e UCM-GRK-006 foram recuperadas do snapshot científico conferido, com cobertura e limites de acesso declarados. A exportação inclui a redação registrada das cinco perguntas, a síntese localizada da conclusão do manuscrito e as decisões D81–D85 e D91–D99. Distingue o manuscrito principal da revisão editorial registrada em novembro e mantém as propostas como propostas.
+
+Foram acrescentadas três regressões, totalizando 47 testes. Elas cobrem contribuição fora do cadastro com commits distintos, mudança no recorte científico, colisão de IDs locais com escopo incompatível e mudança concorrente do diário após a captura da fotografia. A validação usa uma captura transacional por tentativa e detecta a obsolescência na tentativa seguinte. O pacote de Mateus foi validado com commits distintos do acervo e da pesquisa. O ensaio não consultou diário real ou fontes primárias externas. [Parecer da coordenação](https://github.com/ArthurChaves79/Exegese-Biblica/pull/8#pullrequestreview-6112077572)

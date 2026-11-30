@@ -2,6 +2,7 @@ import copy
 import json
 import sqlite3
 import unittest
+from unittest.mock import patch
 
 import continuidade as c
 import test_preparacao as preparacao
@@ -25,6 +26,20 @@ class ContinuidadeTest(unittest.TestCase):
             {'id': 'DECISAO', 'path': 'estudos/ficticio/decisoes.md', 'tipo': 'acervo',
              'estado': 'atual', 'depende_de': ['EXEMPLO']},
         ]
+        self.registros.extend([
+            {'id': 'ESTADO', 'path': 'estudos/ficticio/estado.json', 'tipo': 'acervo',
+             'estado': 'atual', 'depende_de': []},
+            {'id': 'PERGUNTAS', 'path': 'estudos/ficticio/perguntas.md', 'tipo': 'acervo',
+             'estado': 'atual', 'depende_de': []},
+        ])
+        self.gravar('estudos/ficticio/estado.json', json.dumps({
+            'passagem': 'Mt 17.14–20', 'etapa_atual': 'Preparação',
+            'documento_mestre': {'id': self.fixture.codigo + '-MESTRE'},
+        }))
+        self.gravar('estudos/ficticio/perguntas.md', '| P02 | Pergunta fictícia |')
+        dados = json.loads(self.fixture.arquivo.read_text())
+        dados['pericope'] = 'Mt 17.14–20'
+        self.fixture.arquivo.write_text(json.dumps(dados), encoding='utf-8')
         self.gravar('metodo/fundamentacao/MIGRACAO-RC1.md', '# Migração fictícia')
         self.gravar('fontes/logos/x.txt', 'Trecho fictício preservado.')
         self.gravar('fontes/logos/x.meta.json', json.dumps(
@@ -38,9 +53,11 @@ class ContinuidadeTest(unittest.TestCase):
         self.fixture.git('update-ref', 'refs/remotes/origin/main', self.versao)
         self.plano = {k: [] for k in c.CAMPOS}
         self.plano.update(estudo=self.fixture.codigo, passagem='Mt 17.14–20',
-                          evidencias=[{'id': 'DECISAO', 'linhas': [1, 1]}])
+                          escopo={'estado': 'ESTADO', 'perguntas': 'PERGUNTAS'}, contribuicoes=[],
+                          evidencias=[{'id': id_, 'linhas': [1, 1]}
+                                      for id_ in ('DECISAO', 'ESTADO', 'PERGUNTAS')])
         self.plano['perguntas'].append(dict(id='P02', texto='Descrição pública fictícia.',
-                                           evidencias=['DECISAO'], confianca=None))
+                                           evidencias=['DECISAO', 'PERGUNTAS'], confianca=None))
 
     def gravar(self, nome, texto):
         caminho = self.raiz / nome
@@ -54,7 +71,8 @@ class ContinuidadeTest(unittest.TestCase):
 
     def exportar(self, banco=None):
         with c.snapshot(self.raiz, self.versao) as pasta:
-            return c.montar(self.raiz, pasta, self.versao, self.plano, banco)
+            foto = c.diario(self.raiz, banco, self.plano['estudo'])
+            return c.montar(self.raiz, pasta, self.versao, self.plano, foto)
 
     def test_busca_fts_filtrada_normalizada_proveniencia_e_superacao(self):
         provedor = c.ProvedorGit(self.raiz)
@@ -75,7 +93,7 @@ class ContinuidadeTest(unittest.TestCase):
         pacote = self.exportar()
         self.assertEqual(pacote, self.exportar())
         self.assertEqual(set(pacote['dependencias_documentais']),
-                         {'FONTE', 'REVISAO', 'EXEMPLO', 'DECISAO'})
+                         {'FONTE', 'REVISAO', 'EXEMPLO', 'DECISAO', 'ESTADO', 'PERGUNTAS'})
         self.assertTrue(c.validar_importacao(self.raiz, pacote, None, self.versao)['valido'])
         self.gravar('fontes/logos/x.txt', 'Fonte mudou.')
         novo = self.commit()
@@ -104,7 +122,7 @@ class ContinuidadeTest(unittest.TestCase):
             c.validar_importacao(self.raiz, pacote, None, novo)
 
     def test_diario_privado_obsolescencia_e_bloqueio_de_execucao(self):
-        self.fixture.preparar()
+        self.fixture.preparar('--estado', 'ESTADO')
         self.fixture.criar()
         self.fixture.atribuir()
         banco = self.fixture.banco
@@ -125,11 +143,71 @@ class ContinuidadeTest(unittest.TestCase):
             c.validar_importacao(self.raiz, vigente, None, self.versao)
 
     def test_importacao_rejeita_perda_de_prova_custodiada(self):
-        self.fixture.preparar()
+        self.fixture.preparar('--estado', 'ESTADO')
         self.fixture.autorizar()
         banco = self.fixture.banco
         pacote = self.exportar(banco)
         with sqlite3.connect(banco) as conexao:
             conexao.execute('DELETE FROM anexos')
         with self.assertRaisesRegex(ValueError, 'Evidência ausente'):
+            c.validar_importacao(self.raiz, pacote, banco, self.versao)
+
+    def test_contribuicoes_multiversao_fora_do_cadastro_e_comparacao(self):
+        raiz = 'metodo/propostas/'
+        self.gravar(raiz + 'UCM-GRK-001.md', '# UCM fictícia')
+        primeiro = self.commit()
+        self.gravar(raiz + 'HERM-001.md', '# HERM fictício')
+        segundo = self.commit()
+        self.plano['contribuicoes'] = [
+            {'id': 'UCM-GRK-001', 'commit': primeiro, 'linhas': [1, 1]},
+            {'id': 'HERM-001', 'commit': segundo, 'linhas': [1, 1]},
+        ]
+        self.plano['alternativas'] = [{'id': 'A1', 'texto': 'Candidata fictícia.',
+                                      'confianca': None, 'evidencias': ['HERM-001']}]
+        pacote = self.exportar()
+        self.assertEqual(pacote['contribuicoes']['UCM-GRK-001']['commit'], primeiro)
+        self.assertEqual(pacote['contribuicoes']['HERM-001']['estatuto'], 'auxiliar não normativo')
+        self.assertTrue(c.validar_importacao(
+            self.raiz, pacote, None, self.versao, segundo)['valido'])
+        self.gravar(raiz + 'HERM-001.md', '# Outra versão')
+        terceiro = self.commit()
+        with self.assertRaisesRegex(ValueError, 'Contribuição alterada'):
+            c.validar_importacao(self.raiz, pacote, None, self.versao, terceiro)
+        self.plano['contribuicoes'][1]['commit'] = primeiro
+        with self.assertRaisesRegex(ValueError, 'Contribuição ausente'):
+            self.exportar()
+
+    def test_rejeita_pericope_estudo_e_pergunta_incompativeis(self):
+        self.fixture.preparar('--estado', 'ESTADO')
+        self.plano['passagem'] = 'Mt 17.14–21'
+        with self.assertRaisesRegex(ValueError, 'Perícope diverge da preparação'):
+            self.exportar(self.fixture.banco)
+        with self.assertRaisesRegex(ValueError, 'Perícope diverge do estado documental'):
+            self.exportar()
+        self.plano['passagem'] = 'Mt 17:14–20'
+        self.plano['perguntas'][0]['id'] = 'P99'
+        with self.assertRaisesRegex(ValueError, 'fora do escopo do estudo'):
+            self.exportar(self.fixture.banco)
+        with self.assertRaisesRegex(ValueError, 'sem correspondência'):
+            self.exportar()
+        self.plano['perguntas'][0]['id'] = 'P02'
+        self.plano['estudo'] = 'ESTUDO-OUTRO'
+        with self.assertRaisesRegex(ValueError, 'ID diverge'):
+            self.exportar()
+
+    def test_validacao_usa_fotografia_unica_durante_alteracao_do_diario(self):
+        self.fixture.preparar('--estado', 'ESTADO')
+        banco = self.fixture.banco
+        pacote = self.exportar(banco)
+        ler = c.diario
+
+        def ler_e_alterar(*args):
+            foto = ler(*args)
+            self.fixture.autorizar()
+            return foto
+
+        with patch.object(c, 'diario', side_effect=ler_e_alterar) as ler_diario:
+            self.assertTrue(c.validar_importacao(self.raiz, pacote, banco, self.versao)['valido'])
+            self.assertEqual(ler_diario.call_count, 1)
+        with self.assertRaisesRegex(ValueError, 'obsoleto'):
             c.validar_importacao(self.raiz, pacote, banco, self.versao)
