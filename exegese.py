@@ -192,7 +192,7 @@ def index(root):
                            (p.relative_to(root).as_posix(), p.read_text(encoding='utf-8')))
     db.close()
 
-def search(root, query, kind=None, historical=False):
+def search(root, query, kind=None, historical=False, limite=30):
     # Reconstruir evita resultados de documentos apagados ou versões antigas.
     index(root)
     terms = re.findall(r'\w+', query, re.UNICODE)
@@ -210,7 +210,7 @@ def search(root, query, kind=None, historical=False):
                     snippet = ('[ACERVO PARCIALMENTE SUPERADO; conferir ' +
                                record.get('revisao_vigente', 'revisão vigente') + '] ' + snippet)
                 selected.append((name, snippet))
-        return selected[:30]
+        return selected[:limite]
 
 def ingest(root, source, identifier, reference, passage, coverage='trecho fornecido pelo usuário'):
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,100}', identifier):
