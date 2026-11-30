@@ -107,6 +107,39 @@
       ]
     },
     {
+      "id": "EXE-ENG-004-CONTINUIDADE",
+      "path": "docs/CONTINUIDADE-DOCUMENTAL.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "METODO",
+        "RC1-GUIA-CIENTIFICO",
+        "EXE-ENG-003-ORQUESTRACAO"
+      ]
+    },
+    {
+      "id": "EXE-ENG-004-PILOTO",
+      "path": "docs/exemplos/continuidade-mt17.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "EXE-ENG-004-CONTINUIDADE",
+        "ESTADO",
+        "PERGUNTAS",
+        "DECISOES",
+        "RC1-VAL-MT17"
+      ]
+    },
+    {
+      "id": "EXE-ENG-004-AUDITORIA",
+      "path": "docs/AUDITORIA-EXE-ENG-004.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "EXE-ENG-004-PILOTO"
+      ]
+    },
+    {
       "id": "PROTOCOLO",
       "path": "AGENTS.md",
       "tipo": "acervo",

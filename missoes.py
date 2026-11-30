@@ -348,6 +348,16 @@ def referencia_vigente(estudo):
             'guia_base': estudo.get('guia') or prep.blob_guia(estudo.get('main', main))}
 
 
+def conferir_evidencias_diario(conexao, eventos):
+    for registro in eventos:
+        if 'prova_custodiada' in registro:
+            orq.conferir_anexo(conexao, registro['prova_custodiada'])
+        if registro.get('anexo_entrega'):
+            orq.conferir_anexo(conexao, registro['anexo_entrega'])
+        if registro['acao'] == 'receber':
+            orq.conferir_custodia_retorno(conexao, registro['dados'])
+
+
 def operar(banco, acao, evento=None, estudo=None, formato='markdown', *,
            missao_id=None, anexos=None, alvo=None, sha256=None):
     """Grava missões e estudos na mesma transação, com validação pelo replay."""
@@ -402,13 +412,7 @@ def operar(banco, acao, evento=None, estudo=None, formato='markdown', *,
             conexao.execute('INSERT INTO eventos (registro) VALUES (?)',
                             (json.dumps(evento, ensure_ascii=False),))
         if acao == 'verificar':
-            for registro in eventos:
-                if 'prova_custodiada' in registro:
-                    orq.conferir_anexo(conexao, registro['prova_custodiada'])
-                if registro.get('anexo_entrega'):
-                    orq.conferir_anexo(conexao, registro['anexo_entrega'])
-                if registro['acao'] == 'receber':
-                    orq.conferir_custodia_retorno(conexao, registro['dados'])
+            conferir_evidencias_diario(conexao, eventos)
         if acao == 'anexo':
             conteudo = orq.conferir_anexo(conexao, sha256)
             with open(alvo, 'xb', opener=orq.abrir_privado) as saida:

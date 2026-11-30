@@ -1,0 +1,208 @@
+{
+  "estudo": "MT1714-21",
+  "passagem": "Mateus 17.14–20 (v. 21 em nota)",
+  "evidencias": [
+    {
+      "id": "ESTADO",
+      "linhas": [
+        2,
+        22
+      ]
+    },
+    {
+      "id": "PERGUNTAS",
+      "linhas": [
+        9,
+        56
+      ]
+    },
+    {
+      "id": "DECISOES",
+      "linhas": [
+        3,
+        19
+      ]
+    },
+    {
+      "id": "RC1-VAL-MT17",
+      "linhas": [
+        1,
+        23
+      ]
+    },
+    {
+      "id": "FONTE-na28-mt17-reenvio",
+      "linhas": [
+        1,
+        28
+      ]
+    },
+    {
+      "id": "FONTE-bdag-verbetes-mt17",
+      "linhas": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "RC1-VAL-1RS8",
+      "linhas": [
+        1,
+        5
+      ]
+    }
+  ],
+  "perguntas": [
+    {
+      "id": "P03",
+      "texto": "Aberta interpretativa. O coletivo provavelmente inclui os discípulos e sua extensão precisa permanece indeterminada.",
+      "evidencias": [
+        "PERGUNTAS"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "P34",
+      "texto": "Qualificada. Capacidade efetiva anunciada com fronteiras de aplicação não enumeradas.",
+      "evidencias": [
+        "PERGUNTAS"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "P37",
+      "texto": "Qualificada. Funções retóricas distintas são preferidas.",
+      "evidencias": [
+        "PERGUNTAS"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "P44",
+      "texto": "Aberta decisiva. A comparação canônica deixa fronteiras da promessa em aberto.",
+      "evidencias": [
+        "PERGUNTAS",
+        "RC1-VAL-MT17"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "P50",
+      "texto": "Aberta interpretativa. O referente de “esta espécie” em Marcos permanece em exame.",
+      "evidencias": [
+        "PERGUNTAS"
+      ],
+      "confianca": null
+    }
+  ],
+  "hipotese": [
+    {
+      "id": "Revisão reaberta",
+      "texto": "O estado registra revisão crítica reaberta e pendências que podem qualificar a leitura de conjunto. VAL-01.1 recupera socorro e formação como funções coordenadas no recorte examinado.",
+      "evidencias": [
+        "ESTADO",
+        "RC1-VAL-MT17"
+      ],
+      "confianca": null
+    }
+  ],
+  "conclusoes": [
+    {
+      "id": "Atribuição restrita",
+      "texto": "VAL-01.1 preserva a distinção entre o fracasso dos enviados e a origem da doença.",
+      "evidencias": [
+        "RC1-VAL-MT17"
+      ],
+      "confianca": null
+    }
+  ],
+  "alternativas": [
+    {
+      "id": "D08",
+      "texto": "A leitura tipológica específica do retorno de Moisés permanece hipótese fraca na decisão registrada.",
+      "evidencias": [
+        "DECISOES"
+      ],
+      "confianca": "Baixo"
+    }
+  ],
+  "decisoes": [
+    {
+      "id": "D01",
+      "texto": "O registro adota πάσχει com base no NA28 fornecido.",
+      "evidencias": [
+        "DECISOES",
+        "FONTE-na28-mt17-reenvio"
+      ],
+      "confianca": "Moderado"
+    },
+    {
+      "id": "D03",
+      "texto": "O registro mantém v. 21 em nota.",
+      "evidencias": [
+        "DECISOES",
+        "FONTE-na28-mt17-reenvio"
+      ],
+      "confianca": "Alto"
+    },
+    {
+      "id": "Proposta VAL-01.1",
+      "texto": "Explicitar o que o leitor sabe da comissão e revisar a expressão “efeitos coordenados” para “funções comunicativas coordenadas”. Propostas editoriais pendentes de autorização pertinente.",
+      "evidencias": [
+        "RC1-VAL-MT17"
+      ],
+      "confianca": null
+    }
+  ],
+  "contraevidencias": [
+    {
+      "id": "Força e efeito",
+      "texto": "O registro aponta ausência de nova tentativa narrada, limitando a atribuição de efeitos observados.",
+      "evidencias": [
+        "RC1-VAL-MT17"
+      ],
+      "confianca": null
+    }
+  ],
+  "lacunas": [
+    {
+      "id": "Cobertura",
+      "texto": "Os índices NA28 perdidos e o aparato de Dt32 permanecem pendentes. O arquivo do aparato de Mateus existe como reenvio documentado. A revisão interna foi seletiva.",
+      "evidencias": [
+        "ESTADO",
+        "RC1-VAL-MT17",
+        "FONTE-na28-mt17-reenvio"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "1Rs8",
+      "texto": "VAL-01.2 recuperou resumo e comparação localizada. O manuscrito anterior não foi recuperado naquele levantamento.",
+      "evidencias": [
+        "RC1-VAL-1RS8"
+      ],
+      "confianca": null
+    }
+  ],
+  "proximos_testes": [
+    {
+      "id": "Aparato",
+      "texto": "Quando houver autorização pertinente, conferir se os índices e edição efetivamente disponíveis sustentam as atribuições particulares que dependem deles.",
+      "evidencias": [
+        "ESTADO",
+        "RC1-VAL-MT17",
+        "FONTE-na28-mt17-reenvio"
+      ],
+      "confianca": null
+    },
+    {
+      "id": "P44",
+      "texto": "Para a retomada autorizada, confrontar o alcance registrado com as alternativas e as fronteiras que a comparação canônica deixou abertas.",
+      "evidencias": [
+        "PERGUNTAS",
+        "RC1-VAL-MT17"
+      ],
+      "confianca": null
+    }
+  ]
+}

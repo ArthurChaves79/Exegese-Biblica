@@ -26,6 +26,8 @@ python exegese.py auditar
 
 A busca comum inclui relatórios preservados e parcialmente superados; estes exibem aviso e caminho da revisão vigente. `--historico` acrescenta versões integralmente históricas. Função documental e situação interpretativa são distintas. A revisão vinculada informa o alcance da superação; não implica revalidar automaticamente o restante. Perguntas e decisões estão cadastradas e devem acompanhar a revisão de suas bases.
 
+Consulte o [guia de recuperação e continuidade](CONTINUIDADE-DOCUMENTAL.md) para busca com proveniência em commits fixados e handoff documental.
+
 ## Coordenar missões
 
 Use o [controle de missões](MISSOES.md) para registrar atribuição, entregas, revisão e decisão do pesquisador.
