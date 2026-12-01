@@ -1,5 +1,7 @@
 # Orquestração e intercâmbio ChatGPT–Codex
 
+Para revisar missões já planejadas e autorizar os dois hashes, consulte a [revisão transacional de planos](REVISAO-DE-PLANOS.md).
+
 O operador usa o CLI no clone Git. O pesquisador pode receber os relatórios no iPad ou ChatGPT, comentar em linguagem natural e devolver a decisão por escrito. O operador transporta os arquivos por um canal autorizado. O CLI não envia conteúdo, inicia sessões ou lança agentes. Uma issue ou um despacho escrito em GitHub não aciona investigação.
 
 O fluxo usa o [método homologado](../metodo/METODO.md), a [continuidade operacional](../AGENTS.md), o [guia científico](../metodo/fundamentacao/GUIA-CIENTIFICO.md) e o mesmo banco do [controle de missões](MISSOES.md). Os IDs e registros LAB/HERM/UCM/EXP permanecem em seus acervos. Escolha os perfis conforme as perguntas. Uma consulta bibliográfica, recuperação documental ou revisão pode ser substantiva quando visa responder a uma pergunta do estudo.

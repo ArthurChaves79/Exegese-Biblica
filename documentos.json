@@ -140,6 +140,25 @@
       ]
     },
     {
+      "id": "EXE-ENG-005-REVISAO-PLANOS",
+      "path": "docs/REVISAO-DE-PLANOS.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "EXE-ENG-003-ORQUESTRACAO",
+        "EXE-ENG-004-CONTINUIDADE"
+      ]
+    },
+    {
+      "id": "EXE-ENG-005-AUDITORIA",
+      "path": "docs/AUDITORIA-EXE-ENG-005.md",
+      "tipo": "acervo",
+      "estado": "atual",
+      "depende_de": [
+        "EXE-ENG-005-REVISAO-PLANOS"
+      ]
+    },
+    {
       "id": "PROTOCOLO",
       "path": "AGENTS.md",
       "tipo": "acervo",

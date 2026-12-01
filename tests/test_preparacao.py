@@ -41,7 +41,12 @@ class PreparacaoTest(unittest.TestCase):
         self.configurar_transporte()
         self.banco = self.pasta / 'banco.sqlite3'
         self.arquivo = self.pasta / 'preparacao.json'
-        shutil.copyfile(ROOT / 'docs/exemplos/preparacao-ficticia.json', self.arquivo)
+        cenario = json.loads((ROOT / 'docs/exemplos/preparacao-ficticia.json').read_text())
+        cenario['disposicoes'] = {
+            p['id']: {'tipo': 'condicional', 'motivo': 'Retomar se necessário ao cenário da missão.'}
+            for p in cenario['perguntas']
+        }
+        self.arquivo.write_text(json.dumps(cenario), encoding='utf-8')
         self.relatorio = self.pasta / 'entrega.md'
         self.relatorio.write_text('Relatório fictício de teste.', encoding='utf-8')
         self.codigo = 'ESTUDO-TESTE'
@@ -98,15 +103,19 @@ class PreparacaoTest(unittest.TestCase):
         return self.cli('estudo-editar', self.codigo, '--ator', 'operador', '--arquivo', arquivo,
                         '--natureza', natureza, '--motivo', 'Evidência examinada.', erro=erro)
 
-    def revisao(self, pacote):
+    def revisao(self, pacote, *, plano_sha256=None, erro=None):
+        if plano_sha256 is None:
+            plano_sha256 = self.cli('vinculo', self.codigo)['plano_sha256']
         return self.cli('estudo-revisar', self.codigo, '--ator', 'operador',
-                        '--sha256', pacote['sha256'])
+                        '--sha256', pacote['sha256'], '--plano-sha256', plano_sha256, erro=erro)
 
     def decidir(self, pacote, escolha='autorizar', erro=None, frase=None,
                 sem_perguntas=False, **alteracoes):
         decisao = {'schema': 1, 'estudo': self.codigo, 'pesquisador': 'Pesquisador Fictício',
                    'revisao': pacote['revisao'], 'sha256': pacote['sha256'],
                    'decisao': escolha, 'localizador': 'registro-ficticio/decisao', **alteracoes}
+        if escolha == 'autorizar' and 'plano_sha256' not in alteracoes:
+            decisao['plano_sha256'] = self.cli('vinculo', self.codigo)['plano_sha256']
         arquivo = self.salvar('decisao.json', decisao)
         evidencia = self.pasta / 'decisao.txt'
         mensagem = frase if frase is not None else frase_decisao(self.codigo, decisao)
@@ -154,6 +163,7 @@ class PreparacaoTest(unittest.TestCase):
         perguntas = proposta['pacote']['perguntas']
         perguntas[0].update(redacao='Como a forma do convite orienta a resposta?', prioridade='Decisiva')
         perguntas.append(dict(perguntas[0], id='P04', redacao='Qual objeção o contraste suscita?'))
+        proposta['pacote']['disposicoes']['P04'] = {'tipo': 'condicional', 'motivo': 'Testar se necessário.'}
         self.editar(proposta)
         self.decidir(original, erro='versão antiga')
         self.criar()
@@ -184,27 +194,24 @@ class PreparacaoTest(unittest.TestCase):
         base = self.pacote()
         base['pacote']['perguntas'][2]['status'] = 'desativada'
         self.editar(base)
-        inicial = self.autorizar()
         self.criar('TAREFA-PRONTA')
         self.atribuir('TAREFA-PRONTA')
+        self.criar()
+        self.atribuir()
+        self.criar('TAREFA-SEGUNDA')
+        self.atribuir('TAREFA-SEGUNDA')
+        inicial = self.autorizar()
         self.iniciar('TAREFA-PRONTA')
         pronta = self.entregar('TAREFA-PRONTA')
         self.concluir('TAREFA-PRONTA', pronta)
-        self.criar()
-        self.atribuir()
         self.iniciar()
         reativacao = self.pacote()
         reativacao['pacote']['perguntas'][2]['status'] = 'aberta'
         self.editar(reativacao, 'refinamento', erro='revisão material')
         refinamento = self.pacote()
         perguntas = refinamento['pacote']['perguntas']
-        perguntas.append(dict(perguntas[1], id='P05', prioridade='Complementar',
-                             redacao='Qual elemento instrumental ajuda a descrever a sequência?',
-                             impacto='Esclarecimento dentro do escopo vigente.'))
         perguntas[1]['resposta_preliminar'] = 'A sequência formal permanece sob exame.'
         self.assertEqual(self.editar(refinamento, 'refinamento')['estado'], 'execucao-iniciada')
-        self.criar('TAREFA-SEGUNDA')
-        self.atribuir('TAREFA-SEGUNDA')
         self.assertEqual(self.iniciar('TAREFA-SEGUNDA')['autorizacao_inicio'], inicial['sha256'])
         ampliacao = self.pacote()
         ampliacao['pacote']['escopo'] += ' e sua relação com a unidade seguinte'
@@ -213,6 +220,7 @@ class PreparacaoTest(unittest.TestCase):
                              redacao='A unidade seguinte redefine o desfecho?',
                              impacto='Amplia o corpus a examinar.'))
         self.editar(ampliacao, 'refinamento', erro='revisão material')
+        ampliacao['pacote']['disposicoes']['P06'] = {'tipo': 'condicional', 'motivo': 'Questão adicional.'}
         self.editar(ampliacao)
         self.entregar(erro='Falta autorização')
         self.iniciar('TAREFA-SEGUNDA', erro='Falta autorização')
@@ -224,9 +232,9 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_edicao_antes_do_inicio_revoga_a_autorizacao_anterior(self):
         self.preparar()
-        autorizado = self.autorizar()
         self.criar()
         self.atribuir()
+        autorizado = self.autorizar()
         proposta = self.pacote()
         proposta['pacote']['observacoes'].append('Leitura preliminar adicional.')
         self.editar(proposta)
@@ -299,9 +307,9 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_mudanca_dos_bytes_do_metodo_bloqueia_autorizacao_e_inicio(self):
         self.preparar()
-        self.autorizar()
         self.criar()
         self.atribuir()
+        self.autorizar()
         self.iniciar()
         arquivo = self.repo / 'metodo/METODO.md'
         arquivo.write_text('Método alternativo fictício', encoding='utf-8')
@@ -324,7 +332,8 @@ class PreparacaoTest(unittest.TestCase):
         envelope['pacote']['perguntas'][1]['confianca'] = 'Decisiva'
         self.editar(envelope, erro='Schema inválido')
         envelope = copy.deepcopy(original)
-        envelope['pacote']['perguntas'].pop()
+        id_ = envelope['pacote']['perguntas'].pop()['id']
+        envelope['pacote']['disposicoes'].pop(id_)
         self.editar(envelope, erro='Preserve IDs')
         envelope = copy.deepcopy(original)
         envelope['sha256'] = 'f' * 64
@@ -439,23 +448,23 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_orquestracao_completa_e_devolucao(self):
         inicial = json.loads(self.arquivo.read_text(encoding='utf-8'))
-        inicial['perguntas'].pop(0)
+        inicial['disposicoes'].pop(inicial['perguntas'].pop(0)['id'])
         self.arquivo = self.salvar('somente-texto.json', inicial)
         self.preparar('--modo', 'ensaio')
         proposta = self.pacote()
         proposta['pacote']['perguntas'][0].update(prioridade='Relevante',
                                                   redacao='Que relação as duas reações destacam?')
         self.editar(proposta)
-        revisado = self.pacote()
-        self.revisao(revisado)
-        self.decidir(revisado, erro='sem perguntas próprias')
-        self.decidir(revisado, sem_perguntas=True)
         plano = self.planejar(self.item_plano(),
                              self.item_plano('TAREFA-REVISAO', perfil='CODEX-VAL',
                                              dependencias=['TAREFA-TEXTO']))
         self.assertEqual([m['id'] for m in plano], ['TAREFA-TEXTO', 'TAREFA-REVISAO'])
         self.atribuir()
         self.atribuir('TAREFA-REVISAO', 'CODEX-VAL')
+        revisado = self.pacote()
+        self.revisao(revisado)
+        self.decidir(revisado, erro='sem perguntas próprias')
+        self.decidir(revisado, sem_perguntas=True)
         self.despachar(erro='Registre início')
         self.despachar('TAREFA-REVISAO', erro='Dependências sem aprovação')
         self.iniciar()
@@ -556,10 +565,10 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_revogacao_edicao_material_e_renovacao_de_tentativa(self):
         self.preparar()
-        self.autorizar()
-        aprovado = self.pacote()
         self.planejar(self.item_plano())
         self.atribuir()
+        self.autorizar()
+        aprovado = self.pacote()
         self.iniciar()
         antigo = self.despachar()
         self.decidir(aprovado, escolha='revogar')
@@ -579,11 +588,11 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_migracao_suspende_dependencia_material_sem_apagar_entrega(self):
         self.preparar()
-        self.autorizar()
         self.planejar(self.item_plano(), self.item_plano('TAREFA-DEPENDENTE',
                                                        dependencias=['TAREFA-TEXTO']))
         self.atribuir()
         self.atribuir('TAREFA-DEPENDENTE')
+        self.autorizar()
         self.iniciar()
         entrega = self.receber(self.despachar())
         self.concluir('TAREFA-TEXTO', entrega)
@@ -607,10 +616,10 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_migracao_e_handoff_preservam_trabalho(self):
         self.preparar()
-        self.autorizar()
         self.planejar(self.item_plano(), self.item_plano('TAREFA-PENDENTE'))
         self.atribuir()
         self.atribuir('TAREFA-PENDENTE')
+        self.autorizar()
         self.iniciar()
         self.iniciar('TAREFA-PENDENTE')
         antigo = self.despachar('TAREFA-PENDENTE')
@@ -653,27 +662,27 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_producao_bloqueia_dependencia_de_ensaio(self):
         self.preparar('--modo', 'ensaio')
-        self.autorizar()
         self.planejar(self.item_plano())
         self.atribuir()
+        self.autorizar()
         self.iniciar()
         pacote = self.despachar()
         self.concluir('TAREFA-TEXTO', self.receber(pacote, self.retorno(pacote, simulado=True)))
         self.codigo = 'ESTUDO-PRODUCAO'
         self.preparar('--modo', 'producao')
-        self.autorizar()
         self.planejar(self.item_plano('TAREFA-PRODUCAO', dependencias=['TAREFA-TEXTO']))
         self.atribuir('TAREFA-PRODUCAO')
+        self.autorizar()
         self.iniciar('TAREFA-PRODUCAO')
         self.despachar('TAREFA-PRODUCAO', erro='não pode depender de ensaio')
 
     def test_dependencia_custodiada_reconferida_no_despacho_e_retorno(self):
         self.preparar()
-        self.autorizar()
         self.planejar(self.item_plano(), self.item_plano('TAREFA-DEPENDENTE',
                                                        dependencias=['TAREFA-TEXTO']))
         self.atribuir()
         self.atribuir('TAREFA-DEPENDENTE')
+        self.autorizar()
         self.iniciar()
         entrega = self.receber(self.despachar())
         self.concluir('TAREFA-TEXTO', entrega)
@@ -693,6 +702,8 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_autorizacao_legada_exige_renovacao_expressa_em_producao(self):
         self.preparar()
+        self.planejar(self.item_plano())
+        self.atribuir()
         self.autorizar()
         antiga = self.pacote()
         with sqlite3.connect(self.banco) as conn:
@@ -702,8 +713,6 @@ class PreparacaoTest(unittest.TestCase):
             evento = json.loads(registro)
             conn.execute('DELETE FROM anexos WHERE sha256 = ?', (evento.pop('prova_custodiada'),))
             conn.execute('UPDATE eventos SET registro = ? WHERE sequencia = ?', (json.dumps(evento), seq))
-        self.planejar(self.item_plano())
-        self.atribuir()
         self.iniciar()
         self.despachar(erro='sem original custodiado')
         self.decidir(antiga, escolha='revogar', frase='continue', erro='declaração expressa')
@@ -715,9 +724,9 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_mudanca_apenas_do_guia_exige_avaliacao(self):
         self.preparar()
-        self.autorizar()
         self.planejar(self.item_plano())
         self.atribuir()
+        self.autorizar()
         self.iniciar()
         anterior = self.despachar()
         guia = self.repo / 'metodo/fundamentacao/GUIA-CIENTIFICO.md'
