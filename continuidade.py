@@ -15,6 +15,7 @@ from typing import Protocol
 
 from exegese import ROOT, catalog, classification, dependents, search
 from missoes import carregar, conferir_evidencias_diario
+from orquestracao import manifesto_vinculo
 from preparacao import COMMIT, IDENTIFICADOR, exigir, ler_json, pacote_exportavel, sha
 
 LAB = 'a505f99dd66a7e9a38636022a27ef2a6d8d782b1'
@@ -251,6 +252,7 @@ def diario(raiz, banco, codigo):
         'perguntas': [{**{k: p[k] for k in ('id', 'origem', 'prioridade', 'status')},
                        'consta_na_autorizacao': p['id'] in aprovadas} for p in estudo['pacote']['perguntas']],
         'marco': sha(eventos),
+        'vinculo_plano': manifesto_vinculo(codigo, estudo, missoes),
         'missoes': [{'id': id_, 'estado': m['estado'], 'dependencias': m['dependencias'],
                      'revisao_metodo_pendente': m.get('revisao_metodo_pendente', False),
                      'perguntas': m.get('perguntas', [])}
@@ -486,6 +488,10 @@ def markdown(pacote):
               '- Método, guia e migração verificados no commit acima.']
     if diario_:
         linhas.extend([f"- Diário: {diario_['fase']} · revisão {diario_['revisao']} · {diario_['modo']}"])
+        vinculo = diario_.get('vinculo_plano', {})
+        linhas.append(f"- Vínculo do plano: {vinculo.get('estado', 'sem-vinculo')}.")
+        if vinculo.get('detalhe'):
+            linhas.append(f"- Pendência do plano: {vinculo['detalhe']}")
         for pergunta in diario_['perguntas']:
             vinculo = ', '.join(pergunta['evidencias']) or 'sem evidência selecionada'
             decisao = ('constava na autorização' if pergunta['consta_na_autorizacao']

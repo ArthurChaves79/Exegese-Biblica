@@ -9,7 +9,8 @@ import preparacao as prep
 from preparacao import exigir
 
 
-ACOES_ESTUDO = ('planejar', 'estudo-migrar')
+ACOES_ESTUDO = ('planejar', 'plano-revisar', 'estudo-migrar')
+CAMPOS_EFETIVOS = ('escopo', 'categoria', 'perguntas', 'dependencias', 'sucede')
 ACOES_MISSAO = ('despachar', 'receber')
 FINALIZADOS = {'entregue', 'revisada', 'aprovada', 'substituida'}
 
@@ -38,6 +39,132 @@ def fontes_da_missao(missao, estudo):
     return [fontes[id_] for id_ in missao['plano']['fontes']]
 
 
+def plano_canonico(codigo, missoes):
+    itens = []
+    for id_, missao in sorted(missoes.items()):
+        if missao.get('estudo') != codigo:
+            continue
+        plano = missao.get('plano', {})
+        if plano:
+            exigir(all(plano[k] == missao[k] for k in CAMPOS_EFETIVOS)
+                   and plano['id'] == id_
+                   and ('perfil' not in missao or plano['perfil'] == missao['perfil']),
+                   'Plano diverge do registro efetivo: ' + id_)
+        item = {k: missao.get(k) for k in CAMPOS_EFETIVOS}
+        item['dependencias'] = sorted(item['dependencias'])
+        item.update(id=id_, metodo=missao['metodo'],
+                    perfil=plano.get('perfil', missao.get('perfil')),
+                    fontes=plano.get('fontes', []), produto=plano.get('produto'),
+                    criterios=plano.get('criterios', []), limites=plano.get('limites'))
+        itens.append(item)
+    return {'schema': 1, 'estudo': codigo, 'missoes': itens}
+
+
+def conferir_grafo(missoes):
+    visitadas, caminho = set(), set()
+
+    def visitar(codigo):
+        exigir(codigo in missoes, 'Dependência inexistente: ' + codigo)
+        exigir(codigo not in caminho, 'Ciclo ou autodependência: ' + codigo)
+        if codigo in visitadas:
+            return
+        deps = missoes[codigo]['dependencias']
+        exigir(len(deps) == len(set(deps)), 'Dependência repetida: ' + codigo)
+        caminho.add(codigo)
+        for dep in deps:
+            visitar(dep)
+        caminho.remove(codigo)
+        visitadas.add(codigo)
+
+    for codigo in missoes:
+        visitar(codigo)
+
+
+def validar_plano_registrado(codigo, estudo, missoes):
+    conferir_grafo(missoes)
+    ativos = {p['id'] for p in estudo['pacote']['perguntas'] if p['status'] != 'desativada'}
+    for item in plano_canonico(codigo, missoes)['missoes']:
+        missao = missoes[item['id']]
+        if missao['estado'] in ('planejada', 'atribuida', 'iniciada'):
+            exigir(item['metodo'] == estudo['metodo'], 'Método de missão divergente: ' + item['id'])
+            exigir(set(item['perguntas']) <= ativos,
+                   'Missão depende de pergunta desativada ou inexistente: ' + item['id'])
+            if missao.get('plano'):
+                fontes_da_missao(missao, estudo)
+
+
+def manifesto_vinculo(codigo, estudo, missoes):
+    preparacao = prep.pacote_exportavel(codigo, estudo)
+    estado = 'sem-vinculo'
+    vigente = estudo['autorizacao']
+    plano = None
+    try:
+        plano = prep.sha(plano_canonico(codigo, missoes))
+        validar_plano_registrado(codigo, estudo, missoes)
+    except (ValueError, KeyError) as exc:
+        estado = 'divergente'
+        detalhe = str(exc)
+    else:
+        detalhe = None
+        if vigente and vigente.get('plano_sha256'):
+            estado = 'vinculado' if vigente['plano_sha256'] == plano else 'divergente'
+        elif estudo.get('plano_apresentado'):
+            vinculo = estudo['plano_apresentado']
+            atual = (vinculo['preparacao_sha256'] == preparacao['sha256']
+                     and vinculo['plano_sha256'] == plano)
+            estado = 'aguardando-decisao' if atual else 'divergente'
+    return {'schema': 1, 'estudo': codigo, 'revisao': preparacao['revisao'],
+            'preparacao_sha256': preparacao['sha256'], 'plano_sha256': plano,
+            'estado': estado, 'detalhe': detalhe,
+            'revisao_autorizada': vigente['revisao'] if estado == 'vinculado' else None,
+            'preparacao_autorizada_sha256': vigente['sha256'] if estado == 'vinculado' else None}
+
+
+def invalidar_plano(estudo):
+    estudo.update(estado='preparacao', autorizacao=None, plano_apresentado=None,
+                  revisao=estudo['revisao'] + 1)
+
+
+def revisar_plano(codigo, estudo, missoes, estudos, dados, perfis, conferir_vinculo):
+    prep.esquema(dados, 'schema estudo revisao preparacao_sha256 plano_base_sha256 missoes motivo')
+    prep.textos(dados, 'estudo preparacao_sha256 plano_base_sha256 motivo')
+    exigir(type(dados['schema']) is int and dados['schema'] == 1 and dados['estudo'] == codigo,
+           'Schema ou estudo divergente na revisão de plano.')
+    atual = prep.pacote_exportavel(codigo, estudo)
+    exigir(type(dados['revisao']) is int and dados['revisao'] == atual['revisao']
+           and dados['preparacao_sha256'] == atual['sha256'],
+           'Preparação obsoleta ou divergente na revisão de plano.')
+    antes = plano_canonico(codigo, missoes)
+    exigir(dados['plano_base_sha256'] == prep.sha(antes), 'Hash do plano-base divergente.')
+    itens = dados['missoes']
+    prep.lista(itens, lambda item: isinstance(item, dict), 'missões afetadas')
+    exigir(itens, 'Informe as missões afetadas.')
+    candidatas = missoes.copy()
+    vistos = set()
+    for item in itens:
+        plano_item(item)
+        id_ = item['id']
+        exigir(id_ not in vistos, 'ID de missão repetido na revisão.')
+        vistos.add(id_)
+        anterior = missoes.get(id_, {})
+        exigir(anterior.get('estudo') == codigo and anterior.get('plano'),
+               'Missão inexistente, sem plano ou de outro estudo: ' + id_)
+        exigir(anterior['estado'] in ('planejada', 'atribuida') and not anterior.get('teve_inicio'),
+               'Missão já iniciada ou histórica: ' + id_)
+        exigir(item['sucede'] == anterior.get('sucede'), 'Preserve a sucessão histórica da missão.')
+        exigir(item['perfil'] in perfis, 'Perfil desconhecido.')
+        if anterior['estado'] == 'atribuida':
+            exigir(item['perfil'] == anterior['perfil'] and item['categoria'] == anterior['categoria'],
+                   'Missão atribuída deve preservar perfil e categoria: ' + id_)
+        nova = {**anterior, **{k: item[k] for k in CAMPOS_EFETIVOS}, 'plano': item}
+        conferir_vinculo(nova, estudos, id_)
+        candidatas[id_] = nova
+    validar_plano_registrado(codigo, estudo, candidatas)
+    exigir(plano_canonico(codigo, candidatas) != antes, 'O plano não contém alterações materiais.')
+    missoes.update({id_: candidatas[id_] for id_ in vistos})
+    invalidar_plano(estudo)
+
+
 def pacote_despacho(evento, missao, estudo, missoes, autorizacao):
     plano = missao['plano']
     perguntas = [p for p in estudo['pacote']['perguntas'] if p['id'] in missao['perguntas']]
@@ -56,6 +183,8 @@ def pacote_despacho(evento, missao, estudo, missoes, autorizacao):
     }
     if 'guia_main' in evento:
         base.update(modo=estudo.get('modo', 'producao'), guia_cientifico=evento['guia_main'])
+    if evento.get('schema', 2) >= 3:
+        base['plano_sha256'] = estudo['autorizacao']['plano_sha256']
     return {**base, 'sha256': prep.sha(base)}
 
 
@@ -150,7 +279,7 @@ def conferir_custodia_retorno(conexao, dados):
 
 
 def registrar_comandos(sub):
-    for acao in (*ACOES_ESTUDO, 'plano'):
+    for acao in (*ACOES_ESTUDO, 'plano', 'plano-exportar', 'vinculo'):
         com = sub.add_parser(acao)
         com.add_argument('estudo')
         if acao in ACOES_ESTUDO:
@@ -242,7 +371,7 @@ def migrar(codigo, estudo, missoes, evento):
     if guia is not None:
         estudo['guia'] = guia
     estudo.update(metodo=main, main=main, blob=blob, blob_main=blob, modalidade='oficial',
-                  experimental=None, estado='preparacao', autorizacao=None,
+                  experimental=None, estado='preparacao', autorizacao=None, plano_apresentado=None,
                   revisao=estudo['revisao'] + 1)
 
 

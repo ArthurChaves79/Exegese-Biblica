@@ -144,8 +144,11 @@ def frase_decisao(estudo, decisao):
     verbo = {'autorizar': 'AUTORIZO O INÍCIO OU A RETOMADA',
              'solicitar-ajustes': 'SOLICITO AJUSTES ANTES DA AUTORIZAÇÃO',
              'revogar': 'REVOGO A AUTORIZAÇÃO'}[decisao['decisao']]
-    return (f"{verbo} | {decisao['pesquisador']} | {estudo} | "
-            f"revisão {decisao['revisao']} | SHA-256 {decisao['sha256']}")
+    frase = (f"{verbo} | {decisao['pesquisador']} | {estudo} | "
+             f"revisão {decisao['revisao']} | SHA-256 {decisao['sha256']}")
+    if 'plano_sha256' in decisao:
+        frase += f" | PLANO SHA-256 {decisao['plano_sha256']}"
+    return frase
 
 
 def frase_sem_perguntas(estudo, decisao):
@@ -177,6 +180,10 @@ def validar_decisao(decisao, prova=False):
         if 'sem_perguntas_proprias' in decisao:
             campos += ' sem_perguntas_proprias'
             exigir(type(decisao['sem_perguntas_proprias']) is bool, 'Manifestação inválida.')
+    if 'plano_sha256' in decisao:
+        campos += ' plano_sha256'
+        exigir(isinstance(decisao['plano_sha256'], str) and SHA256.fullmatch(decisao['plano_sha256']),
+               'Hash do plano inválido na decisão.')
     esquema(decisao, campos)
     textos(decisao, 'estudo pesquisador sha256 localizador')
     identidade(decisao['pesquisador'])
@@ -309,7 +316,7 @@ def aplicar_estudo(estudos, evento):
             exigir(refinamento_de_perguntas(antigo, novo, anteriores, novas),
                    'Mudança de escopo, prioridade ou pergunta decisiva exige revisão material.')
         else:
-            estudo.update(estado='preparacao', autorizacao=None)
+            estudo.update(estado='preparacao', autorizacao=None, plano_apresentado=None)
         estudo.update(pacote=novo, revisao=atual['revisao'] + 1)
         return
 
@@ -333,7 +340,7 @@ def aplicar_estudo(estudos, evento):
         vigente = estudo['autorizacao']
         exigir(vigente and dados['estudo'] == codigo and dados['revisao'] == vigente['revisao']
                and dados['sha256'] == vigente['sha256'], 'Revogação sem autorização correspondente.')
-        estudo.update(estado='preparacao', autorizacao=None, decisao=decisao,
+        estudo.update(estado='preparacao', autorizacao=None, decisao=decisao, plano_apresentado=None,
                       revisao=estudo['revisao'] + 1)
         return
     exigir(dados['estudo'] == codigo and dados['revisao'] == atual['revisao']
@@ -349,7 +356,7 @@ def aplicar_estudo(estudos, evento):
                'A manifestação sem perguntas próprias diverge do pacote ativo.')
         estudo.update(estado='autorizada', autorizacao=decisao)
     else:
-        estudo.update(estado='preparacao', revisao=estudo['revisao'] + 1)
+        estudo.update(estado='preparacao', plano_apresentado=None, revisao=estudo['revisao'] + 1)
 
 
 def registrar_comandos(sub):
