@@ -41,7 +41,12 @@ class PreparacaoTest(unittest.TestCase):
         self.configurar_transporte()
         self.banco = self.pasta / 'banco.sqlite3'
         self.arquivo = self.pasta / 'preparacao.json'
-        shutil.copyfile(ROOT / 'docs/exemplos/preparacao-ficticia.json', self.arquivo)
+        cenario = json.loads((ROOT / 'docs/exemplos/preparacao-ficticia.json').read_text())
+        cenario['disposicoes'] = {
+            p['id']: {'tipo': 'condicional', 'motivo': 'Retomar se necessário ao cenário da missão.'}
+            for p in cenario['perguntas']
+        }
+        self.arquivo.write_text(json.dumps(cenario), encoding='utf-8')
         self.relatorio = self.pasta / 'entrega.md'
         self.relatorio.write_text('Relatório fictício de teste.', encoding='utf-8')
         self.codigo = 'ESTUDO-TESTE'
@@ -98,9 +103,11 @@ class PreparacaoTest(unittest.TestCase):
         return self.cli('estudo-editar', self.codigo, '--ator', 'operador', '--arquivo', arquivo,
                         '--natureza', natureza, '--motivo', 'Evidência examinada.', erro=erro)
 
-    def revisao(self, pacote):
+    def revisao(self, pacote, *, plano_sha256=None, erro=None):
+        if plano_sha256 is None:
+            plano_sha256 = self.cli('vinculo', self.codigo)['plano_sha256']
         return self.cli('estudo-revisar', self.codigo, '--ator', 'operador',
-                        '--sha256', pacote['sha256'])
+                        '--sha256', pacote['sha256'], '--plano-sha256', plano_sha256, erro=erro)
 
     def decidir(self, pacote, escolha='autorizar', erro=None, frase=None,
                 sem_perguntas=False, **alteracoes):
@@ -156,6 +163,7 @@ class PreparacaoTest(unittest.TestCase):
         perguntas = proposta['pacote']['perguntas']
         perguntas[0].update(redacao='Como a forma do convite orienta a resposta?', prioridade='Decisiva')
         perguntas.append(dict(perguntas[0], id='P04', redacao='Qual objeção o contraste suscita?'))
+        proposta['pacote']['disposicoes']['P04'] = {'tipo': 'condicional', 'motivo': 'Testar se necessário.'}
         self.editar(proposta)
         self.decidir(original, erro='versão antiga')
         self.criar()
@@ -202,9 +210,6 @@ class PreparacaoTest(unittest.TestCase):
         self.editar(reativacao, 'refinamento', erro='revisão material')
         refinamento = self.pacote()
         perguntas = refinamento['pacote']['perguntas']
-        perguntas.append(dict(perguntas[1], id='P05', prioridade='Complementar',
-                             redacao='Qual elemento instrumental ajuda a descrever a sequência?',
-                             impacto='Esclarecimento dentro do escopo vigente.'))
         perguntas[1]['resposta_preliminar'] = 'A sequência formal permanece sob exame.'
         self.assertEqual(self.editar(refinamento, 'refinamento')['estado'], 'execucao-iniciada')
         self.assertEqual(self.iniciar('TAREFA-SEGUNDA')['autorizacao_inicio'], inicial['sha256'])
@@ -215,6 +220,7 @@ class PreparacaoTest(unittest.TestCase):
                              redacao='A unidade seguinte redefine o desfecho?',
                              impacto='Amplia o corpus a examinar.'))
         self.editar(ampliacao, 'refinamento', erro='revisão material')
+        ampliacao['pacote']['disposicoes']['P06'] = {'tipo': 'condicional', 'motivo': 'Questão adicional.'}
         self.editar(ampliacao)
         self.entregar(erro='Falta autorização')
         self.iniciar('TAREFA-SEGUNDA', erro='Falta autorização')
@@ -326,7 +332,8 @@ class PreparacaoTest(unittest.TestCase):
         envelope['pacote']['perguntas'][1]['confianca'] = 'Decisiva'
         self.editar(envelope, erro='Schema inválido')
         envelope = copy.deepcopy(original)
-        envelope['pacote']['perguntas'].pop()
+        id_ = envelope['pacote']['perguntas'].pop()['id']
+        envelope['pacote']['disposicoes'].pop(id_)
         self.editar(envelope, erro='Preserve IDs')
         envelope = copy.deepcopy(original)
         envelope['sha256'] = 'f' * 64
@@ -441,7 +448,7 @@ class PreparacaoTest(unittest.TestCase):
 
     def test_orquestracao_completa_e_devolucao(self):
         inicial = json.loads(self.arquivo.read_text(encoding='utf-8'))
-        inicial['perguntas'].pop(0)
+        inicial['disposicoes'].pop(inicial['perguntas'].pop(0)['id'])
         self.arquivo = self.salvar('somente-texto.json', inicial)
         self.preparar('--modo', 'ensaio')
         proposta = self.pacote()

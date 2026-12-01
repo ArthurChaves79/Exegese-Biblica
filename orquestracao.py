@@ -39,7 +39,7 @@ def fontes_da_missao(missao, estudo):
     return [fontes[id_] for id_ in missao['plano']['fontes']]
 
 
-def plano_canonico(codigo, missoes):
+def plano_canonico(codigo, missoes, estudo=None):
     itens = []
     for id_, missao in sorted(missoes.items()):
         if missao.get('estudo') != codigo:
@@ -57,7 +57,10 @@ def plano_canonico(codigo, missoes):
                     fontes=plano.get('fontes', []), produto=plano.get('produto'),
                     criterios=plano.get('criterios', []), limites=plano.get('limites'))
         itens.append(item)
-    return {'schema': 1, 'estudo': codigo, 'missoes': itens}
+    plano = {'schema': 1, 'estudo': codigo, 'missoes': itens}
+    if estudo is not None:
+        plano['disposicoes'] = estudo['pacote'].get('disposicoes', {})
+    return plano
 
 
 def conferir_grafo(missoes):
@@ -93,22 +96,36 @@ def validar_plano_registrado(codigo, estudo, missoes):
                 fontes_da_missao(missao, estudo)
 
 
-def manifesto_vinculo(codigo, estudo, missoes):
+def conferir_cobertura(codigo, estudo, missoes):
+    ativos = {p['id'] for p in estudo['pacote']['perguntas'] if p['status'] != 'desativada'}
+    cobertas = {p for m in missoes.values()
+                if m.get('estudo') == codigo and m.get('categoria') == 'analise'
+                and m['estado'] != 'substituida' and not m.get('revisao_metodo_pendente')
+                for p in m['perguntas']}
+    lacunas = ativos - cobertas - estudo['pacote'].get('disposicoes', {}).keys()
+    exigir(not lacunas, 'Perguntas ativas sem cobertura ou disposição: ' + ', '.join(sorted(lacunas)))
+
+
+def manifesto_vinculo(codigo, estudo, missoes, estrito=True):
     preparacao = prep.pacote_exportavel(codigo, estudo)
     estado = 'sem-vinculo'
     vigente = estudo['autorizacao']
     plano = None
     try:
-        plano = prep.sha(plano_canonico(codigo, missoes))
+        plano = prep.sha(plano_canonico(codigo, missoes, estudo if estrito else None))
         validar_plano_registrado(codigo, estudo, missoes)
+        if estrito:
+            conferir_cobertura(codigo, estudo, missoes)
     except (ValueError, KeyError) as exc:
         estado = 'divergente'
         detalhe = str(exc)
     else:
         detalhe = None
-        if vigente and vigente.get('plano_sha256'):
+        if vigente and vigente.get('plano_sha256') and (
+                not estrito or vigente.get('plano_apresentado_schema') == 4):
             estado = 'vinculado' if vigente['plano_sha256'] == plano else 'divergente'
-        elif estudo.get('plano_apresentado'):
+        elif estudo.get('plano_apresentado') and (
+                not estrito or estudo['plano_apresentado'].get('schema') == 4):
             vinculo = estudo['plano_apresentado']
             atual = (vinculo['preparacao_sha256'] == preparacao['sha256']
                      and vinculo['plano_sha256'] == plano)
@@ -125,7 +142,7 @@ def invalidar_plano(estudo):
                   revisao=estudo['revisao'] + 1)
 
 
-def revisar_plano(codigo, estudo, missoes, estudos, dados, perfis, conferir_vinculo):
+def revisar_plano(codigo, estudo, missoes, estudos, dados, perfis, conferir_vinculo, *, estrito):
     prep.esquema(dados, 'schema estudo revisao preparacao_sha256 plano_base_sha256 missoes motivo')
     prep.textos(dados, 'estudo preparacao_sha256 plano_base_sha256 motivo')
     exigir(type(dados['schema']) is int and dados['schema'] == 1 and dados['estudo'] == codigo,
@@ -134,7 +151,8 @@ def revisar_plano(codigo, estudo, missoes, estudos, dados, perfis, conferir_vinc
     exigir(type(dados['revisao']) is int and dados['revisao'] == atual['revisao']
            and dados['preparacao_sha256'] == atual['sha256'],
            'Preparação obsoleta ou divergente na revisão de plano.')
-    antes = plano_canonico(codigo, missoes)
+    base = estudo if estrito else None
+    antes = plano_canonico(codigo, missoes, base)
     exigir(dados['plano_base_sha256'] == prep.sha(antes), 'Hash do plano-base divergente.')
     itens = dados['missoes']
     prep.lista(itens, lambda item: isinstance(item, dict), 'missões afetadas')
@@ -160,7 +178,7 @@ def revisar_plano(codigo, estudo, missoes, estudos, dados, perfis, conferir_vinc
         conferir_vinculo(nova, estudos, id_)
         candidatas[id_] = nova
     validar_plano_registrado(codigo, estudo, candidatas)
-    exigir(plano_canonico(codigo, candidatas) != antes, 'O plano não contém alterações materiais.')
+    exigir(plano_canonico(codigo, candidatas, base) != antes, 'O plano não contém alterações materiais.')
     missoes.update({id_: candidatas[id_] for id_ in vistos})
     invalidar_plano(estudo)
 

@@ -67,6 +67,8 @@ def sha(objeto):
 def validar_pacote(pacote):
     campos = ('pericope delimitacao contexto escopo estado_anterior observacoes hipotese '
               'fontes perguntas pendencias conflitos')
+    if 'disposicoes' in pacote:
+        campos += ' disposicoes'
     esquema(pacote, campos)
     textos(pacote, 'pericope delimitacao contexto escopo estado_anterior')
     for campo in ('observacoes', 'pendencias', 'conflitos'):
@@ -93,6 +95,15 @@ def validar_pacote(pacote):
                and pergunta['status'] in ('aberta', 'em-investigacao', 'desativada')
                and isinstance(pergunta['resposta_preliminar'], str),
                'Origem, prioridade, status ou resposta inválida.')
+    disposicoes = pacote.get('disposicoes', {})
+    exigir(isinstance(disposicoes, dict) and disposicoes.keys() <= ids,
+           'Disposição exige pergunta existente no pacote.')
+    for disposicao in disposicoes.values():
+        esquema(disposicao, 'tipo motivo')
+        textos(disposicao, 'tipo motivo')
+        exigir(disposicao['tipo'] in ('resolvida-por-acervo', 'condicional', 'fora-do-recorte'),
+               'Tipo de disposição inválido.')
+
     exigir(any(p['origem'] == 'texto' and p['status'] != 'desativada'
                for p in pacote['perguntas']), 'Registre perguntas textuais ativas.')
 
@@ -239,7 +250,9 @@ def validar_envelope(envelope):
 
 
 def refinamento_de_perguntas(antigo, novo, anteriores, novas):
-    if any(antigo[k] != novo[k] for k in antigo if k not in ('perguntas', 'pendencias')):
+    if antigo.get('disposicoes', {}) != novo.get('disposicoes', {}):
+        return False
+    if any(antigo[k] != novo[k] for k in antigo if k not in ('perguntas', 'pendencias', 'disposicoes')):
         return False
     for codigo, pergunta in novas.items():
         anterior = anteriores.get(codigo)
@@ -321,7 +334,7 @@ def aplicar_estudo(estudos, evento):
         return
 
     if acao == 'estudo-revisar':
-        esquema(dados, 'sha256')
+        esquema(dados, 'sha256 plano_sha256' if evento.get('schema', 2) >= 4 else 'sha256')
         exigir(estudo['estado'] == 'preparacao' and dados['sha256'] == atual['sha256'],
                'Só a versão atual em preparação pode ser enviada para revisão.')
         estudo['estado'] = 'em-revisao'
@@ -379,6 +392,7 @@ def registrar_comandos(sub):
     editar.add_argument('--natureza', required=True, choices=('material', 'refinamento'))
     editar.add_argument('--motivo', required=True)
     sub.choices['estudo-revisar'].add_argument('--sha256', required=True)
+    sub.choices['estudo-revisar'].add_argument('--plano-sha256', required=True)
     decidir = sub.choices['estudo-decidir']
     decidir.add_argument('--arquivo', required=True, type=Path)
     decidir.add_argument('--evidencia', required=True, type=Path)
@@ -411,7 +425,7 @@ def dados_cli(args, anexos=None):
     if args.acao == 'estudo-editar':
         return {'envelope': ler_json(args.arquivo), 'natureza': args.natureza, 'motivo': args.motivo}
     if args.acao == 'estudo-revisar':
-        return {'sha256': args.sha256}
+        return {'sha256': args.sha256, 'plano_sha256': args.plano_sha256}
     decisao = ler_json(args.arquivo)
     validar_decisao(decisao)
     exigir(decisao['estudo'] == args.estudo, 'Decisão pertence a outro estudo.')
@@ -465,6 +479,9 @@ def relatorio(codigo, registro, missoes):
             f"- Impacto: {pergunta['impacto']}",
             f"- Resposta preliminar: {pergunta['resposta_preliminar'] or 'Em aberto.'}", '',
         ])
+        disposicao = pacote.get('disposicoes', {}).get(pergunta['id'])
+        if disposicao:
+            linhas.extend([f"- Disposição: {disposicao['tipo']} · {disposicao['motivo']}", ''])
     linhas.extend(['## Decisão e dependências', ''])
     decisao = registro['decisao']
     if decisao:

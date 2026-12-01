@@ -119,7 +119,8 @@ def liberar_analise(missoes, estudo, missao, evento):
     exigir(estudo['autorizacao'], 'Análise bloqueada. Falta autorização expressa vigente.')
     conferir_metodo(estudo, evento)
     if evento.get('schema', 2) >= 3:
-        vinculo = orq.manifesto_vinculo(missao['estudo'], estudo, missoes)
+        vinculo = orq.manifesto_vinculo(missao['estudo'], estudo, missoes,
+                                       estrito=evento.get('schema', 2) >= 4)
         exigir(vinculo['estado'] == 'vinculado',
                'Análise bloqueada. Autorização sem vínculo vigente com o plano.')
     dependencias_aprovadas(missoes, missao)
@@ -148,7 +149,8 @@ def aplicar_coordenacao(missoes, estudos, evento):
             return
         if acao == 'plano-revisar':
             exigir(evento.get('schema', 2) >= 3, 'Revisão de plano exige schema 3.')
-            orq.revisar_plano(codigo, estudo, missoes, estudos, dados, PERFIS, conferir_vinculo)
+            orq.revisar_plano(codigo, estudo, missoes, estudos, dados, PERFIS, conferir_vinculo,
+                              estrito=evento.get('schema', 2) >= 4)
             return
         prep.esquema(dados, 'schema missoes')
         exigir(type(dados['schema']) is int and dados['schema'] == 1, 'Schema de plano inválido.')
@@ -221,19 +223,32 @@ def aplicar(missoes, estudos, evento, legado=False, retorno_validado=False):
         if evento.get('schema', 2) >= 3:
             codigo = evento['estudo']
             estudo = estudos[codigo]
-            if acao == 'estudo-revisar':
+            estrito = evento['schema'] >= 4
+            if estrito and acao == 'estudo-editar' and dados['natureza'] == 'refinamento':
+                orq.conferir_cobertura(codigo, estudo, missoes)
+            if acao in ('estudo-revisar', 'estudo-decidir') and (
+                    acao == 'estudo-revisar' or dados['decisao'] == 'autorizar'):
                 orq.validar_plano_registrado(codigo, estudo, missoes)
-                estudo['plano_apresentado'] = {
-                    'preparacao_sha256': dados['sha256'],
-                    'plano_sha256': prep.sha(orq.plano_canonico(codigo, missoes)),
-                }
-            if acao == 'estudo-decidir' and dados['decisao'] == 'autorizar':
-                orq.validar_plano_registrado(codigo, estudo, missoes)
-                apresentado = estudo.get('plano_apresentado')
-                exigir(apresentado and apresentado['preparacao_sha256'] == dados['sha256']
-                       and apresentado['plano_sha256'] == dados.get('plano_sha256')
-                       == prep.sha(orq.plano_canonico(codigo, missoes)),
-                       'Autorização exige hash do plano vigente apresentado com a preparação.')
+                plano_sha = prep.sha(orq.plano_canonico(codigo, missoes, estudo if estrito else None))
+                if estrito:
+                    orq.conferir_cobertura(codigo, estudo, missoes)
+                if acao == 'estudo-revisar':
+                    if estrito:
+                        exigir(dados['plano_sha256'] == plano_sha,
+                               'Hash do plano apresentado divergente.')
+                    estudo['plano_apresentado'] = {
+                        'preparacao_sha256': dados['sha256'],
+                        'plano_sha256': plano_sha,
+                        'schema': evento['schema'],
+                    }
+                else:
+                    apresentado = estudo.get('plano_apresentado')
+                    exigir(apresentado and apresentado['preparacao_sha256'] == dados['sha256']
+                           and apresentado['plano_sha256'] == dados.get('plano_sha256') == plano_sha
+                           and (not estrito or apresentado.get('schema') == 4),
+                           'Autorização exige hash do plano vigente apresentado com a preparação.')
+                    if estrito:
+                        estudo['autorizacao']['plano_apresentado_schema'] = 4
         return
     codigo = evento['missao']
     exigir(bool(IDENTIFICADOR.fullmatch(codigo)), 'ID de missão inválido.')
@@ -366,7 +381,7 @@ def carregar(conexao):
         data = datetime.fromisoformat(evento['data'])
         exigir(data.utcoffset() == timezone.utc.utcoffset(data), 'Data do evento deve estar em UTC.')
         versao = evento.get('schema', 1)
-        exigir(type(versao) is int and schema_atual <= versao <= 3,
+        exigir(type(versao) is int and schema_atual <= versao <= 4,
                'Schema de evento inválido ou regressivo.')
         if versao == 1:
             exigir(evento['acao'] not in (*prep.ACOES, *orq.ACOES_ESTUDO, *orq.ACOES_MISSAO, 'iniciar')
@@ -419,7 +434,7 @@ def operar(banco, acao, evento=None, estudo=None, formato='markdown', *,
         missoes, estudos, eventos = carregar(conexao)
         if evento:
             exigir(evento['acao'] == acao, 'A ação deve coincidir com o evento.')
-            exigir(evento['schema'] == 3, 'Novas operações exigem o schema de eventos atual.')
+            exigir(evento['schema'] == 4, 'Novas operações exigem o schema de eventos atual.')
             exigir(not any(e['id'] == evento['id'] for e in eventos), 'ID de evento duplicado.')
             missao = missoes.get(evento.get('missao'), {})
             if acao in ('iniciar', 'despachar', 'receber', 'estudo-migrar') or (
@@ -471,7 +486,7 @@ def operar(banco, acao, evento=None, estudo=None, formato='markdown', *,
             pacote = missao['despacho']
             if acao == 'despacho-atual':
                 estudo_despacho, aprovado = despacho_liberado(
-                    missoes, estudos, missao, {'schema': 3, **referencia_vigente(estudos[missao['estudo']])})
+                    missoes, estudos, missao, {'schema': 4, **referencia_vigente(estudos[missao['estudo']])})
                 conferir_dependencias_custodiadas(conexao, missoes, missao)
                 conferir_prova_autorizacao(conexao, estudo_despacho)
                 exigir(pacote['autorizacao'] == aprovado
@@ -484,7 +499,7 @@ def operar(banco, acao, evento=None, estudo=None, formato='markdown', *,
             exigir(estudo in estudos, 'Estudo desconhecido.')
             vinculo = orq.manifesto_vinculo(estudo, estudos[estudo], missoes)
             if acao == 'plano-exportar':
-                return {'plano': orq.plano_canonico(estudo, missoes), 'vinculo': vinculo}
+                return {'plano': orq.plano_canonico(estudo, missoes, estudos[estudo]), 'vinculo': vinculo}
             return vinculo
         if acao in ('planejar', 'plano'):
             exigir(estudo in estudos, 'Estudo desconhecido.')
@@ -614,7 +629,7 @@ def main():
                 anexos = {dados['sha256']: conteudo}
             evento = {
                 'acao': args.acao, 'missao': args.missao, 'ator': prep.identidade(args.ator),
-                'schema': 3,
+                'schema': 4,
                 'id': uuid4().hex, 'data': datetime.now(timezone.utc).isoformat(), 'dados': dados,
             }
             if args.acao == 'entregar':
@@ -626,13 +641,13 @@ def main():
                 dados = prep.ler_json(args.arquivo)
             elif args.acao == 'receber':
                 dados, anexos = orq.ler_retorno(args.arquivo, args.pacote)
-            evento = {'acao': args.acao, chave: getattr(args, chave), 'schema': 3,
+            evento = {'acao': args.acao, chave: getattr(args, chave), 'schema': 4,
                       'ator': prep.identidade(args.ator), 'id': uuid4().hex,
                       'data': datetime.now(timezone.utc).isoformat(), 'dados': dados}
         elif args.acao in prep.ACOES:
             anexos = {}
             evento = {'acao': args.acao, 'estudo': args.estudo, 'ator': prep.identidade(args.ator),
-                      'schema': 3, 'id': uuid4().hex, 'data': datetime.now(timezone.utc).isoformat(),
+                      'schema': 4, 'id': uuid4().hex, 'data': datetime.now(timezone.utc).isoformat(),
                       'dados': prep.dados_cli(args, anexos)}
             if args.acao == 'estudo-decidir':
                 evento['prova_custodiada'] = evento['dados']['evidencia_sha256']

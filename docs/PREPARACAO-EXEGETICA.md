@@ -9,7 +9,7 @@ Use o [método homologado](../metodo/METODO.md) e a [continuidade operacional](.
 3. O pesquisador lê o pacote final e envia uma declaração expressa que identifique a revisão e o SHA-256 mostrados. Pode fazê-lo no iPad, no mesmo registro onde recebeu o Markdown. A linha abaixo ilustra a forma, com dados fictícios. Para iniciar a investigação real, o próprio pesquisador deve confirmar a declaração com o identificador exato do pacote real.
 
    ```text
-   AUTORIZO O INÍCIO OU A RETOMADA | Pesquisador Fictício | ESTUDO-DEMO | revisão 2 | SHA-256 HASH_REAL_DO_PACOTE
+   AUTORIZO O INÍCIO OU A RETOMADA | Pesquisador Fictício | ESTUDO-DEMO | revisão 2 | SHA-256 HASH_REAL_DO_PACOTE | PLANO SHA-256 HASH_REAL_DO_PLANO
    ```
 
 4. O operador confere a autoria declarada e a origem da mensagem. Guarda a evidência recebida em UTF-8 e fornece seu localizador. O programa exige a linha de declaração no arquivo e registra o hash dos bytes conferidos, o pesquisador declarado, o operador e a data UTC. Uma resposta `continue`, silêncio ou confirmação do agente não autoriza início. Para pedir ajustes, a linha começa com `SOLICITO AJUSTES ANTES DA AUTORIZAÇÃO`, com os mesmos campos. O operador envia nova versão para revisão após os ajustes.
@@ -39,10 +39,10 @@ python missoes.py --banco "$BANCO" estudo-editar ESTUDO-DEMO \
   --ator operador --arquivo ../revisao.json --natureza material \
   --motivo 'Registra o ajuste de redação e prioridade solicitado'
 python missoes.py --banco "$BANCO" estudo-revisar ESTUDO-DEMO \
-  --ator operador --sha256 HASH_DA_VERSAO_ATUAL
+  --ator operador --sha256 HASH_DA_VERSAO_ATUAL --plano-sha256 HASH_REAL_DO_PLANO
 ```
 
-Depois de receber a decisão, o operador prepara o JSON de importação. Preencha revisão, hash, nome e localizador com os dados da autorização recebida. O arquivo da evidência é fornecido separadamente. Use um localizador verificável pelo custodiante.
+Exporte o plano canônico com `plano-exportar` e apresente os dois hashes conforme a [revisão transacional de planos](REVISAO-DE-PLANOS.md). Depois de receber a decisão, o operador prepara o JSON de importação. Preencha revisão, hash, nome e localizador com os dados da autorização recebida. O arquivo da evidência é fornecido separadamente. Use um localizador verificável pelo custodiante.
 
 ```json
 {
@@ -51,6 +51,7 @@ Depois de receber a decisão, o operador prepara o JSON de importação. Preench
   "pesquisador": "Pesquisador Fictício",
   "revisao": 2,
   "sha256": "HASH_REAL_DO_PACOTE",
+  "plano_sha256": "HASH_REAL_DO_PLANO",
   "decisao": "autorizar",
   "localizador": "registro-autorizado/decisao"
 }

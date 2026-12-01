@@ -28,8 +28,8 @@ class RevisaoPlanoTest(unittest.TestCase):
         modelo = proposta['pacote']['perguntas'][1]
         proposta['pacote']['perguntas'].append(dict(modelo, id='Q-NOVA', prioridade='Decisiva'))
         self.f.editar(proposta)
-        self.f.revisao(self.f.pacote())
-        self.assertEqual(self.f.cli('verificar'), {'missoes': 3, 'eventos': 5})
+        self.f.revisao(self.f.pacote(), erro='Perguntas ativas sem cobertura ou disposição: Q-NOVA')
+        self.assertEqual(self.f.cli('verificar'), {'missoes': 3, 'eventos': 4})
 
     def exportar(self):
         retorno = self.f.cli('plano-exportar', self.f.codigo)
@@ -47,7 +47,7 @@ class RevisaoPlanoTest(unittest.TestCase):
         return self.f.cli('plano-revisar', estudo or self.f.codigo, '--ator', 'coord',
                           '--arquivo', arquivo, erro=erro)
 
-    def test_cinco_eventos_divergencia_reconciliacao_e_custodia(self):
+    def test_divergencia_reconciliacao_e_custodia(self):
         antes = self.exportar()
         self.assertNotIn('Q-NOVA', next(m for m in antes['plano']['missoes']
                                         if m['id'] == self.b)['perguntas'])
@@ -71,7 +71,7 @@ class RevisaoPlanoTest(unittest.TestCase):
         self.f.cli('custodia-restaurar', copia, '--eventos', marco['eventos'],
                    '--sha256', marco['sha256'], '--ultimo-evento', marco['ultimo_evento'])
         self.assertEqual(self.exportar(), conferido)
-        self.assertEqual(self.f.cli('verificar')['eventos'], 7)
+        self.assertEqual(self.f.cli('verificar')['eventos'], 6)
 
     def test_rollback_com_grafo_completo_e_dependencia_valida(self):
         antes = self.exportar()
@@ -79,7 +79,7 @@ class RevisaoPlanoTest(unittest.TestCase):
                             dict(self.itens[1], escopo='Mudança dependente'))
         self.revisar(dados, 'Ciclo ou autodependência')
         self.assertEqual(self.exportar(), antes)
-        self.assertEqual(self.f.cli('verificar')['eventos'], 5)
+        self.assertEqual(self.f.cli('verificar')["eventos"], 4)
         self.revisar(self.pedido(dict(self.itens[2], dependencias=[self.a])))
         self.assertEqual(self.f.cli('listar')[self.c]['dependencias'], [self.a])
 
@@ -120,12 +120,14 @@ class RevisaoPlanoTest(unittest.TestCase):
                 'plano-revisar', self.f.codigo, '--ator', 'coord', '--arquivo', caminho), (a, b)))
         self.assertEqual(sorted(r.returncode for r in respostas), [0, 1])
         self.assertIn('Preparação obsoleta', next(r.stdout for r in respostas if r.returncode == 1))
-        self.assertEqual(self.f.cli('verificar')['eventos'], 6)
+        self.assertEqual(self.f.cli('verificar')['eventos'], 5)
 
     def test_atribuicao_autorizacao_e_bloqueio_apos_inicio(self):
         self.f.atribuir(self.a, 'CODEX-BIB')
         self.revisar(self.pedido(dict(self.itens[0], perfil='CODEX-AUD')), 'preservar perfil')
+        self.revisar(self.pedido(dict(self.itens[1], perguntas=['P02', 'Q-NOVA'])))
         autorizada = self.f.pacote()
+        self.f.revisao(autorizada)
         hash_anterior = self.exportar()['vinculo']['plano_sha256']
         self.f.decidir(autorizada, plano_sha256='a' * 64, erro='hash do plano vigente')
         self.f.decidir(autorizada)
@@ -147,9 +149,14 @@ class RevisaoPlanoTest(unittest.TestCase):
             for seq, registro in list(conn.execute('SELECT sequencia, registro FROM eventos')):
                 evento = json.loads(registro)
                 evento['schema'] = 2
+                if evento['acao'] == 'estudo-revisar':
+                    evento['dados'].pop('plano_sha256')
                 conn.execute('UPDATE eventos SET registro=? WHERE sequencia=?',
                              (json.dumps(evento), seq))
             ultimo = evento
+            revisar = {**ultimo, 'acao': 'estudo-revisar', 'id': 'revisao-legada',
+                       'dados': {'sha256': self.f.pacote()['sha256']}}
+            conn.execute('INSERT INTO eventos (registro) VALUES (?)', (json.dumps(revisar),))
             dados = {'schema': 1, 'estudo': self.f.codigo, 'pesquisador': 'Pesquisador Fictício',
                      'revisao': 2, 'sha256': self.f.pacote()['sha256'], 'decisao': 'autorizar',
                      'localizador': 'fixture/legado', 'evidencia_sha256': '0' * 64}
@@ -158,7 +165,7 @@ class RevisaoPlanoTest(unittest.TestCase):
             ultimo = {**ultimo, 'acao': 'estudo-decidir', 'id': 'decisao-legada',
                       'dados': dados, 'blob_main': blob}
             conn.execute('INSERT INTO eventos (registro) VALUES (?)', (json.dumps(ultimo),))
-        self.assertEqual(self.exportar()['vinculo']['estado'], 'sem-vinculo')
+        self.assertEqual(self.exportar()['vinculo']['estado'], 'divergente')
         self.f.atribuir(self.a, 'CODEX-BIB')
         self.f.iniciar(self.a, erro='sem vínculo vigente')
         self.f.cli('verificar')
@@ -170,7 +177,9 @@ class RevisaoPlanoTest(unittest.TestCase):
             plano_canonico(self.f.codigo, registros)
 
     def test_adicionar_missao_reabre_revisao_e_invalida_decisao(self):
+        self.revisar(self.pedido(dict(self.itens[1], perguntas=['P02', 'Q-NOVA'])))
         apresentado = self.f.pacote()
+        self.f.revisao(apresentado)
         self.f.planejar(self.f.item_plano('PILOTO-ADICIONAL', dependencias=[self.a]))
         self.assertEqual(self.exportar()['vinculo']['estado'], 'sem-vinculo')
         self.f.decidir(apresentado, erro='versão antiga')
@@ -178,3 +187,24 @@ class RevisaoPlanoTest(unittest.TestCase):
         self.f.criar('PILOTO-DIRETA')
         self.assertEqual(self.exportar()['vinculo']['estado'], 'sem-vinculo')
         self.f.despachar(self.a, erro='Falta autorização')
+
+    def test_cobertura_condicional_e_compare_and_swap_da_apresentacao(self):
+        pacote = self.f.pacote()
+        self.assertEqual(self.exportar()['vinculo']['estado'], 'divergente')
+        base = self.exportar()['vinculo']['plano_sha256']
+        self.revisar(self.pedido(dict(self.itens[1], perguntas=['P02', 'Q-NOVA'])))
+        atual = self.f.pacote()
+        self.f.revisao(atual, plano_sha256=base, erro='Hash do plano apresentado divergente')
+        self.assertNotEqual(atual['sha256'], pacote['sha256'])
+        revisao = self.f.pacote()
+        revisao['pacote']['perguntas'].append(
+            dict(revisao['pacote']['perguntas'][2], id='P50'))
+        disposicoes = revisao['pacote']['disposicoes']
+        disposicoes['P03'] = {'tipo': 'condicional', 'motivo': 'Examinar se afetar a conclusão.'}
+        disposicoes['P50'] = {'tipo': 'condicional', 'motivo': 'Usar se a comparação discriminar alternativas.'}
+        self.f.editar(revisao)
+        apresentado = self.exportar()
+        self.assertEqual(apresentado['plano']['disposicoes']['P50'], disposicoes['P50'])
+        self.assertEqual(apresentado['plano']['disposicoes']['P03'], disposicoes['P03'])
+        self.f.autorizar()
+        self.assertEqual(self.exportar()['vinculo']['estado'], 'vinculado')
