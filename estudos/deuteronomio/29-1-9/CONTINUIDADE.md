@@ -185,3 +185,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## Revisão FEE-RC1-A — 04/12/2026
 - REVISAO-FEE-RC1-A-2026-12-04.md: revisão seletiva, D01–13 preservadas, P38–41 e D14–15, Ez18/36 integrado. Próximo Jr31/32. Cadastro e migração custodiante pendentes; EXE11 não concluído.
+
+## Jr31/32 — continuidade EXE-09
+- EXE-09-Jr31-32-retorno-e-alianca.md e manuscrito: súplica, retorno, reconhecimento, nova aliança e temor perseverante. P38–39 aprofundadas sem encerramento. Próximo checkpoint de integração; migração operacional pendente.
