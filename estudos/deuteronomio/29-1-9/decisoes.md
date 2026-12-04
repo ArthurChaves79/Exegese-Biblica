@@ -19,4 +19,7 @@
 
 | DT29-D13 | Ler o juramento de 29.12 com implicações sancionatórias na advertência de 29.19–21, sem reconstruir rito físico em Moabe | Recorrência de אָלָה; advertência de 29.16–29 | Gn 15 e Jr 34 são paralelos distintos; léxicos e regência pendentes | Moderado-alto para vínculo discursivo |
 
+| DT29-D14 | Distinguir causalidade expressa e inferida; não identificar a causa de Dt29.4 com rebeldia antecedente sem evidência | Dt29.4; Ez20.16,21–26 | Compatibilidade não prova causa | Alto quanto ao limite |
+| DT29-D15 | Distinguir exigência de novo coração e promessa de concessão | Ez18.30–32; 36.26–27 | Não prova capacidade autônoma ou eficácia salvífica da ordem | Alto |
+
 Decisões acima são reconstrução crítica da conversa; **não representam auditoria independente nem consenso acadêmico**. Revisões futuras devem registrar decisão anterior, nova decisão, motivo e dependentes.
