@@ -20,3 +20,5 @@ O manuscrito apresenta somente a exposição textual defensável até aqui. Info
 **Atualização 29/11/2026:** uso voluntário da RC1 não homologada, commit `4e83b00644a19f1e9df134754c71d0f1cfb80ba6`. Comentário 29.2–9 desenvolvido provisoriamente; próxima conferência EXE-08C. Ver [migração](MIGRACAO-RC1-2026-11-29.md) e estado.json para estado atual.
 
 **Vínculo vigente:** RC1 homologada, main `3fdab269bd7b409e2daae8a4d2ad8c2e31fda47e`. A adoção voluntária acima é histórica. Ver EXE-09-Rm11-8-metodo-homologado.md.
+
+**Atualização 04/12/2026:** RC1 + FEE-RC1-A, main `80df5f1d868830f2fbef11fa3b60803b7e090349`; revisão científica diferencial e Ez18/36, próximo Jr31/32. Migração custodiante não executada. Ver REVISAO-FEE-RC1-A-2026-12-04.md.
