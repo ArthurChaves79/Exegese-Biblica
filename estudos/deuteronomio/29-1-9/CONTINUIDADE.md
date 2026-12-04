@@ -182,3 +182,6 @@ Atualizar cadastro `documentos.json` conforme seu esquema real; executar testes,
 
 ## Aprofundamento Ez20
 - EXE-09-aprofundamento-Ez20.md: mesma história, rebeldia das gerações, concessão de instrução, juízo e restauração. Causa de Dt29.4 aberta; VAL06 interno. Próximo Ez18/36.
+
+## Revisão FEE-RC1-A — 04/12/2026
+- REVISAO-FEE-RC1-A-2026-12-04.md: revisão seletiva, D01–13 preservadas, P38–41 e D14–15, Ez18/36 integrado. Próximo Jr31/32. Cadastro e migração custodiante pendentes; EXE11 não concluído.
