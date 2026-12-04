@@ -4,8 +4,8 @@
   "metodo": "metodo/METODO.md",
   "migrado_em": "2026-11-20",
   "origem": "conversa ChatGPT; síntese retrospectiva, não transcrição integral",
-  "etapa_atual": "EXE-09: aprofundamento Ez20",
-  "proxima_etapa": "EXE-09: Ez18.21–32 e Ez36.16–32; Jr31/32",
+  "etapa_atual": "EXE-09: revisão FEE e Ez18/36",
+  "proxima_etapa": "EXE-09: Jr31/32; autorização operacional pendente quando aplicável",
   "etapas": {
     "leitura_inicial": "sintetizada",
     "EXE-01": "parcial",
@@ -36,6 +36,12 @@
     "registro": "MIGRACAO-RC1-2026-11-29.md"
   },
   "metodo_vigente": {
+    "branch": "main",
+    "commit": "80df5f1d868830f2fbef11fa3b60803b7e090349",
+    "estatuto": "RC1 + FEE-RC1-A homologada",
+    "registro": "REVISAO-FEE-RC1-A-2026-12-04.md"
+  },
+  "metodo_anterior": {
     "branch": "main",
     "commit": "3fdab269bd7b409e2daae8a4d2ad8c2e31fda47e",
     "estatuto": "RC1 homologada",
