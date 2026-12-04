@@ -57,4 +57,9 @@
 
 | DT29-P37 | D | Como a finalidade reveladora de 29.6 se relaciona com a não concessão de 29.4 e a exigência de 29.9? | Parcial: Jr24.7 e Ez20 distinguem concessão de receptividade, revelação, rebeldia, juízo e restauração; causalidade específica de 29.4 não demonstrada. |
 
+| DT29-P38 | D | Quais relações causais são expressas e quais apenas inferidas entre rebeldia, não concessão e endurecimento? | Parcial: Dt29.4 não expressa causa; Ez20.16 e 21–26 contextualizam sem universalizar mecanismo. |
+| DT29-P39 | D | Que resposta visam Ez18.31–32 e Dt29.9, e como se distingue da promessa Ez36.26–27? | Parcial: exigência e promessa distintas; efeito da ordem não narrado. |
+| DT29-P40 | R | Quais conclusões sobrevivem à suspensão das hipóteses auxiliares? | Revisão FEE: progressão, não concessão, finalidade e exigência preservadas. |
+| DT29-P41 | R | Qual continuidade redentiva justifica transferir a finalidade de Dt29.9 à igreja? | Aberta para EXE12–14; não garantia irrestrita. |
+
 **Nota de preservação:** este é um registro consolidado, não a transcrição das 35 perguntas iniciais e das questões subsequentes. A lista detalhada continua na conversa de origem e pode ser migrada integralmente em revisão posterior.
