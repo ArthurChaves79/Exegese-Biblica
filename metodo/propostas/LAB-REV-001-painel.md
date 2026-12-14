@@ -1,5 +1,5 @@
 # Painel único de implantação — LAB-REV-001
-Versão 0.3 — 14/12/2026, ciclo 018. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV 5d4d7f5427a10681e411fb2c02b6b2f6ba6dd1d6. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
+Versão 0.4 — 14/12/2026, ciclo 019. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV bc839463a8eaa7f7dbbc77e336527224c18dc821. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
 ## Inventário vigente
 METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; GUIA 0768ee1eb744cd3dc979cbf3d24f43e34a76241c (registro HCM).
 | Família | IDs e função |
@@ -77,3 +77,14 @@ C20 blob 5ac21785f952829c220ba9503962103aaea86fdf e C21 blob 069aab6b080e80ac555
 | M06/P09 | C21 §P09: guia Mt17 recuperado em 04/12, comparação documental com EXE12 | arquivada para novo requisito; eficácia incremental não demonstrada | acesso atual ao guia e ensaio com grupo/M |
 | 19E–G, 06/13E, 13F | C20 pendências, C21 encerramento | proposta histórica preservada, fora do pacote mínimo até problema concreto | fontes/colação/M |
 Correção de alcance: guia indutivo Mt17 não recuperado nos ciclos REV anteriores, mas C21 documenta recuperação histórica de Estudo_Indutivo_Mateus_17_PG.docx, versão1, pp1–3, em biblioteca; não reaberto neste ciclo. Não inferir inexistência nem certificar perda ministerial. P1 indisponível é outro objeto. C21 não demonstra eficácia pedagógica ou ganho semântico exclusivo. M01/P09 arquivamento operacional REV não revoga reserva FEE. Próximo: contraditório H01; 18F permanece candidato focal, não abrir frente paralela. WIP 1.
+
+## Contraditório H01–03 — v0.4, ciclo 019
+Base HERM a505f99dd66a7e9a38636022a27ef2a6d8d782b1. MORI-BASE001 d2c63c1a8c7cc2c16d6882f6ff599ace693d0c01; REV001 c367e8f0909b3db686bde38fb1eff0da1f172a33; VAL003 68c07a88690c5dbea837f580303d381ca796cbef; VAL004 37657d0b3aebd3b12046c35a612f8367fe96971b; PLA001 ed018e712699284f296fac5a086b49e66bf14e79; GUIA EXE09-12 f0183c7b246a5b7b1f6ca18c2aa9664e4d469e81. Confronto documental, não nova exegese ou consulta primária. 
+| Objeção | Resultado e limite |
+|---|---|
+| Plantinga: possibilidade de ensino divino distinto da intenção humana (PLA001, cap12 II, consulta histórica seletiva) | H01 não exclui possibilidade; Kd>Kh não implica Cd=Ch nem Cd≠Ch. Não refutação de Plantinga; teoria positiva de identidade ainda indeterminada. |
+| Jo11.49–52: profecia e cálculo político | VAL003 distingue conteúdo especificado, força, finalidade e voz. Refuta generalização de identidade exaustiva entre todos os agentes, não H01 restrita à composição. Não prova identidade dentro da composição. |
+| Os11.1/Mt2.15: Israel e Jesus | VAL004 distingue dois atos, mudança de referente e cumprimento afirmado. H01 compatível, insuficiente para explicar mecanismo; H02 requer nexo demonstrado, H03 distingue autoridade da afirmação e reconstrução. Tipologia preferencial no registro, não adjudicação definitiva. |
+| 1Pe1/Dn12 | REV001 registra apoio à limitação cognitiva, não prova igualdade de conteúdo; não contar como confirmações independentes. |
+| Finitude em Bavinck | ONT002/005–009: conhecimento verdadeiro não exaustivo é fundamento compatível, não dedução suficiente de teoria da inspiração. |
+RC1 §1, EXE09 e Guia vigente (blob 0768ee1eb744cd3dc979cbf3d24f43e34a76241c, parágrafos MORI-REV001 e VAN007) já contêm as distinções e os dois casos. Estado REV: H01–03 arquivadas **para novo patch**, preservadas como hipóteses teóricas abertas e controles já incorporados; ONT001–009 preservadas como patrimônio, não homologação integral. Custo de nova matriz M, ganho exclusivo não demonstrado; não executar A/B redundante sem falha específica. Reabrir se nexo controverso não adjudicável pelos controles atuais ou evidência primária discriminar teorias. Próximo: reserva 18F, rastreabilidade da tradução inicial/final em Mt17, antes de delimitar pacote mínimo. WIP1.
