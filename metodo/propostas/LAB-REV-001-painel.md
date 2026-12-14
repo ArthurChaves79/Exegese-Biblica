@@ -1,5 +1,5 @@
 # Painel único de implantação — LAB-REV-001
-Versão 0.4 — 14/12/2026, ciclo 019. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV bc839463a8eaa7f7dbbc77e336527224c18dc821. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
+Versão 0.5 — 14/12/2026, ciclo 020. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV be52127117773a6e1923bb3cecdf291300267347. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
 ## Inventário vigente
 METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; GUIA 0768ee1eb744cd3dc979cbf3d24f43e34a76241c (registro HCM).
 | Família | IDs e função |
@@ -88,3 +88,12 @@ Base HERM a505f99dd66a7e9a38636022a27ef2a6d8d782b1. MORI-BASE001 d2c63c1a8c7cc2c
 | 1Pe1/Dn12 | REV001 registra apoio à limitação cognitiva, não prova igualdade de conteúdo; não contar como confirmações independentes. |
 | Finitude em Bavinck | ONT002/005–009: conhecimento verdadeiro não exaustivo é fundamento compatível, não dedução suficiente de teoria da inspiração. |
 RC1 §1, EXE09 e Guia vigente (blob 0768ee1eb744cd3dc979cbf3d24f43e34a76241c, parágrafos MORI-REV001 e VAN007) já contêm as distinções e os dois casos. Estado REV: H01–03 arquivadas **para novo patch**, preservadas como hipóteses teóricas abertas e controles já incorporados; ONT001–009 preservadas como patrimônio, não homologação integral. Custo de nova matriz M, ganho exclusivo não demonstrado; não executar A/B redundante sem falha específica. Reabrir se nexo controverso não adjudicável pelos controles atuais ou evidência primária discriminar teorias. Próximo: reserva 18F, rastreabilidade da tradução inicial/final em Mt17, antes de delimitar pacote mínimo. WIP1.
+
+## Reserva 18F — v0.5, ciclo 020
+Auditoria retrospectiva documental Mt17, main a09c0872429f1926acf7a96ca4154c569f17af67. EXE-03-recuperado.txt blob 2f07ef7fc5d1b413dc83d0aea707e294e99b6ccb, linhas 19/25/66–68/122/152–156; conferência blob 6a57c3dea49d3a60074684421fb01203360f5f10; EXE-02-03-texto-traducao.md 33b7e7fa2c520e40b37e86315df48713ae0ee937; tradução revisada 8a7af4b71432ba885e9376316dafb64dfc3861c6; decisões 39613eb653b57baa62443d28984d12e512343678 D34/D46; perguntas P18/P21/P33; manuscrito 72b1603b7af76c274a308c2f2e0d6a88ea8cf315 linhas 100/106/120/126–130; entrega final Markdown f65ea8edc2cbbd15375d39ab780cc2badb0e1bf6 linhas 107–111/171/175/213/245. 
+| Local | Literal inicial / trabalho histórico / final | Razão recuperada |
+|---|---|---|
+|17 διεστραμμένη| pervertida / perversa / perversa | EXE03 linhas66–68: equivalência idiomática, evitar estreitamento contemporâneo |
+|17 δέ| trabalho histórico sem porém / final com porém | D46 e relatório 28/10: explicitar transição, sem oposição absoluta |
+|18 ὥρα| hora / momento / hora | D46: conservar expressão temporal, sem inferir duração de sessenta minutos ou instantaneidade pelo aoristo |
+Tradução atual propagada ao manuscrito e entrega Markdown. Catálogo: TRADUCAO-ATUAL depende TEXTO-20261028/LING-20261028; TEXTO depende TRADUCAO03; manuscrito depende diretamente TRADUCAO03 e TEXTO, mas não TRADUCAO-ATUAL: lacuna de vínculo direto, não prova de tradução divergente. RC1 EXE03/08C e regra de revisão já exigem justificativa e propagação. Estado 18F: arquivada para novo requisito normativo; reabrir se alteração substantiva sem motivo rastreável. Custo B; eventual ajuste de dependência candidato de engenharia, não alterar cadastro agora. Não autentica consultas históricas de versões, não compara DOCX, não executa Python nem certifica todos os estudos. Próximo: reconciliar candidaturas remanescentes do painel com controles RC1, distinguir auxiliares facultativos de patches necessários, antes de proposta agrupada. WIP1.
