@@ -1,0 +1,49 @@
+# Painel único de implantação — LAB-REV-001
+Versão 0.1 — 14/12/2026, ciclo 016. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV aafdc04f16fe571a83fa1e04f39011d7869076ed. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
+## Inventário vigente
+METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; GUIA 0768ee1eb744cd3dc979cbf3d24f43e34a76241c (registro HCM).
+| Família | IDs e função |
+|---|---|
+| EXE | 01 delimitação; 01B macroestrutura; 02 crítica textual; 03 tradução; 04 sintaxe; 05 discurso; 06 léxico; 07 estrutura; 08 contexto; 08B comentário; 08C conferência verso a verso |
+| EXE | 09 cânon; 09B cosmovisão; 10 história da interpretação; 10B controvérsias; 11 síntese; 11B/C trajetórias; 12 teologia bíblica; 12B integração temática; 13 sistemática; 13B antropologia/ética; 14 aplicação; 15A acervo; 15B entrega |
+| VAL | 01 morfossintaxe; 02 léxico; 03 variantes; 04 debates; 05 literatura; 06 conexões |
+| CTL | 02 curadoria; 03 preservação externa; controle de deriva e checkpoints transversais. CTL01 aparece em registros históricos, não como cabeçalho autônomo vigente; conferir mapeamento operacional antes de declarar divergência. |
+Matriz histórica LAB-MATRIZ-EXE.md na HERM a505f99dd66a7e9a38636022a27ef2a6d8d782b1 usa base anterior dd63947d9aafd9d9c04e801f78dfd832572c3211; não é norma concorrente. Plano mestre e transferência localizados nessa branch, confronto granular pendente. Não presumir divergência substantiva pela diferença de versão.
+## Estado remoto e dependências
+PR #13 FEE corretiva integrada 05/12; #2/4/6/8/11 engenharia integradas; #1 HERM aberta em rascunho. Nenhuma PR REV identificada. FEE homologação main metodo/historico/HOMOLOGACAO-FEE-RC1-A-2026-12-04.md blob bbd0a8e19df761a5db9023df51667af83acd15ee: cinco inserções auxiliares, ressalvas e migração operacional não certificada. HCM f6bb0ca27c8933ea5c4e0314562d48554c7fef41 README blob fffab6799c58f2d93b1e0407b9ae7fc8285ad039, pesquisa não normativa. HERM estado blob 00ee8d1eadd92968aa24c87b2a4e8f26c542f5aa. FEE matriz histórica 153 registros: link no registro de homologação; reconciliação individual pendente, não reabrir itens homologados automaticamente.
+## Matriz de candidaturas REV e famílias históricas
+Estados: proposta, testada, incorporável, rejeitada, arquivada. Estado de implantação separado. Custos qualitativos estimados (B baixo, M médio, A alto), não medidos. Ciclos remetem ao diário com SHAs e limites.
+| ID/origem | Evidência e destino | Estado | Dependência/custo | Decisão |
+|---|---|---|---|---|
+| AEUC HERM | C1–2, três casos, EXE05/11 | arquivada | falha específica/M | sem ganho exclusivo; auxiliar disponível |
+| C6 centros nervosos / REV-MT17-01 | C3–4, A/B 370/369 palavras, EXE11/14/15B | testada | manuscrito/B | sem ganho exclusivo; não impor ficha |
+| HCM | C5, Mt15/Mc7 fontes desiguais, EXE06/08/09/11/12 | proposta | corpus igual/M | manter pesquisa existente; não duplicar |
+| F5/F9/E6 V1/V2 | C6–8, 1Jo F02, EXE15B/VAL | proposta | isolamento/M | teste pré-registrado não executado; opção operacional |
+| UCM cobertura | C9–10, EXE02/06/08 | proposta | reconciliar escalas históricas/B | não recodificar UCM nem criar catálogo |
+| Ciampa | C11, EXE02 | incorporável | edição/legenda/B | consulta auxiliar facultativa, não aparato atualizado |
+| Gingrich/Gusso | C10, EXE06/04 | proposta | cobertura/OCR/B | triagem, não substituto especializado |
+| F0 mapa de páginas | C12–14, §4/continuidade | proposta | cotejo visual/M | opcional, sem página inventada |
+| F2/E4 fichas por perguntas | C12, §3–4/EXE06/11 | proposta | vínculos existentes/B | adaptar sem matriz cartesiana |
+| F3 matriz de alternativas | C12, §3/EXE10B | incorporável | alternativas reais/B | uso facultativo já permitido |
+| Recortes múltiplos | C13–14, BDAG real, JS 6/6 | testada | Python e compatibilidade/M | candidato engenharia, não implantação |
+| F8 guia derivado | C3–4, EXE14/15B | testada | base identificada/B | preservar limites; sem eficácia pedagógica demonstrada |
+| C10 exposição cristocêntrica | C15, Mt17 §3.1, EXE09/12/14/15B | incorporável | finalidade ministerial/B | estudo intermediário facultativo, não novo EXE |
+| Regras rígidas protocolo | C12/15, §1/3/4 | rejeitada | nenhuma/B | sem extensão fixa, escolha forçada, veto confessional, centro imposto, supressão de limites ou condição caída/união universal |
+| H01–03 / ONT001–009 | matriz HERM C67, fundamentos/EXE05/09/11/12/13 | proposta | contraditório/M | distinções já presentes; teoria dupla autoria aberta |
+| DOO001–007/H05 | matriz HERM C67, EXE06/07/08/09B/11/13B/14 | proposta | cotejo RC1/B | estrutura/direção, não checklist modal |
+| VTI001–008/PE01–04 | matriz HERM C67, fundamentos/VAL04–05 | proposta | cotejo RC1/B | antítese/graça comum, sem falácia genética |
+| PLA001–002 | matriz HERM C67, §3/VAL | proposta | cotejo RC1/B | objeção/sustentação, sem quantificação arbitrária |
+| LEW001–010/MORI PL01–04 | matriz HERM C67, EXE01B/05/07/08B/11/14/15B | proposta | cotejo RC1/B | particularidade narrativa |
+| FRA001–005 | matriz HERM C67, fundamentos/EXE08/09B/12/13B/14 | proposta | cotejo RC1/B | perspectivas não módulos |
+| VAN001–008/OSB001–006 | matriz HERM, EXE04/05/06/07/09/11/14 | proposta | fontes seletivas/M | intenção pública, sentido/referência |
+| GRK001–007/SEM001–004 | C9, EXE02–07 | proposta | cobertura desigual/M | instrumentos seletivos, sem leitura integral presumida |
+| MORI EXP001–004 | C1, matriz HERM | arquivada | problema novo/M | ganhos editoriais, sem exclusividade |
+| FEE-RC1-A | homologação 04/12, PR13 | incorporável | migração ambiente/M | já integrado; não reapresentar cinco inserções |
+| FEE reservas M01/P06, M06/P09, 18F, 19A/D, 13F e demais | homologação 04/12 | proposta | matriz 153 e fontes/M | reconciliar sem presumir cancelamento |
+| EXE-ENG001–005 | PR2/4/6/8/11, docs/AUDITORIA-EXE-ENG-00*.md | incorporável | ambiente/M | já integrados; testes não reexecutados nesta rodada |
+Matriz inicial por famílias; não certifica inventário individual de todas as 153 entradas FEE nem todos os UCM. Desdobrar somente itens ainda decisórios, preservando referência ao inventário histórico.
+## Estudos e infraestrutura
+Mt17: C2–4, lacuna de vigência EXE03/EXE11; guia histórico não recuperado, hipótese de transferência não comprovada; ensaio nulo exploratório. 1Jo branch c3422ab6c55e5238676cbc03704f95b748a0849f: C6–8, perda relativa de ênfase R36 e discrepância grega R36/R03; errata futura sem alterar estudo. Hb2 e Dt8: C5–7, originais inequívocos não recuperados, bloqueio local; Dt29 não substitui Dt8.
+Acervo: README main blob 0e0b98e1646c6920f1252725c210154e1cde8102, Python 3.10+/SQLite FTS5 reconstruível; exegese.py, continuidade.py, missoes.py, preparacao.py, orquestracao.py, tests, docs/MISSOES.md, ORQUESTRACAO.md, CONTINUIDADE-DOCUMENTAL.md localizados. C13–14: 81 registros, contrato continuidade/2, sem teste Python novo. RAG vetorial, interface de acompanhamento, banco operacional e sincronização Logos/OneDrive não verificados; não pressupor implantação. Original protocolo externo hash c49286732a4dca78c7a41a85442082a9d2408a3bc1323aef6841bc72907c48b6 conforme C12/15, não custodiado na branch nem reaberto nesta rodada.
+## Fechamento e fila
+WIP 1: painel e reconciliação histórica. Próximo: conferir plano mestre/transferência, matriz FEE 153 e estados finais HERM, identificar deltas efetivos frente RC1; depois contraditório H01 já previsto C15. Não repetir AEUC ou retrospectiva sem evidência nova. Pacote agrupado ainda não pronto: falta reconciliação granular, decisão H01, delimitação de patch mínimo e testes reais de integração se houver patch. Bloqueios locais Hb2/Dt8, isolamento V1/V2 e ambiente Python; não bloqueiam consolidação. Sem pedido de homologação agora. Nenhuma alteração normativa, main, FEE ou estudo.
