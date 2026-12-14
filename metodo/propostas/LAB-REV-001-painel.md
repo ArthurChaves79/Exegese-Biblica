@@ -1,5 +1,5 @@
 # Painel único de implantação — LAB-REV-001
-Versão 0.1 — 14/12/2026, ciclo 016. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV aafdc04f16fe571a83fa1e04f39011d7869076ed. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
+Versão 0.2 — 14/12/2026, ciclo 017. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV 0b646608502b19813e61075cd5236797090075e1. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
 ## Inventário vigente
 METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; GUIA 0768ee1eb744cd3dc979cbf3d24f43e34a76241c (registro HCM).
 | Família | IDs e função |
@@ -47,3 +47,19 @@ Mt17: C2–4, lacuna de vigência EXE03/EXE11; guia histórico não recuperado, 
 Acervo: README main blob 0e0b98e1646c6920f1252725c210154e1cde8102, Python 3.10+/SQLite FTS5 reconstruível; exegese.py, continuidade.py, missoes.py, preparacao.py, orquestracao.py, tests, docs/MISSOES.md, ORQUESTRACAO.md, CONTINUIDADE-DOCUMENTAL.md localizados. C13–14: 81 registros, contrato continuidade/2, sem teste Python novo. RAG vetorial, interface de acompanhamento, banco operacional e sincronização Logos/OneDrive não verificados; não pressupor implantação. Original protocolo externo hash c49286732a4dca78c7a41a85442082a9d2408a3bc1323aef6841bc72907c48b6 conforme C12/15, não custodiado na branch nem reaberto nesta rodada.
 ## Fechamento e fila
 WIP 1: painel e reconciliação histórica. Próximo: conferir plano mestre/transferência, matriz FEE 153 e estados finais HERM, identificar deltas efetivos frente RC1; depois contraditório H01 já previsto C15. Não repetir AEUC ou retrospectiva sem evidência nova. Pacote agrupado ainda não pronto: falta reconciliação granular, decisão H01, delimitação de patch mínimo e testes reais de integração se houver patch. Bloqueios locais Hb2/Dt8, isolamento V1/V2 e ambiente Python; não bloqueiam consolidação. Sem pedido de homologação agora. Nenhuma alteração normativa, main, FEE ou estudo.
+
+## Reconciliação histórica — v0.2, ciclo 017
+Plano mestre blob 4d713b3518382430daf0e362dad8a00f7f028a70 e transferência blob 2342b228f9d3aabd4f300a7178ebc69d3555dd73, HERM a505f99dd66a7e9a38636022a27ef2a6d8d782b1, relidos. Plano P01–08 é carteira de pesquisa, não etapas EXE; rotação histórica não substitui prioridade REV. Transferência C069 exige snapshot, deltas, regressão, aprovação e migração; RC1 e FEE já publicados, não repetir transferência integral. Matriz EXE blob 42bc32eb6e19fa01a66c0bf258eb9fbf19ef9a61: cinco guias históricos, 66 UCM até C090; preservar como patrimônio, não cinco novos módulos. Guia vigente blob 0768ee1eb744cd3dc979cbf3d24f43e34a76241c. Divergência de estado: plano C065/066 e matriz C090 precedem homologação RC1/FEE; não tratar candidatos históricos como pendências normativas automáticas. CTL01 continua sem equivalência autônoma demonstrada.
+FEE: [matriz original C14](https://github.com/ArthurChaves79/Exegese-Biblica/blob/acf33c957b187fd0030d2386e2fbc8db06d61c88/metodo/propostas/LAB-HERM-FEE-001-CICLO-14.md), blob ef0050847b8ee0d8ef6e95015515855659325a0b, 153 linhas de registros, 153 IDs únicos; 49 marcados E* (reserva), 16 D (exemplo), sobreposição permitida. Contagem por família: P07=18, P01=40, P03=20, P02=28, P04=16, P05=19, P06=9, P09=7, P08=3. Classificação histórica B/C não é homologação. Inventário granular recuperado por referência imutável, não duplicado; ainda não cotejados todos os registros de origem. Decisão por família, provisória, custo qualitativo:
+| Família | Destino | Estado REV / decisão | Dependência/custo |
+|---|---|---|---|
+| P01 gênero | EXE01B/05/07/11 | incorporável: exemplo de nove gêneros já integrado; não universalizar | reservas E*, B |
+| P02 normatividade | EXE09/12/14 | incorporável: Dt25/1Co9 já integrado; demais controvérsias abertas | 06/13E focais, M |
+| P03 inferência | EXE08/10B/VAL06 | incorporável: suspensão genética Mt17 já integrada; sem nova norma | P1 indisponível, M |
+| P04 cânon | EXE09/11/12/12B | proposta: exemplo existente, H01 contraditório; não reapresentar P04 como novidade | H01, M |
+| P05 causalidade | EXE09B/13B/14 | incorporável: exemplo Ef4/Jó/Sl88 integrado; demais reservas abertas | 19A/D, M |
+| P06 bibliografia | EXE10/10B/VAL05/CTL03 | proposta: M01/P06 reservado; não duplicar catálogo | continuidade, M |
+| P07 epistemologia | fundamentos/Guia1/4 | arquivada para nova alteração: bibliografia preservada, controvérsias não resolvidas | reabrir por problema, B |
+| P08 tradução | EXE02–04/VAL01/03 | proposta: exemplo escopo/aspecto Ef4 integrado, delta 18F pendente | texto/aparato, M |
+| P09 pedagogia | EXE14/15B | proposta: M06/P09 reservado, sem eficácia certificada | finalidade ministerial, M |
+Não cancelar testes C14; não inferir que todos os IDs de família incorporável foram homologados. Cinco inserções apenas conforme homologação 04/12. Próximo: cotejar C20/21 e reservas específicas, depois H01. WIP 1.
