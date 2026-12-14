@@ -1,5 +1,5 @@
 # Painel único de implantação — LAB-REV-001
-Versão 0.2 — 14/12/2026, ciclo 017. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV 0b646608502b19813e61075cd5236797090075e1. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
+Versão 0.3 — 14/12/2026, ciclo 018. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV 5d4d7f5427a10681e411fb2c02b6b2f6ba6dd1d6. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
 ## Inventário vigente
 METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; GUIA 0768ee1eb744cd3dc979cbf3d24f43e34a76241c (registro HCM).
 | Família | IDs e função |
@@ -63,3 +63,17 @@ FEE: [matriz original C14](https://github.com/ArthurChaves79/Exegese-Biblica/blo
 | P08 tradução | EXE02–04/VAL01/03 | proposta: exemplo escopo/aspecto Ef4 integrado, delta 18F pendente | texto/aparato, M |
 | P09 pedagogia | EXE14/15B | proposta: M06/P09 reservado, sem eficácia certificada | finalidade ministerial, M |
 Não cancelar testes C14; não inferir que todos os IDs de família incorporável foram homologados. Cinco inserções apenas conforme homologação 04/12. Próximo: cotejar C20/21 e reservas específicas, depois H01. WIP 1.
+
+## Reconciliação FEE — v0.3, ciclo 018
+C20 blob 5ac21785f952829c220ba9503962103aaea86fdf e C21 blob 069aab6b080e80ac5557944fe5cfc72b73c36798 relidos pelos commits imutáveis da homologação. Guia main blob 0768ee1eb744cd3dc979cbf3d24f43e34a76241c consultado. Decisões REV sobre novas alterações, sem cancelar reservas históricas:
+| Minuta/reserva | Evidência e módulo | Estado / decisão | Dependência/custo |
+|---|---|---|---|
+| M01/P06 | C21 §P06; EXE10/VAL05 já exigem contribuição e limites | arquivada para novo formulário; reabrir se falha concreta de rastreio | comparação controlada ausente/M |
+| M02/18F | C20 M02; C21 parecer; EXE02–04 | proposta: delta tradução inicial/final, avaliar com registros existentes antes de patch | texto/aparato/M |
+| M03 | C21 parecer; EXE01B/05/07/11 | incorporável já integrado, sem novo patch | colação por gênero não certificada/B |
+| M04 | C21 parecer; EXE09/12/VAL06 | incorporável já integrado; H01 separado | contraditório H01/M |
+| M05 | C21 parecer; EXE13B | incorporável já integrado; 19A/D permanecem abertas | análise causal/sintática/M |
+| M06/P02 | C21 parecer; EXE14 | incorporável já integrado, sem resolver renovação explícita/equidade | questão específica/M |
+| M06/P09 | C21 §P09: guia Mt17 recuperado em 04/12, comparação documental com EXE12 | arquivada para novo requisito; eficácia incremental não demonstrada | acesso atual ao guia e ensaio com grupo/M |
+| 19E–G, 06/13E, 13F | C20 pendências, C21 encerramento | proposta histórica preservada, fora do pacote mínimo até problema concreto | fontes/colação/M |
+Correção de alcance: guia indutivo Mt17 não recuperado nos ciclos REV anteriores, mas C21 documenta recuperação histórica de Estudo_Indutivo_Mateus_17_PG.docx, versão1, pp1–3, em biblioteca; não reaberto neste ciclo. Não inferir inexistência nem certificar perda ministerial. P1 indisponível é outro objeto. C21 não demonstra eficácia pedagógica ou ganho semântico exclusivo. M01/P09 arquivamento operacional REV não revoga reserva FEE. Próximo: contraditório H01; 18F permanece candidato focal, não abrir frente paralela. WIP 1.
