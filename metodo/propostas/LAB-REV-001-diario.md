@@ -114,3 +114,7 @@ Recuperação: mandato e AGENTS relidos, norma metodo/METODO.md localizada após
 
 ## Ciclo 021 — 15/12/2026
 Main a09c0872429f1926acf7a96ca4154c569f17af67; REV inicial b157e6dbb9fdeb628106b305c3482989c0857f80. Mandato, AGENTS, norma, Guia, painel e diário consultados; PR #1 HERM única aberta. Painel v0.6 publicado, blob d2ab2a20f959cfc4b14ce784b7a4f8aa4c4d0304, conteúdo relido e comparado integralmente. Reconciliação documental das linhas H01–03/ONT e reservas FEE C18–20, descrição do guia Mt17 e fila corrente; sem nova deliberação teórica. Histórico preservado. Cotejo granular das demais famílias ainda pendente. Nenhum teste de software novo; nenhuma alteração normativa ou estudo. Próximo: delimitar ajuste de engenharia de rastreabilidade e critérios de regressão. WIP1; sem intervenção.
+
+
+## Ciclo 022 — 16/12/2026
+Main a09c0872429f1926acf7a96ca4154c569f17af67; REV inicial 5579ace57232118a0246f7abacec8025067f6ba1; mandato, AGENTS, RC1, Guia, painel e diário relidos; PR #1 única aberta. Painel v0.7 commit 40028c7339f99c82506dcb2f584e4e445d321fca, blob e1c39c9e526a002ed83c1728e41a1de06638ade0, relido integralmente. Cadastro raiz localizado; fecho reverso TRADUCAO-ATUAL calculado em JS, sem dependentes. Recorte duplicado rejeitado explicitamente no Python por inspeção. Missão A/B delimitada, sem despacho, teste Python, patch ou alteração normativa. Próximo cotejo auxiliar; WIP1, sem intervenção.
