@@ -1,5 +1,5 @@
 # Painel único de implantação — LAB-REV-001
-Versão 0.7 — 16/12/2026, ciclo 022. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV 5579ace57232118a0246f7abacec8025067f6ba1. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
+Versão 0.8 — 17/12/2026, ciclo 023. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV 1dc05b97d68d45ae04bfd1c6424e19ba94b94424. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
 ## Inventário vigente
 METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; GUIA 0768ee1eb744cd3dc979cbf3d24f43e34a76241c (registro HCM).
 | Família | IDs e função |
@@ -30,11 +30,11 @@ Estados: proposta, testada, incorporável, rejeitada, arquivada. Estado de impla
 | C10 exposição cristocêntrica | C15, Mt17 §3.1, EXE09/12/14/15B | incorporável | finalidade ministerial/B | estudo intermediário facultativo, não novo EXE |
 | Regras rígidas protocolo | C12/15, §1/3/4 | rejeitada | nenhuma/B | sem extensão fixa, escolha forçada, veto confessional, centro imposto, supressão de limites ou condição caída/união universal |
 | H01–03 / ONT001–009 | C19, fundamentos/EXE05/09/11/12/13 | arquivada | problema discriminante/M | sem novo patch; teoria aberta, patrimônio preservado |
-| DOO001–007/H05 | matriz HERM C67, EXE06/07/08/09B/11/13B/14 | proposta | cotejo RC1/B | estrutura/direção, não checklist modal |
-| VTI001–008/PE01–04 | matriz HERM C67, fundamentos/VAL04–05 | proposta | cotejo RC1/B | antítese/graça comum, sem falácia genética |
-| PLA001–002 | matriz HERM C67, §3/VAL | proposta | cotejo RC1/B | objeção/sustentação, sem quantificação arbitrária |
+| DOO001–007/H05 | matriz HERM C67, EXE06/07/08/09B/11/13B/14 | arquivada | problema discriminante/B | controles já vigentes; não checklist modal |
+| VTI001–008/PE01–04 | matriz HERM C67, fundamentos/VAL04–05 | arquivada | problema discriminante/B | controles já vigentes; sem falácia genética |
+| PLA001–002 | matriz HERM C67, §3/VAL | arquivada | problema discriminante/B | controles já vigentes; sem quantificação arbitrária |
 | LEW001–010/MORI PL01–04 | matriz HERM C67, EXE01B/05/07/08B/11/14/15B | proposta | cotejo RC1/B | particularidade narrativa |
-| FRA001–005 | matriz HERM C67, fundamentos/EXE08/09B/12/13B/14 | proposta | cotejo RC1/B | perspectivas não módulos |
+| FRA001–005 | matriz HERM C67, fundamentos/EXE08/09B/12/13B/14 | arquivada | problema discriminante/B | controles já vigentes; perspectivas não módulos |
 | VAN001–008/OSB001–006 | matriz HERM, EXE04/05/06/07/09/11/14 | proposta | fontes seletivas/M | intenção pública, sentido/referência |
 | GRK001–007/SEM001–004 | C9, EXE02–07 | proposta | cobertura desigual/M | instrumentos seletivos, sem leitura integral presumida |
 | MORI EXP001–004 | C1, matriz HERM | arquivada | problema novo/M | ganhos editoriais, sem exclusividade |
@@ -106,3 +106,14 @@ Atualizadas as linhas H01–03/ONT e reservas FEE conforme decisões documentada
 ## Engenharia mínima — ciclo 022
 Cadastro localizado na raiz documentos.json, blob a4ba0c6948457ddcfceb3946d332f0e2875a72c8, após 404 nos caminhos do estudo. Código continuidade.py blob 35c3585b1baf2e4e83805af94c0001e425bbe37b, linhas 279–303, 344–460: segundo recorte do mesmo ID é explicitamente rejeitado, não sobrescrito. Limitação de representação, não falha silenciosa. Fecho reverso de TRADUCAO-ATUAL calculado em JS sobre cadastro real: somente o próprio ID, sem manuscrito MT1714-21-MANUSCRITO. Lacuna de propagação cadastral, não divergência textual.
 Missão delimitada para engenharia existente/Codex, não despachada: fixar baseline, rodar suite Python antes/depois; reproduzir rejeição dos recortes BDAG-COMPLEMENTO linhas 3 e 41 em plano válido. A: comparar intervalo amplo/pacotes separados com extensão opt-in versionada que preserve continuidade/2 e pacotes legados, chave de recorte distinta do ID documental, referências inequívocas e fecho por documento. Testar duplicata, intervalo inválido, colisão científica, hash, revisão vigente, escopo, diário e autorização false. Não alterar semântica v2 nem acrescentar paginação ou RAG. B: em fixture isolada, acrescentar dependência direta TRADUCAO-ATUAL ao manuscrito, demonstrar impacto antes/depois, ausência de ciclo e de efeitos alheios; não alterar estudo homologado. Registrar comandos, versão Python, saídas, diff e SHAs; suite integral e casos negativos. A testada apenas em JS histórico; B proposta com lacuna de grafo demonstrada. Arquivar A se alternativa sem patch suficiente. Custos M/B estimados. Nenhum teste Python ou patch nesta rodada. Próximo: cotejo dirigido das famílias auxiliares restantes enquanto execução Python pendente. WIP1; sem homologação.
+
+
+## Cotejo auxiliar dirigido — ciclo 023
+Guia vigente main blob 0768ee1eb744cd3dc979cbf3d24f43e34a76241c, linhas 18,27,30,33–42,51,138–161; RC1 blob 1ed60f248b6b0986325c4938f994930ab4da50f3, §1 e EXE09B/10B/13B/14, VAL04–05. Cotejo documental de quatro famílias, não revisão primária nem ensaio de eficácia.
+| Família | Controle existente e decisão REV | Limite/reabertura |
+|---|---|---|
+| DOO001–007/H05 | Guia 30,51,138–149 e RC1 §1/13B distinguem sentido ontológico/semântico, estrutura/direção, modalidade pística e fé salvífica; arquivar novo requisito | reabrir diante de redução demonstrada não corrigível pelos controles; controvérsia ontológica não adjudicada |
+| VTI001–008/PE01–04 | Guia 33–42 e RC1 §1/10B distinguem antítese, graça comum, validade local e fundamentação, necessidade ontológica e suficiência demonstrativa; arquivar novo requisito | reabrir se inferência específica escapar aos controles; controvérsias históricas abertas |
+| PLA001–002 | Guia 27–30 e RC1 §1/VAL distinguem garantia da fé e inferência especializada, objeção à sustentação e falsidade; arquivar novo requisito | não adjudica warrant ou crítica de 1958; reabrir por objeção discriminante |
+| FRA001–005 | Guia 152–161 e RC1 §1/13B/14 já distinguem perspectivas relacionais, modalidades e aplicação; arquivar novo requisito | não impor simetria nem três etapas; reabrir por perda demonstrada |
+Custo B estimado; ganho normativo incremental não identificado no cotejo, não resultado nulo experimental. Arquivamento somente para novo patch REV; patrimônio e hipóteses preservados. Próximo LEW/VAN/OSB e instrumentos GRK/SEM, sem reabrir quatro famílias sem evidência nova. Engenharia C22 permanece pendente de execução real. WIP1.
