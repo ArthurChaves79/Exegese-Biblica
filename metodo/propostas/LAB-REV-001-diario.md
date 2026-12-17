@@ -118,3 +118,7 @@ Main a09c0872429f1926acf7a96ca4154c569f17af67; REV inicial b157e6dbb9fdeb628106b
 
 ## Ciclo 022 — 16/12/2026
 Main a09c0872429f1926acf7a96ca4154c569f17af67; REV inicial 5579ace57232118a0246f7abacec8025067f6ba1; mandato, AGENTS, RC1, Guia, painel e diário relidos; PR #1 única aberta. Painel v0.7 commit 40028c7339f99c82506dcb2f584e4e445d321fca, blob e1c39c9e526a002ed83c1728e41a1de06638ade0, relido integralmente. Cadastro raiz localizado; fecho reverso TRADUCAO-ATUAL calculado em JS, sem dependentes. Recorte duplicado rejeitado explicitamente no Python por inspeção. Missão A/B delimitada, sem despacho, teste Python, patch ou alteração normativa. Próximo cotejo auxiliar; WIP1, sem intervenção.
+
+
+## Ciclo 023 — 17/12/2026
+Main a09c0872429f1926acf7a96ca4154c569f17af67; REV inicial 1dc05b97d68d45ae04bfd1c6424e19ba94b94424; mandato, AGENTS, RC1, Guia, painel e diário recuperados; busca PR aberta retornou HERM. Painel v0.8 commit bbfddc5fb415f01a7ee02b93b71198c55a180935, blob 090a0e1db3893f2b7ca967ebc5df38b5f65ea28d, releitura integral conferida. Cotejo DOO/VTI/PLA/FRA frente RC1 e Guia vigente, quatro famílias arquivadas para novo requisito, sem revogar patrimônio nem resolver controvérsias. Localizadores no painel. Corrigida referência de publicação anterior: diário C22 registra commit 40028c7339f99c82506dcb2f584e4e445d321fca; SHA divulgado anteriormente retornou 422. Nenhuma consulta primária nova, teste Python, patch de engenharia ou alteração normativa. Próximo LEW/VAN/OSB e GRK/SEM. WIP1; sem intervenção.
