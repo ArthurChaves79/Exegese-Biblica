@@ -1,0 +1,68 @@
+# LAB-REV-001 — Parecer final de coordenação (ciclo 027)
+
+**Estado:** parecer consolidado para homologação de encerramento pelo pesquisador. Experimental, documental e não normativo. 21/12/2026. Não constitui nova RC, suplemento do Guia ou auditoria independente. Função LAB-REV-COORD dentro de LAB-COORD, sem nova equipe.
+
+## 1. Objeto, base e decisão proposta
+
+Encerrar operacionalmente o mandato LAB-REV-001 após deliberação agrupada das candidaturas, preservando resultados positivos, nulos, reservas e patrimônio científico. O critério de fechamento não é resolver todas as controvérsias teóricas nem comprovar a eficácia universal de uma metodologia, mas ter evidência proporcional para decidir o que efetivamente exige mudança, o que está suficientemente atendido, e o que não pode ser decidido no corpus disponível.
+
+Base diretamente reconferida:
+- [Mandato original](LAB-REV-001.md), blob c1b7493c68f6a7bc7807f47c18d9aaabcb2cafcc; REV C26 9d2d770c98219378409e452a04fa6ec5de057adc, painel blob eb7ee58058ec12ac8bb0b1c711df21474bbc54d8 e diário 5fe81c85d76bbd43f26c56cd20ea63d676662ddb. Diário contém 26 entradas de ciclo únicas em sequência (001–026), não 26 ensaios.
+- Main 2c6a99dc4ea7abc4f899bccf0969f8cf0ed7cde8, árvore 18fbf4439e097cbc50ad636915c185534feb44af; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; RC1 METODO 1ed60f248b6b0986325c4938f994930ab4da50f3; Guia 0768ee1eb744cd3dc979cbf3d24f43e34a76241c; homologação FEE bbd0a8e19df761a5db9023df51667af83acd15ee. RC1 e FEE intactas. [Painel de evidências](LAB-REV-001-painel.md) e [diário](LAB-REV-001-diario.md) são a trilha detalhada de localizadores, SHAs, contraprovas, custos e dependências, não duplicada aqui.
+- [PR #14](https://github.com/ArthurChaves79/Exegese-Biblica/pull/14) merged no commit Main acima e [CI pós-merge](https://github.com/ArthurChaves79/Exegese-Biblica/actions/runs/50919273370) success, novamente conferidos nesta unidade. C26 registrou 56/56, auditoria e integridade por logs. Coordenação autônoma da implantação exegética conferida pausada (is_enabled=false); não reativada.
+
+**Conclusão central:** no conjunto focal examinado, não se demonstrou ganho científico específico ou insuficiência normativa que justifique acrescentar nova regra, etapa, formulário obrigatório ou reformular RC1/FEE. A melhoria de engenharia B foi demonstrada, expressamente autorizada e incorporada. Há recursos auxiliares úteis, sem estatuto normativo e sem eficácia incremental universal certificada. As falhas documentadas de execução, precisão e transferência são reais, mas não equivalem à insuficiência da norma. Não se conclui que o método seja infalível, que a pesquisa bibliográfica deva cessar ou que hipóteses arquivadas sejam falsas.
+
+## 2. Critério científico e razão da decisão
+
+1. A Escritura tem autoridade normativa; a interpretação, os instrumentos e as inferências humanas permanecem corrigíveis perante a evidência pública. A fundamentação ontológica e epistemológica da RC1 (§1) distingue realidade, sentido comunicativo, forma, força e resposta; a prioridade da revelação não substitui a demonstração do nexo textual. Não transformar a fé confessional em veto lexical, textual ou argumentativo.
+2. Os checkpoints, o controle de deriva e EXE05/08C/11/15B já exigem orientação comunicativa, progressão, retorno ao conjunto, relação evidência–inferência e preservação de limites. RC1 §§3–4/6 exige fontes, alternativas, confiança, exatidão e propagação. Novos instrumentos devem oferecer ganho discriminante, não apenas renomear controles.
+3. No caso Mt17, A/B exploratório C4: 370/369 palavras, seis critérios suficientes em ambos; quatro erros semeados e dois controles limpos classificados internamente (TP4, FP0, FN0, TN2), chave conhecida, sessão/modelo compartilhados, efeito teto possível, sem independência e sem custo medido. O ensaio não demonstrou ganho exclusivo de ficha, equivalência universal ou eficácia pedagógica. Em HCM Mt15/Mc7 (C5), corpus B/C desigual; contribuições referenciais não demonstram causalidade nem lacuna normativa. H01 (C19) permanece teoricamente aberto; objeções a identidade exaustiva não decidem todo o problema da dupla autoria.
+4. Contraprovas relevantes foram mantidas: discrepância real de citação em 1Jo, deriva ministerial e correções efetivas em Hb2, lacuna cadastral em Mt17. Elas justificam cuidados localizados e execução dos controles existentes. A ausência de prova de ganho de um instrumento não é prova de sua inutilidade. A consulta bibliográfica aberta, prevista em LAB-DIRETRIZ-ACERVO-001, deve continuar nas investigações pertinentes; o limiar de mudança normativa não é condição para aquisição de conhecimento.
+
+## 3. Deliberação agrupada sobre as 29 entradas da matriz
+
+Contagem mecânica das linhas da matriz corrente C26: 11 arquivadas, 2 testadas, 7 propostas, 8 incorporáveis, 1 rejeitada; total 29. São entradas de naturezas distintas (algumas agrupam múltiplos IDs), não 29 novos instrumentos, 29 experimentos ou 29 aprovações. Preservar classificação científica histórica; o destino operacional distingue integração, uso facultativo, reserva e arquivamento. Não duplicar as famílias ou reclassificar os 153 registros históricos FEE individualmente por esta contagem.
+
+| Grupo / quantidade | Entradas da matriz | Destino operacional e condição |
+|---|---|---|
+| Integradas anteriormente ou neste mandato (3 de 8 incorporáveis) | FEE-RC1-A; EXE-ENG001–005; rastreabilidade tradutória B | Reconhecer integrações já verificadas; não reaplicar. FEE cinco inserções homologadas, não todas as teses; B somente cadastro/manifesto; EXE-ENG histórico, não certificação de todos os ambientes. |
+| Instrumental facultativo existente (5 de 8 incorporáveis) | Ciampa; F3 matriz de alternativas; C10 exposição cristocêntrica; OSB001–006; GRK001–007/SEM001–004 | Consulta quando pertinente à questão, sob RC1 e Guia vigentes. Ciampa não substitui aparato atualizado; F3 não obriga alternativas artificiais; C10 estudo intermediário ministerial com nexos demonstrados, sem impor tema; OSB/GRK/SEM exigem fonte/edição/alcance. Não há patch de Guia ou norma. |
+| Testadas, sem ganho exclusivo demonstrado (2) | C6 centros nervosos/REV-MT17-01; F8 guia derivado | Encerrar o ensaio exploratório e não tornar obrigatória ficha ou produto. Preservar opções de organização e a distinção entre fidelidade exegética e eficácia pedagógica. Reabrir diante de questão discriminante e desenho adequado. |
+| Reserva, não implantação (7 propostas) | HCM; F5/F9/E6 V1/V2; UCM cobertura; Gingrich/Gusso; F0 mapa de páginas; F2/E4 fichas por perguntas; FEE 19A/D, 13F e demais reservas | HCM permanece na pesquisa existente; V1/V2 somente sob isolamento verificável e fonte apropriada; UCM cobertura não recodifica catálogo; Gingrich/Gusso para triagem/introdução, sem substituir léxico/gramática especializados; F0 com cotejo visual e localizador real; F2/E4 sem matriz cartesiana; reservas FEE dependem de problemas e fontes específicos. Sem execução programada automática ou novo requisito. |
+| Arquivadas para nova intervenção REV (11) | AEUC HERM; recortes múltiplos A; H01–03/ONT001–009; DOO001–007/H05; VTI001–008/PE01–04; PLA001–002; LEW001–010/MORI PL01–04; FRA001–005; VAN001–008; MORI EXP001–004; FEE M01/P06, M06/P09, 18F | Arquivar repetição, não patrimônio ou teorias abertas. Auxiliares já disponíveis pela norma/Guia, resultados nulos preservados. A resolvida por dois pacotes continuidade/2. 18F: razões tradutórias recuperadas e B tratado; não revoga reserva FEE histórica. Reabrir apenas com evidência nova de problema substantivo que justifique o custo. |
+| Rejeitada (1) | Regras rígidas do protocolo externo | Não adotar extensão fixa, eleição forçada de posição, veto confessional, supressão de limites, centro imposto, condição caída ou união universal. Manter fundamentos e controles RC1. |
+
+A homologação deste parecer não converte nenhuma proposta em regra, não altera a classificação das hipóteses auxiliares e não implica aprovação individual das entradas FEE ou UCM. A matriz detalhada C26 preserva estados, ciclos, dependências e custos qualitativos (não medidos).
+
+## 4. Auditorias retrospectivas — resultados delimitados
+
+| Objeto | Evidência decisória | Limite / consequência |
+|---|---|---|
+| Mt17.14–20, C2–4/20 | EXE03 recuperada, EXE11 conserva registro histórico anterior; razões de delta tradutório recuperadas; hipóteses de perda em produto ministerial não demonstradas; ensaio exploratório sem ganho exclusivo. | Guia original do episódio não reaberto em REV, cotejo DOCX não certificado. Não revisar conteúdo homologado nem confundir lacuna de metadados com erro exegético. |
+| Hb2.5–18, C26 | EXE-HB-001 recuperado no Ministério-RAG (head 80565496c136c82fccb3c7b6571010c79b16a4e6, conjunto homologado 270e192b8e3c8f005d3473892a0cb880a5dd6486). Cinco selos SHA-256 iguais; 14/14 linhas de tradução preservadas; 21 achados históricos (18 resolvidos, 3 qualificados), correções R02/R03 de nexo, paralelo, aplicação e atribuição; resposta à deriva documentada. | Pareceres R01 e contagem histórica 134/137 não reconstruídos; sem nova colação primária ou auditoria independente. Revisão posterior Hb2 não avaliada. Não reabrir homologação. |
+| 1Jo2.18–27, C6–8/26 | R36 reconhece menor ênfase positiva relativa; R13/R18 já contêm segurança. Inconsistência grega R36 linha9 (ὑμεῖς δὲ) propagada ao manuscrito §19B linha450; texto-base documentado R03 e manuscrito linha170 trazem καὶ ὑμεῖς. | Errata específica sugerida em duas ocorrências, preservando tradução contrastiva e argumentos; cotejo do texto/aparato primário e autorização específica antes de alterar. Não se declara variante impossível, nem novo sentido. V1/V2 pré-registrado, não executado. |
+| Dt8, C7/26 | Busca focal GitHub/OneDrive não identificou original inequívoco. Relatório em Dt29 não substitui Dt8. | Auditoria de conteúdo indeterminada, não aprovada nem reprovada. Busca operacional encerrada; reabrir mediante original inequívoco. |
+
+Este é fechamento das buscas e revisões focais na evidência recuperável, não certificação universal de estudos. Sem auditoria independente nova. Escalonar a errata somente na missão específica de correção, não condicionar o encerramento REV a uma revisão integral de 1Jo.
+
+## 5. Engenharia e vigência
+
+A: arquivada, alternativa de dois pacotes continuidade/2 preserva recortes e rastreio. B: grafo 81 registros, 1 dependente direto e 14 indiretos, sem ciclos; alcance de avaliação de impacto, não ordem de alterar 15 textos. C25 e C26 verificaram PR #14, head aae5d1e6cb5fc86b944cf2e405188f9fa94fb2ae, SHA-256 cadastro be1163ca3218eaa938549043ccb41c6ecff671c6c84725ae65ba239c4d08cb75, dois arquivos, CI 56/56 pré e pós-merge; main e árvore publicadas idênticas à candidata. Ver [missão originária](LAB-REV-001-missao-engenharia.md) e decisões posteriores C25/26: o estado “preparada, não executada” nesse arquivo é histórico, não vigente.
+
+Não houve migração/sincronização operacional, certificação dos bancos locais, RAG vetorial ou acesso vivo ao Logos. Não declarar implantação ministerial do acervo. Próximos estudos podem prosseguir sob RC1 e Guia FEE vigentes e main identificada, respeitando AGENTS: perguntas reais e hipótese comunicativa revisável, controles proporcionais, fontes identificadas, dependências e acervo atualizados, derivação ministerial a partir da exposição e preservação de limites. Consulta de instrumentos por pertinência, sem percorrer todos os auxiliares a cada estudo. A aplicação não depende de reabrir o laboratório nem de elaborar outro prompt ou pacote normativo.
+
+## 6. Critérios de parada e decisão solicitada
+
+| Entrega do mandato | Estado |
+|---|---|
+| AEUC: corpus verificável e deliberação | Encerrado operacionalmente: três casos documentados, não cinco ensaios controlados; MORI não confundido com AEUC. |
+| Retrospectivas quatro corpora | Encerradas no alcance documental; Dt8 indeterminado; Hb2 R01 limitado; 1Jo errata localizada. |
+| Protocolo externo v1.1 e instrumental UCM | Avaliação focal, sem obrigatoriedade nova; original consultado seletivamente C12/C15, não custodiado nem integralmente reaberto; 153 registros FEE referenciados, não todos revalidados. |
+| Ensaio Mt17 / V1V2 | Mt17 executado exploratoriamente, não causal; V1/V2 pré-registrado e preservado em reserva, isolamento não executado. Nenhuma métrica de custo ou desempenho generalizável. |
+| Contraditório H01 e continuidade / engenharia | C19 documental; A arquivada, B integrada e verificada. Nenhuma nova teoria adjudicada. |
+| Matriz, parecer e rastreabilidade | 29 entradas contabilizadas, decisões agrupadas, painel e diário preservados. Publicação verificada conforme ciclo 027. |
+
+**Solicita-se uma única homologação de encerramento:** aceitar este parecer, as classificações conservadas e o destino operacional agrupado, autorizar o fechamento documental do LAB-REV-001 com ressalvas, manter RC1/FEE e o método publicado sem nova intervenção normativa. Isso não autoriza merge adicional, alterações de estudos, correção automática da errata 1Jo, reativação da automação ou conclusão sobre Dt8. A errata pode ser tratada futuramente por autorização específica, após cotejo. A automação fica suspensa até nova deliberação expressa; não gerar ciclos para repetir decisões. Alternativa: devolver apenas um ponto determinado com evidência discriminante e seu efeito; não reabrir o programa inteiro.
+
+Se homologado, registrar decisão expressa no diário e no painel, passar WIP a zero, preservar a branch e retomar a execução normal de estudos sob norma vigente. Se não homologado, manter parecer publicado e delimitar a objeção. Nenhuma mudança normativa, nova equipe, novo estudo, PR adicional ou merge propostos.
