@@ -558,6 +558,7 @@
       "depende_de": [
         "REVISAO",
         "DOSSIE",
+        "TRADUCAO-ATUAL",
         "TRADUCAO03",
         "CONTEXTO-20261028",
         "TEXTO-20261028",
