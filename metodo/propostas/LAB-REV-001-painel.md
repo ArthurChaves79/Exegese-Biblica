@@ -1,5 +1,5 @@
 # Painel único de implantação — LAB-REV-001
-Versão 0.9 — 21/12/2026, ciclo 024. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV d485baba40b9d6a798396343171cae3099904945. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
+Versão 1.0 — 21/12/2026, ciclo 025. Experimental, não normativo. Base main a09c0872429f1926acf7a96ca4154c569f17af67; base REV 103cb5b6c2b75186e4b526ea52f6c08b4259af18. O commit de publicação é o histórico Git deste arquivo. Mandato original intacto. [Diário](LAB-REV-001-diario.md).
 ## Inventário vigente
 METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d102977f1c27287a71148a2c; GUIA 0768ee1eb744cd3dc979cbf3d24f43e34a76241c (registro HCM).
 | Família | IDs e função |
@@ -10,7 +10,7 @@ METODO blob 1ed60f248b6b0986325c4938f994930ab4da50f3; AGENTS aee2d34b30621e25d10
 | CTL | 02 curadoria; 03 preservação externa; controle de deriva e checkpoints transversais. CTL01 aparece em registros históricos, não como cabeçalho autônomo vigente; conferir mapeamento operacional antes de declarar divergência. |
 Matriz histórica LAB-MATRIZ-EXE.md na HERM a505f99dd66a7e9a38636022a27ef2a6d8d782b1 usa base anterior dd63947d9aafd9d9c04e801f78dfd832572c3211; não é norma concorrente. Plano mestre e transferência localizados nessa branch, confronto granular pendente. Não presumir divergência substantiva pela diferença de versão.
 ## Estado remoto e dependências
-PR #13 FEE corretiva integrada 05/12; #2/4/6/8/11 engenharia integradas; #1 HERM aberta em rascunho. Nenhuma PR REV identificada. FEE homologação main metodo/historico/HOMOLOGACAO-FEE-RC1-A-2026-12-04.md blob bbd0a8e19df761a5db9023df51667af83acd15ee: cinco inserções auxiliares, ressalvas e migração operacional não certificada. HCM f6bb0ca27c8933ea5c4e0314562d48554c7fef41 README blob fffab6799c58f2d93b1e0407b9ae7fc8285ad039, pesquisa não normativa. HERM estado blob 00ee8d1eadd92968aa24c87b2a4e8f26c542f5aa. FEE matriz histórica 153 registros: link no registro de homologação; reconciliação individual pendente, não reabrir itens homologados automaticamente.
+PR #13 FEE corretiva integrada 05/12; #2/4/6/8/11 engenharia integradas; #1 HERM aberta em rascunho. PR #14 C22/C24-B aberta em rascunho, parecer técnico favorável C25 sobre o head aae5d1e6cb5fc86b944cf2e405188f9fa94fb2ae; sem autorização de merge ou implantação. FEE homologação main metodo/historico/HOMOLOGACAO-FEE-RC1-A-2026-12-04.md blob bbd0a8e19df761a5db9023df51667af83acd15ee: cinco inserções auxiliares, ressalvas e migração operacional não certificada. HCM f6bb0ca27c8933ea5c4e0314562d48554c7fef41 README blob fffab6799c58f2d93b1e0407b9ae7fc8285ad039, pesquisa não normativa. HERM estado blob 00ee8d1eadd92968aa24c87b2a4e8f26c542f5aa. FEE matriz histórica 153 registros: link no registro de homologação; reconciliação individual pendente, não reabrir itens homologados automaticamente.
 ## Matriz de candidaturas REV e famílias históricas
 Estados: proposta, testada, incorporável, rejeitada, arquivada. Estado de implantação separado. Custos qualitativos estimados (B baixo, M médio, A alto), não medidos. Ciclos remetem ao diário com SHAs e limites.
 | ID/origem | Evidência e destino | Estado | Dependência/custo | Decisão |
@@ -25,7 +25,8 @@ Estados: proposta, testada, incorporável, rejeitada, arquivada. Estado de impla
 | F0 mapa de páginas | C12–14, §4/continuidade | proposta | cotejo visual/M | opcional, sem página inventada |
 | F2/E4 fichas por perguntas | C12, §3–4/EXE06/11 | proposta | vínculos existentes/B | adaptar sem matriz cartesiana |
 | F3 matriz de alternativas | C12, §3/EXE10B | incorporável | alternativas reais/B | uso facultativo já permitido |
-| Recortes múltiplos | C13–14, BDAG real, JS 6/6 | testada | Python e compatibilidade/M | candidato engenharia, não implantação |
+| Recortes múltiplos (A) | C13–14/C22–25, BDAG real, retorno Codex | arquivada | dois pacotes continuidade/2/B | alternativa suficiente relatada, sem ampliação do contrato |
+| Rastreabilidade tradutória (B) | C25, PR #14, grafo 81, 15 documentos e CI 56/56 | incorporável | autorização específica do pesquisador/B | homologação técnica favorável, sem merge/implantação |
 | F8 guia derivado | C3–4, EXE14/15B | testada | base identificada/B | preservar limites; sem eficácia pedagógica demonstrada |
 | C10 exposição cristocêntrica | C15, Mt17 §3.1, EXE09/12/14/15B | incorporável | finalidade ministerial/B | estudo intermediário facultativo, não novo EXE |
 | Regras rígidas protocolo | C12/15, §1/3/4 | rejeitada | nenhuma/B | sem extensão fixa, escolha forçada, veto confessional, centro imposto, supressão de limites ou condição caída/união universal |
@@ -48,7 +49,7 @@ Matriz inicial por famílias; não certifica inventário individual de todas as 
 Mt17: C2–4, lacuna de vigência EXE03/EXE11; guia histórico recuperado em C21 FEE, não reaberto em REV; hipótese de transferência não comprovada; ensaio nulo exploratório. 1Jo branch c3422ab6c55e5238676cbc03704f95b748a0849f: C6–8, perda relativa de ênfase R36 e discrepância grega R36/R03; errata futura sem alterar estudo. Hb2 e Dt8: C5–7, originais inequívocos não recuperados, bloqueio local; Dt29 não substitui Dt8.
 Acervo: README main blob 0e0b98e1646c6920f1252725c210154e1cde8102, Python 3.10+/SQLite FTS5 reconstruível; exegese.py, continuidade.py, missoes.py, preparacao.py, orquestracao.py, tests, docs/MISSOES.md, ORQUESTRACAO.md, CONTINUIDADE-DOCUMENTAL.md localizados. C13–14: 81 registros, contrato continuidade/2, sem teste Python novo. RAG vetorial, interface de acompanhamento, banco operacional e sincronização Logos/OneDrive não verificados; não pressupor implantação. Original protocolo externo hash c49286732a4dca78c7a41a85442082a9d2408a3bc1323aef6841bc72907c48b6 conforme C12/15, não custodiado na branch nem reaberto nesta rodada.
 ## Fechamento e fila
-WIP 1: [missão de engenharia C22/C24](LAB-REV-001-missao-engenharia.md), preparada para Codex, ainda não executada. Reconciliação dirigida das famílias auxiliares encerrada em C24; não reabrir sem problema discriminante. Plano mestre, transferência, FEE e H01 já tratados nos ciclos 017–020. Não repetir AEUC ou retrospectiva sem evidência nova. Pacote agrupado ainda não pronto: faltam execução real de engenharia, auditorias retrospectivas ainda limitadas e homologação agrupada se houver mudança proposta. A reconciliação C24 não certifica cada uma das 153 entradas FEE. Bloqueios locais Hb2/Dt8, isolamento V1/V2 e ambiente Python; não bloqueiam consolidação. Sem pedido de homologação agora. Nenhuma alteração normativa, main, FEE ou estudo.
+WIP 1: auditorias retrospectivas focais Hb2/Dt8/1Jo; engenharia A/B encerrada tecnicamente no C25, frente B aguarda autorização expressa de integração, não bloquear trabalho independente. Reconciliação dirigida das famílias auxiliares encerrada em C24; não reabrir sem problema discriminante. Plano mestre, transferência, FEE e H01 já tratados nos ciclos 017–020. Não repetir AEUC ou retrospectiva sem evidência nova. Pacote agrupado ainda não pronto: auditorias retrospectivas limitadas e homologação agrupada. A reconciliação C24 não certifica cada uma das 153 entradas FEE. Bloqueios locais Hb2/Dt8 e isolamento V1/V2; não bloqueiam consolidação. Nenhuma alteração normativa, main, FEE ou estudo.
 
 ## Reconciliação histórica — v0.2, ciclo 017
 Plano mestre blob 4d713b3518382430daf0e362dad8a00f7f028a70 e transferência blob 2342b228f9d3aabd4f300a7178ebc69d3555dd73, HERM a505f99dd66a7e9a38636022a27ef2a6d8d782b1, relidos. Plano P01–08 é carteira de pesquisa, não etapas EXE; rotação histórica não substitui prioridade REV. Transferência C069 exige snapshot, deltas, regressão, aprovação e migração; RC1 e FEE já publicados, não repetir transferência integral. Matriz EXE blob 42bc32eb6e19fa01a66c0bf258eb9fbf19ef9a61: cinco guias históricos, 66 UCM até C090; preservar como patrimônio, não cinco novos módulos. Guia vigente blob 0768ee1eb744cd3dc979cbf3d24f43e34a76241c. Divergência de estado: plano C065/066 e matriz C090 precedem homologação RC1/FEE; não tratar candidatos históricos como pendências normativas automáticas. CTL01 continua sem equivalência autônoma demonstrada.
@@ -178,3 +179,37 @@ Todos os localizadores abaixo usam o commit HERM imutável; hashes são blobs ve
 
 ### Encerramento operacional
 C24 concluído quanto ao cotejo científico documental; sem patch normativo necessário pelas famílias revistas. As reservas FEE, UCM, H01–03 e lacunas dos estudos permanecem preservadas, não homologadas por este fechamento. PR #1 HERM única aberta na busca; nenhuma PR REV aberta. Recalculado fecho reverso em JS do cadastro main: TRADUCAO-ATUAL apenas o próprio ID; continuidade.py linhas279–303 confirma rejeição explícita de segundo recorte por ID. Missão de engenharia preparada em [arquivo separado](LAB-REV-001-missao-engenharia.md), sem execução/despacho. Próximo: engenharia A/B sob baseline e validação real, depois auditoria focal das lacunas retrospectivas Hb2/Dt8/1Jo sem reabrir Mt17 sem evidência nova; preparar decisão agrupada apenas quando resultados existirem. Automação suspensa por autorização expressa do pesquisador, confirmação is_enabled=false. WIP1. Sem merge, alteração normativa, main, FEE ou estudos.
+
+
+## Homologação técnica da engenharia — ciclo 025 (21/12/2026)
+Mandato e AGENTS relidos, RC1 e Guia vigentes recuperados (blobs do inventário acima). Base main a09c0872429f1926acf7a96ca4154c569f17af67, REV inicial 103cb5b6c2b75186e4b526ea52f6c08b4259af18; [PR #14](https://github.com/ArthurChaves79/Exegese-Biblica/pull/14) aberta em rascunho, base main, head aae5d1e6cb5fc86b944cf2e405188f9fa94fb2ae, um commit à frente e zero atrás. Parecer limitado ao commit identificado; sem autorização de merge.
+
+**A — arquivada por suficiência operacional.** Retorno do Codex informa solução com dois pacotes continuidade/2, reprodução da rejeição de IDs repetidos, hashes BDAG linhas 3/41 coincidentes e onze casos negativos sem alteração do diário. Arquivamento já deliberado pelo pesquisador no retorno. Não reexecutados aqui os ensaios locais de A; PR #14 não modifica continuidade.py nem o contrato. Reabrir somente diante de necessidade científica concreta não atendida por dois pacotes. Nenhuma extensão de esquema.
+
+**B — homologação técnica favorável, incorporável, não implantada.** A comparação Git entre base e candidato lista exclusivamente documentos.json (uma linha acrescentada a depende_de de MT1714-21-MANUSCRITO) e manifesto-sha256.json (uma substituição). Preservados TRADUCAO03 e todos os demais vínculos. Tradução revisada blob 8a7af4b71432ba885e9376316dafb64dfc3861c6, manuscrito blob 72b1603b7af76c274a308c2f2e0d6a88ea8cf315: comparação exata das linhas 5–27 e 122–144 confirma bloco idêntico (1304 caracteres); justifica relação direta, não certifica integralmente equivalência tradutória. Não há divergência textual demonstrada. Catálogo base a4ba0c6948457ddcfceb3946d332f0e2875a72c8, candidato 7cbc301506e97566accd64e1c28943734e9119f9. Comparação estrutural e literal confirmou única inclusão, sem alterações alheias.
+
+**Grafo recalculado nesta execução:** 81 IDs únicos em ambas versões, nenhuma dependência ausente, nenhum ciclo; fecho reverso de TRADUCAO-ATUAL passa de zero dependentes para 15 (1 direto e 14 indiretos). Todos os IDs, caminhos e vínculos do quadro da PR conferem com o cálculo. Distância mínima no grafo a partir da tradução:
+| Distância | Documento | Dependências dentro do fecho |
+|---|---|---|
+| 1 | MT1714-21-MANUSCRITO | TRADUCAO-ATUAL |
+| 2 | APLICACAO-DERIVADO | APLICACAO-REVISAO, MT1714-21-MANUSCRITO |
+| 2 | APLICACAO-REVISAO | MT1714-21-MANUSCRITO |
+| 2 | FICHA | MT1714-21-MANUSCRITO |
+| 2 | MT1714-CONSOLIDACAO-20261030 | MT1714-21-MANUSCRITO |
+| 2 | NOTAS-JSON | MT1714-21-MANUSCRITO |
+| 2 | RC1-VAL-MT17 | MT1714-21-MANUSCRITO, APLICACAO-DERIVADO |
+| 3 | ESTADO | FICHA, NOTAS-JSON |
+| 3 | EXE-ENG-004-PILOTO | ESTADO, RC1-VAL-MT17 |
+| 3 | MT1714-MANIFESTO-20261030 | MT1714-CONSOLIDACAO-20261030 |
+| 3 | NOTAS-MD | NOTAS-JSON |
+| 3 | RC1-ENTRADA-METODO | RC1-VAL-MT17 |
+| 4 | CONTINUIDADE | ESTADO |
+| 4 | EXE-ENG-004-AUDITORIA | EXE-ENG-004-PILOTO |
+| 5 | INDICE-ESTUDO | CONTINUIDADE |
+O alcance é de avaliação de impacto, não uma ordem de alterar 15 documentos; conformidade textual ou mérito exegético não é inferível do grafo. Quando houver revisão material futura, avaliar dependentes por pertinência; preservar registros históricos e não revalidar pacotes operacionais automaticamente.
+
+**Selo e reversão:** SHA-256 do cadastro base recalculado em Python: d28c841cc3b7ee72976878b0ad7b114d748c8fa85f08a549722b7f356662d404; candidato be1163ca3218eaa938549043ccb41c6ecff671c6c84725ae65ba239c4d08cb75; ambos iguais aos manifestos respectivos. 213 chaves idênticas, única entrada alterada documentos.json. Reversão literal dos dois arquivos reproduziu conteúdo exato da base; restauração de árvore Git inteira em índice temporário é evidência local relatada pelo Codex, não repetida aqui. Se integrar futuramente, reversão por ramo próprio, commit efetivamente integrado e nova auditoria/testes/selo; não fazer force push.
+
+**Regressão verificada remotamente:** [GitHub Actions 50918201932](https://github.com/ArthurChaves79/Exegese-Biblica/actions/runs/50918201932), job 157179955908, head aae5d1e6cb5fc86b944cf2e405188f9fa94fb2ae, Python 3.12.16, conclusão success. Logs consultados: Ran 56 tests in 59.363s / OK; auditar: Organização e vínculos conferidos; mérito exegético não avaliado; verificar: Integridade verificada. Os 56/56 do baseline e candidato no Python 3.12.14, pacote de evidências integral e testes negativos A são relatados no retorno/PR, não logs locais recuperados nesta sessão. Não se reivindica auditoria científica independente.
+
+**Decisão LAB-REV-COORD:** A arquivada; B tecnicamente homologada para incorporação estritamente cadastral no head acima; PR deve continuar rascunho até autorização expressa do pesquisador, revalidar head/main e CI antes da integração. Sem revisão do texto dos estudos, norma, Guia, FEE, fontes, esquema ou outros arquivos. Nenhuma migração ou sincronização operacional. Após eventual merge, verificar destino main e impacto sobre pacotes antigos antes de sua reutilização. Engenharia encerrada quanto a deliberação técnica. Próxima unidade: auditoria retrospectiva focal das lacunas Hb2/Dt8/1Jo, sem reabrir Mt17 sem evidência nova; manter automação suspensa até deliberação. WIP1.
