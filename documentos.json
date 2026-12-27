@@ -952,6 +952,16 @@
       "depende_de": [
         "METODO"
       ]
+    },
+    {
+      "id": "HIST-EXE-15C-NOTAS",
+      "path": "metodo/historico/EXE-15C-NOTAS-2026-12-27.md",
+      "tipo": "historico",
+      "estado": "historico",
+      "depende_de": [
+        "METODO",
+        "HIST-EXE-15C"
+      ]
     }
   ]
 }
