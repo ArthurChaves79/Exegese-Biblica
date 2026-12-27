@@ -943,6 +943,15 @@
         "RC1-VAL-MT17",
         "RC1-VAL-1RS8"
       ]
+    },
+    {
+      "id": "HIST-EXE-15C",
+      "path": "metodo/historico/EXE-15C-2026-12-27.md",
+      "tipo": "historico",
+      "estado": "historico",
+      "depende_de": [
+        "METODO"
+      ]
     }
   ]
 }

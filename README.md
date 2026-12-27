@@ -6,6 +6,7 @@ Pesquisa de Arthur Chaves: fontes preservadas, investigação revisável e reda�
 - [Fundamentação científica auxiliar](metodo/fundamentacao/GUIA-CIENTIFICO.md) · [Homologação e migração](metodo/fundamentacao/MIGRACAO-RC1.md).
 - [Manuscrito acadêmico de Mateus 17.14–21](estudos/mateus/17-14-20/manuscrito-academico.md) — exposição cumulativa principal.
 - [Acervo e relatórios de Mateus](estudos/mateus/17-14-20/README.md).
+- [Preparação permanente para o Logos](metodo/METODO.md#exe-15c--preparação-permanente-de-recursos-para-o-logos) — comentário, tradução de trabalho e monografia após a revisão acadêmica.
 - [Notas preparadas para o Logos](estudos/mateus/17-14-20/notas-logos.md) — não transferidas.
 - [Revisão de adequação ao método](estudos/mateus/17-14-20/revisao-metodo.md).
 - [Operação](docs/OPERACAO.md) · [Continuidade](AGENTS.md) · [Adoção e histórico](metodo/historico/ADOCAO-2026-10-27.md).
