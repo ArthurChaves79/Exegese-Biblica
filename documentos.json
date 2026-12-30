@@ -962,6 +962,15 @@
         "METODO",
         "HIST-EXE-15C"
       ]
+    },
+    {
+      "id": "HIST-EXE-15D",
+      "path": "metodo/historico/EXE-15D-2026-12-30.md",
+      "tipo": "historico",
+      "estado": "historico",
+      "depende_de": [
+        "METODO"
+      ]
     }
   ]
 }
