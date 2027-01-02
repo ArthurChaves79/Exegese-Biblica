@@ -1,0 +1,2 @@
+# UCM-HERM-OSB-004
+Ciclo 088. Osborne IVP1991 OneDrive !1771 offsets294500–307000 pp98–102 seletivas. Criticar redução da ilocução a solicitação de resposta e associação automática de modo verbal à perlocução. Distinguir autoridade, ato, compreensão, apropriação e eficácia divina. Austin/Thiselton/Caird mediados nesta leitura. Afetividade autoral, narrada, expressão e recepção distintas; não inferir psicologia privada. Figuras: relações temporais, espaciais, causais, parte-todo; classificação não resolve referente. EXE05/06/07/11/13B/14 VAL04. Sem cotejo visual ou norma.

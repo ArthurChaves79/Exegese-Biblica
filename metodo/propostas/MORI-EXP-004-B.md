@@ -1,0 +1,15 @@
+# MORI-EXP-004-B — Revisão instrumental
+29/11/2026 | ciclo 074 | não normativa.
+Base A commit 6b4000a2299b17cfc7c23597ba1f12470eb4e743, blob 98cfb92651a98fa9b7af6e883e78177ddb3c3cb8; mesmo corpus, nenhuma nova fonte; revisão do registro textual e produto, não nova leitura integral das fontes. A2 não usado como texto-base, mas conhecido pelo mesmo modelo na mesma sessão: contaminação inevitável, não independência. Uma passagem pelo registro e uma pelo produto, até cinco intervenções; tempo não medido.
+| Dado | Relação comunicativa | Efeito interpretativo | Presença em A | Necessidade na aplicação | Limite | Decisão |
+|---|---|---|---|---|---|---|
+| 2.1 | fé e parcialidade | incompatibilidade | presente | fundamenta rejeição | genitivo glória aberto | preservar |
+| 2.2–4 | cenário e pergunta | juízo moral de tratamento | presente | ponte direta | não afirmar evento exato ou motivo privado | preservar |
+| 2.5–7 | escolha divina vs desonra e opressão | incoerência agravada | parcial/imprecisa | não equiparar riqueza à culpa | não universalizar eleição nem identificar visitante/opressor | refinar |
+| 2.8–9 | amor vs parcialidade | transgressão | presente | obrigação | sem rito de assento | preservar |
+| 2.10–11 | mesmo legislador | autoridade não seletiva | implícita | fundamento da responsabilidade | não igualar gravidade | reintegrar |
+| 2.12–13 | falar/agir, juízo e misericórdia | advertência e afirmação positiva | parcial | responsabilidade e misericórdia | mecanismo escatológico aberto | reintegrar |
+## Síntese B
+Tiago demonstra a incoerência entre a fé professada em Jesus Cristo e a adoção da riqueza como critério para conferir honra às pessoas. Ao desonrar o pobre, os destinatários agem em desacordo com a valorização expressa na escolha divina dos pobres para a riqueza da fé e a herança do Reino. A denúncia de opressão e blasfêmia dos ricos agrava a incoerência, sem identificar o visitante rico como opressor. A parcialidade não constitui somente incoerência social: viola o mandamento do amor ao próximo e constitui transgressão da lei daquele que ordena, cuja autoridade não admite submissão seletiva. Diante do juízo, os destinatários devem falar e agir segundo a lei da liberdade: juízo sem misericórdia para quem não praticou misericórdia, e a misericórdia triunfa sobre o juízo. Manter limites A quanto a eleição, riqueza, gravidade e mecanismo de juízo.
+## Aplicação B
+Mesma situação A: corrigir preferência econômica, acolher ambos pelo amor, reconhecer autoridade divina e praticar misericórdia concreta em palavras e ações, diante do juízo. Não presumir culpa de visitante rico; distinguir acomodações justificadas por necessidade, medidas prudenciais e mandamento; não inferir motivos nem mérito salvífico. Três agrupamentos de intervenção (vv5–7; 10–11; 12–13), iguais em conteúdo a A2; nenhum ganho exclusivo identificado. Matriz torna rastreamento visível, com trabalho adicional de preenchimento; tempo/esforço efetivo não mensurado. Sem auditoria independente.
